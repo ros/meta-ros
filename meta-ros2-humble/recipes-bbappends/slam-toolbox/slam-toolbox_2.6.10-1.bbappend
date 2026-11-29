@@ -19,4 +19,6 @@ ROS_BUILDTOOL_DEPENDS += " \
     rosidl-default-generators-native \
 "
 
-LICENSE = "LGPL-2.1-only AND LGPL-3.0-or-later"
+# Some files that are built or installed are BSD-2-Clause (for example
+# lib/karto_sdk/include/karto_sdk/nanoflann.hpp).
+LICENSE = "LGPL-2.1-only AND LGPL-3.0-or-later AND BSD-2-Clause"

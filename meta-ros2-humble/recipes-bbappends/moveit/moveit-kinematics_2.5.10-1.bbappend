@@ -4,7 +4,9 @@
 # package.xml declares "BSD" but the KDL plugin compiles
 # chainiksolver_vel_mimic_svd.cpp, which is LGPL-2.1-or-later, so both are
 # listed.
-LICENSE = "BSD-3-Clause AND LGPL-2.1-or-later"
+# Some files that are built or installed are Apache-2.0 (for example
+# ikfast_kinematics_plugin/templates/ikfast.h).
+LICENSE = "BSD-3-Clause AND LGPL-2.1-or-later AND Apache-2.0"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 SRC_URI += "file://remove-ament-target-dependencies.patch \
