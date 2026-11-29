@@ -1,7 +1,5 @@
 # Copyright (c) 2023 Wind River Systems, Inc.
 
-LICENSE = "Apache-2.0"
-
 ROS_BUILDTOOL_DEPENDS += " \
     ament-cmake-ros-native \ 
     python3-numpy-native \
