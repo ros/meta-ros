@@ -2,7 +2,9 @@
 
 inherit ros_insane_dev_so python3targetconfig
 
-LICENSE = "BSD-2-Clause"
+# Some files that are built or installed are MIT (for example
+# common/pthreads_cross.c).
+LICENSE = "BSD-2-Clause AND MIT"
 
 DEPENDS += "python3-numpy-native"
 

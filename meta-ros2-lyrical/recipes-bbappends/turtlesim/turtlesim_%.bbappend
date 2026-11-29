@@ -1,7 +1,9 @@
 # Copyright (c) 2020-2021 LG Electronics, Inc.
 # Copyright (C) 2023 Advanced Micro Devices, Inc.  All rights reserved.
 
-LICENSE = "BSD-3-Clause"
+# Some files that are built or installed are Apache-2.0 (for example
+# launch/multisim.launch.py).
+LICENSE = "BSD-3-Clause AND Apache-2.0"
 
 # This resolves the following error:
 #   To use a cross-compiled Qt, please set the QT_HOST_PATH cache variable to
