@@ -1,4 +1,7 @@
-LICENSE = "BSD-3-Clause"
+# package.xml declares "BSD" but the default build also compiles
+# ORBextractor and MadgwickFilter (GPL-3.0-or-later) and utilite
+# (LGPL-3.0-or-later), so all are listed.
+LICENSE = "BSD-3-Clause AND GPL-3.0-or-later AND LGPL-3.0-or-later"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 SRC_URI += "file://0001-Use-cmake-Thread-package-to-find-proper-threading-li.patch"
