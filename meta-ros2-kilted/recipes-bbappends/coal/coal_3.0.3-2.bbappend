@@ -1,6 +1,8 @@
 # Copyright (c) 2024 Wind River Systems, Inc.
 
-LICENSE = "BSD-3-Clause"
+# The installed header
+# include/coal/collision_utility.h is LGPL-3.0-or-later.
+LICENSE = "BSD-3-Clause AND LGPL-3.0-or-later"
 
 # NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include
 # CMake Error: Could NOT find Python3 (missing: Python3_LIBRARIES Python3_NumPy_INCLUDE_DIRS Development NumPy Development.Embed) (found version "3.10.12")
