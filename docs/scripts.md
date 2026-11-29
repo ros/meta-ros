@@ -68,6 +68,7 @@ meta-ros has two scripts for this. They solve different problems and use differe
 | Script | Purpose |
 |---|---|
 | `check-patch-files.sh <dir>` | Reports every `.patch` file under `<dir>` that has no `Upstream-Status:` line or that no recipe references. It is not run by CI. |
+| `check-recipe-licenses.py` | Lists recipes with identical `LICENSE` assignments, grouped by layer, in matching `generated-recipes*` / `recipes-bbappends*` directory pairs. Wildcard-version bbappends are supported; ambiguous recipe matches are skipped and cause a nonzero exit. |
 | `ros-cherrypick.sh` | Ports a range of commits between ROS distro layers on the same Yocto branch. It renames recipes to the new versions and drops files for packages that no longer exist. The result is a series of patch files for `git am`. |
 
 See also `AGENTS.md` and `docs/recipe-overrides.md`.
