@@ -5,4 +5,6 @@
 #   ld: failed to set dynamic section sizes: bad value
 CXXFLAGS += "-fPIC"
 
-LICENSE = "BSD-2-Clause"
+# package.xml declares "BSD" and the source headers are BSD-3-Clause. The
+# bundled mapbox earcut.hpp is ISC.
+LICENSE = "BSD-3-Clause AND ISC"
