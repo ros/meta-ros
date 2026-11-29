@@ -86,4 +86,6 @@ sysroot_stage_all:append() {
     sysroot_stage_dir ${D}${bindir} ${SYSROOT_DESTDIR}${bindir}
 }
 
-LICENSE = "BSD-3-Clause"
+# package.xml declares "BSD" but the installed net_perf_check.sh is
+# GPL-3.0-or-later, so both are listed.
+LICENSE = "BSD-3-Clause AND GPL-3.0-or-later"
