@@ -8,4 +8,6 @@ ROS_BUILDTOOL_DEPENDS += " \
     rosidl-default-generators-native \
 "
 
-LICENSE = "BSD-2-Clause"
+# Some files that are built or installed are BSD-3-Clause (for example
+# include/snowbot_operating_system/snow_display.h).
+LICENSE = "BSD-2-Clause AND BSD-3-Clause"

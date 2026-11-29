@@ -7,4 +7,6 @@ inherit pkgconfig
 #   SkippingbecauseOE_QMAKE_PATH_EXTERNAL_HOST_BINSisnotdefined
 inherit ${@bb.utils.contains_any('ROS_WORLD_SKIP_GROUPS', ['qt5', 'qt5-widgets'], '', 'cmake_qt5', d)}
 
-LICENSE = "BSD-3-Clause"
+# Some files that are built or installed are Apache-2.0 (for example
+# launch/demo_combined.launch.py).
+LICENSE = "BSD-3-Clause AND Apache-2.0"

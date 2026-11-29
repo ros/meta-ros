@@ -1,7 +1,9 @@
 # Copyright (c) 2020-2021 LG Electronics, Inc.
 # Copyright (C) 2023 Advanced Micro Devices, Inc.  All rights reserved.
 
-LICENSE = "BSD-3-Clause"
+# Some files that are built or installed are Apache-2.0 (for example
+# launch/multisim.launch.py).
+LICENSE = "BSD-3-Clause AND Apache-2.0"
 
 # Make this conditional on meta-qt5, because otherwise builds without
 # meta-qt5 fail to parse, before turtlesim is SKIP_RECIPEed based
