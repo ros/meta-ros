@@ -8,3 +8,6 @@ LICENSE = "BSD-3-Clause"
 
 # handlers.hpp:73:22: error: 'virtual void ecl::Error::operator=(const ecl::ErrorFlag&)' was hidden [-Werror=overloaded-virtual=]
 CXXFLAGS += "-Wno-error=overloaded-virtual"
+
+# CMake 4 rejects cmake_minimum_required() below 3.5, which ikos still uses.
+EXTRA_OECMAKE += "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
