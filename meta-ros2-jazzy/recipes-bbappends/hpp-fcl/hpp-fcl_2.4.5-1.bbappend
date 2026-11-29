@@ -17,7 +17,9 @@ FILES:${PN}:prepend = " \
     ${datadir}/ament_index \
 "
 
-LICENSE = "BSD-3-Clause"
+# The installed header
+# include/hpp/fcl/collision_utility.h is LGPL-3.0-or-later.
+LICENSE = "BSD-3-Clause AND LGPL-3.0-or-later"
 
 # Boost 1.89 made Boost.System header-only and removed the compiled library
 # and its CMake component, so find_package(Boost COMPONENTS system) fails
