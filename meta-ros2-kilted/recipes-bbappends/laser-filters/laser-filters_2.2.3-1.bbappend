@@ -1,6 +1,8 @@
 # Copyright (c) 2021 LG Electronics, Inc.
 
-LICENSE = "BSD-3-Clause"
+# Some files that are built or installed are BSD-2-Clause (for example
+# include/laser_filters/scan_blob_filter.h).
+LICENSE = "BSD-3-Clause AND BSD-2-Clause"
 
 DEPENDS += " \
     ament-cmake \
