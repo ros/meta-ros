@@ -7,11 +7,11 @@ defaults:
   repos:
     branch: "scarthgap"
 
-# https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.20/RELEASENOTES
+# https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.21/RELEASENOTES
 repos:
   openembedded-core:
     url: "https://github.com/openembedded/openembedded-core.git"
-    commit: "70dc15941dd33270a92d1001174efb3093e79bdf"
+    commit: "b4f06303e55c7270a8482a610927a1c41d5dbf9c"
     path: "layers/openembedded-core"
     layers:
       meta:
@@ -19,14 +19,14 @@ repos:
   bitbake:
     url: "https://github.com/openembedded/bitbake.git"
     branch: "2.8"
-    commit: "cff3be6f664f8f07a40727ff63eeeb24d6f5e00b"
+    commit: "d3b32587c2314febf96897f97e0172790b4fc1cf"
     path: "layers/bitbake"
     layers:
       bitbake: "disabled"
 
   meta-yocto:
     url: "https://git.yoctoproject.org/meta-yocto"
-    commit: "961c2399d06fbdb04ee27d06079e186d2c4a14ad"
+    commit: "8183b55783d45dd45691983bc0b407752a3449f4"
     path: "layers/meta-yocto"
     layers:
       meta-poky:
@@ -34,7 +34,7 @@ repos:
 
   meta-openembedded:
     url: "https://github.com/openembedded/meta-openembedded.git"
-    commit: "b5874ea07d69919d9b40d59f2c2f0bbd24bc3259"
+    commit: "96c2c78e13ff1b954715ff3c6d26bddd50a02509"
     path: "layers/meta-openembedded"
     layers:
       meta-filesystems:
