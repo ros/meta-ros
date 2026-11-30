@@ -1,3 +1,5 @@
 # Copyright (c) 2025 Wind River Systems, Inc.
 
-LICENSE = "BSD-3-Clause"
+# Some files that are built or installed are Apache-2.0 (for example
+# include/camera_calibration_parsers/visibility_control.hpp).
+LICENSE = "BSD-3-Clause AND Apache-2.0"

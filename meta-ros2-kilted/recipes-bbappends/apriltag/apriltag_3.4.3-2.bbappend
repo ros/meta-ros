@@ -1,6 +1,8 @@
 # Copyright (c) 2020-2021 LG Electronics, Inc.
 
-LICENSE = "BSD-2-Clause"
+# Some files that are built or installed are MIT (for example
+# common/pthreads_cross.c).
+LICENSE = "BSD-2-Clause AND MIT"
 
 inherit ros_insane_dev_so python3targetconfig
 

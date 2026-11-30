@@ -4,4 +4,6 @@ ROS_BUILD_DEPENDS += " \
     eigen3-cmake-module \
 "
 
-LICENSE = "GPL-3.0-only"
+# Some files that are built or installed are BSD-3-Clause (for example
+# include/imu_transformer/tf2_sensor_msgs.h).
+LICENSE = "GPL-3.0-only AND BSD-3-Clause"

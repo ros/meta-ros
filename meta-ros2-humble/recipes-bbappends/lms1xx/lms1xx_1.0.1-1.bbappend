@@ -5,4 +5,6 @@ ROS_BUILDTOOL_DEPENDS += " \
     rosidl-default-generators-native \
 "
 
-LICENSE = "LGPL-2.1-or-later"
+# Some files that are built or installed are BSD-3-Clause (for example
+# urdf/sick_lms1xx.urdf.xacro).
+LICENSE = "LGPL-2.1-or-later AND BSD-3-Clause"

@@ -14,4 +14,6 @@ ROS_BUILDTOOL_DEPENDS += " \
     rosidl-typesupport-introspection-cpp-native \
 "
 
-LICENSE = "BSD-3-Clause"
+# Some files that are built or installed are BSL-1.0 (for example
+# include/septentrio_gnss_driver/communication/async_manager.hpp).
+LICENSE = "BSD-3-Clause AND BSL-1.0"

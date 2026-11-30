@@ -1,6 +1,8 @@
 # Copyright (c) 2022 Wind River Systems, Inc.
 
-LICENSE = "BSD-3-Clause"
+# The installed header
+# include/hpp/fcl/collision_utility.h is LGPL-3.0-or-later.
+LICENSE = "BSD-3-Clause AND LGPL-3.0-or-later"
 
 ROS_BUILD_DEPENDS += "python3-numpy-native"
 

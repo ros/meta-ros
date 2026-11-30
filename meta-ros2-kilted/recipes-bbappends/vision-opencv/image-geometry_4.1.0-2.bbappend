@@ -9,4 +9,6 @@ ROS_BUILDTOOL_DEPENDS = " \
     python3-numpy-native \
 "
 
-LICENSE = "BSD-3-Clause"
+# Some files that are built or installed are Apache-2.0 (for example
+# include/image_geometry/visibility_control.hpp).
+LICENSE = "BSD-3-Clause AND Apache-2.0"

@@ -1,7 +1,11 @@
 # Copyright (c) 2021 LG Electronics, Inc.
 # Copyright (c) 2022-2023 Wind River Systems, Inc.
 
-LICENSE = "BSD-3-Clause"
+# Some files that are built or installed are Apache-2.0 (for example
+# collision_detection_bullet/include/moveit/collision_detection_bullet/bullet_integration/basic_types.h)
+# and BSD-2-Clause (for example
+# collision_detection_bullet/include/moveit/collision_detection_bullet/bullet_integration/bullet_bvh_manager.h).
+LICENSE = "BSD-3-Clause AND Apache-2.0 AND BSD-2-Clause"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 SRC_URI += "file://remove-ament-target-dependencies.patch \

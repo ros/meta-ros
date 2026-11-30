@@ -12,4 +12,8 @@ EXTRA_OECMAKE += " \
     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.A", "", "-DDISABLE_SSE4_A=ON", d)} \
 "
 
-LICENSE = "BSD-2-Clause"
+# package.xml declares "BSD" but the default build also includes
+# g2o_incremental (GPL-3.0-or-later), the CSparse solver
+# (LGPL-2.1-or-later and LGPL-3.0-or-later) and the autodiff headers
+# (BSD-3-Clause), so all are listed.
+LICENSE = "BSD-2-Clause AND BSD-3-Clause AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later"
