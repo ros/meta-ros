@@ -7,9 +7,10 @@ inherit setuptools3
 
 ROS_BRANCH ?= "branch=master"
 SRC_URI = "\
-    git://github.com/ros-infrastructure/rosdistro;${ROS_BRANCH};tag=${PV};protocol=https \
+    git://github.com/ros-infrastructure/rosdistro;${ROS_BRANCH};protocol=https \
 "
 
+SRCREV = "960790d1e03c172a68f639190e71ba1fd04e81b9"
 S = "${WORKDIR}/git"
 
 RDEPENDS:${PN} += "python3-pyyaml"
