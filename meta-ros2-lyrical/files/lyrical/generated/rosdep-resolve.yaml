@@ -1,6 +1,8 @@
 # lyrical/rosdep-resolve.yaml
 acl:
 - acl@openembedded-core
+aravis-dev:
+- aravis@meta-multimedia
 asio:
 - asio@meta-oe
 assimp:
@@ -29,6 +31,8 @@ cargo:
 - cargo@openembedded-core
 catch2:
 - catch2@meta-oe
+cgal:
+- ${ROS_UNRESOLVED_DEP-cgal}
 clang:
 - clang@openembedded-core
 clang-format:
@@ -57,11 +61,15 @@ cwiid:
 - ${ROS_UNRESOLVED_DEP-cwiid}
 cwiid-dev:
 - ${ROS_UNRESOLVED_DEP-cwiid-dev}
+cython3:
+- ${ROS_UNRESOLVED_DEP-cython3}
 dkms: []
 doxygen:
 - doxygen@meta-oe
 dpkg:
 - dpkg@openembedded-core
+dynamixel_hardware_interface:
+- ${ROS_UNRESOLVED_DEP-dynamixel-hardware-interface}
 eigen:
 - libeigen@meta-oe
 festival:
@@ -72,12 +80,15 @@ ffmpeg-dev:
 - ffmpeg@openembedded-core
 file:
 - file@openembedded-core
+flac:
+- flac@openembedded-core
 flex:
 - flex@openembedded-core
 fmt:
 - fmt@openembedded-core
 fzf:
 - ${ROS_UNRESOLVED_DEP-fzf}
+g++-static: []
 geographiclib:
 - geographiclib@meta-ros-common
 geographiclib-tools:
@@ -119,7 +130,7 @@ hdf5-tools:
 iw:
 - ${ROS_UNRESOLVED_DEP-iw}
 iwyu:
-- ${ROS_UNRESOLVED_DEP-iwyu}
+- include-what-you-use@meta-oe
 jupyter-notebook:
 - ${ROS_UNRESOLVED_DEP-jupyter-notebook}
 language-pack-en:
@@ -194,6 +205,8 @@ libcap-dev:
 - libcap@openembedded-core
 libccd-dev:
 - libccd@meta-ros-common
+libcereal-dev:
+- libcereal@meta-oe
 libceres-dev:
 - ceres-solver@meta-oe
 libclang-dev:
@@ -224,6 +237,10 @@ libfcl:
 - fcl@meta-ros-common
 libfcl-dev:
 - fcl@meta-ros-common
+libfftw3:
+- fftw@meta-oe
+libfftw3-dev:
+- fftw@meta-oe
 libfl-dev:
 - ${ROS_UNRESOLVED_DEP-libfl-dev}
 libflann:
@@ -254,6 +271,8 @@ libglew-dev:
 - glew@openembedded-core
 libglfw3-dev:
 - glfw@meta-intel-realsense
+libglib-dev:
+- glib-2.0@openembedded-core
 libgmock-dev:
 - gtest@meta-oe
 libgoogle-glog-dev:
@@ -304,10 +323,6 @@ libncurses-dev:
 - ncurses@openembedded-core
 libnlopt-cxx-dev:
 - ${ROS_UNRESOLVED_DEP-libnlopt-cxx-dev}
-libnlopt-dev:
-- ${ROS_UNRESOLVED_DEP-libnlopt-dev}
-libnlopt0:
-- ${ROS_UNRESOLVED_DEP-libnlopt0}
 liboctomap-dev:
 - ${ROS_UNRESOLVED_DEP-liboctomap-dev}
 libogg:
@@ -350,6 +365,8 @@ libpaho-mqttpp-dev:
 - paho-mqtt-cpp@meta-oe
 libpcap:
 - libpcap@openembedded-core
+libpcl-all:
+- pcl@meta-ros-common
 libpcl-all-dev:
 - pcl@meta-ros-common
 libpcl-common:
@@ -404,9 +421,9 @@ libqt6-qml:
 - qtdeclarative@meta-qt6
 libqt6-quick:
 - qtdeclarative@meta-qt6
-libqt6gui6t64:
+libqt6-widgets:
 - qtbase@meta-qt6
-libqt6opengl6t64:
+libqt6gui6t64:
 - qtbase@meta-qt6
 libqt6statemachine6:
 - ${ROS_UNRESOLVED_DEP-libqt6statemachine6}
@@ -468,6 +485,8 @@ libv4l-dev:
 - v4l-utils@meta-oe
 libvulkan-dev:
 - vulkan-headers@openembedded-core
+libwebp-dev:
+- libwebp@openembedded-core
 libwebsocketpp-dev:
 - websocketpp@meta-oe
 libwebsockets-dev:
@@ -528,6 +547,8 @@ muparser:
 - muparser@meta-qt5-extra
 nanobind-dev:
 - python3-nanobind@meta-python
+nanoflann:
+- ${ROS_UNRESOLVED_DEP-nanoflann}
 nlohmann-json-dev:
 - nlohmann-json@meta-oe
 nodl_python:
@@ -570,6 +591,8 @@ pyqt5-dev-tools:
 - ${ROS_UNRESOLVED_DEP-pyqt5-dev-tools}
 python3:
 - python3@openembedded-core
+python3-antlr4:
+- ${ROS_UNRESOLVED_DEP-python3-antlr4}
 python3-argcomplete:
 - python3-argcomplete@meta-python
 python3-attrs:
@@ -592,14 +615,18 @@ python3-click:
 - python3-click@openembedded-core
 python3-collada:
 - ${ROS_UNRESOLVED_DEP-python3-collada}
+python3-colorama:
+- python3-colorama@openembedded-core
 python3-construct:
-- python3-construct@meta-ros2
+- python3-construct@meta-python
 python3-coverage:
 - python3-coverage@meta-python
 python3-cryptography:
 - python3-cryptography@openembedded-core
 python3-dbus:
 - python3-dbus@openembedded-core
+python3-defusedxml:
+- python3-defusedxml@meta-python
 python3-deprecated:
 - python3-deprecated@meta-python
 python3-dev:
@@ -632,20 +659,34 @@ python3-flake8-quotes:
 - python3-flake8-quotes@meta-ros-common
 python3-flask-socketio:
 - python3-flask-socketio@meta-python
+python3-freezegun:
+- ${ROS_UNRESOLVED_DEP-python3-freezegun}
+python3-gdown-pip:
+- ${ROS_UNRESOLVED_DEP-python3-gdown-pip}
 python3-gi:
 - python3-pygobject@openembedded-core
 python3-git:
 - python3-git@openembedded-core
+python3-github:
+- ${ROS_UNRESOLVED_DEP-python3-github}
 python3-graphviz:
 - python3-graphviz@meta-python
+python3-grpc-tools:
+- python3-grpcio-tools@meta-python
+python3-grpcio:
+- python3-grpcio@meta-python
 python3-httpx:
 - python3-httpx@meta-python
+python3-imageio:
+- python3-imageio@meta-python
 python3-img2pdf:
 - python3-img2pdf@meta-ros-common
 python3-importlib-metadata:
 - python3-importlib-metadata@meta-python
 python3-importlib-resources:
 - python3@openembedded-core
+python3-influxdb:
+- ${ROS_UNRESOLVED_DEP-python3-influxdb}
 python3-jinja2:
 - python3-jinja2@openembedded-core
 python3-jsonschema:
@@ -670,10 +711,14 @@ python3-mypy:
 - python3-mypy@meta-ros-common
 python3-natsort:
 - python3-natsort@meta-python
+python3-nose:
+- python3-nose@meta-ros-common
 python3-ntplib:
 - python3-ntplib@meta-python
 python3-numpy:
 - python3-numpy@openembedded-core
+python3-openai-pip:
+- ${ROS_UNRESOLVED_DEP-python3-openai-pip}
 python3-opencv:
 - opencv@meta-oe
 python3-osrf-pycommon:
@@ -684,6 +729,10 @@ python3-paho-mqtt:
 - python3-paho-mqtt@meta-python
 python3-pandas:
 - python3-pandas@meta-python
+python3-paramiko:
+- python3-paramiko@meta-ros-common
+python3-pexpect:
+- ${ROS_UNRESOLVED_DEP-python3-pexpect}
 python3-pil:
 - python3-pillow@meta-python
 python3-pip:
@@ -694,16 +743,24 @@ python3-ply:
 - python3-ply@openembedded-core
 python3-pre-commit:
 - python3-pre-commit@meta-python
+python3-progressbar:
+- ${ROS_UNRESOLVED_DEP-python3-progressbar}
 python3-protobuf:
 - python3-protobuf@meta-python
 python3-psutil:
 - python3-psutil@openembedded-core
+python3-pyaudio:
+- ${ROS_UNRESOLVED_DEP-python3-pyaudio}
 python3-pycodestyle:
 - python3-pycodestyle@meta-python
 python3-pydantic:
 - python3-pydantic@meta-python
 python3-pydot:
 - python3-pydot@meta-ros-common
+python3-pydub:
+- ${ROS_UNRESOLVED_DEP-python3-pydub}
+python3-pygments:
+- python3-pygments@openembedded-core
 python3-pygraphviz:
 - python3-pygraphviz@meta-ros-common
 python3-pykdl:
@@ -732,6 +789,8 @@ python3-requests:
 - python3-requests@openembedded-core
 python3-rich:
 - python3-rich@meta-python
+python3-rosdep:
+- ${ROS_UNRESOLVED_DEP-python3-rosdep}
 python3-rosdistro-modules:
 - python3-rosdistro@meta-ros-common
 python3-rospkg:
@@ -754,16 +813,24 @@ python3-setuptools:
 - python3-setuptools@openembedded-core
 python3-shapely:
 - python3-shapely@meta-ros2
+python3-skimage:
+- ${ROS_UNRESOLVED_DEP-python3-skimage}
+python3-sklearn:
+- ${ROS_UNRESOLVED_DEP-python3-sklearn}
 python3-smbus:
 - python3-smbus@meta-python
 python3-smbus2:
 - python3-smbus2@meta-python
+python3-soundfile:
+- ${ROS_UNRESOLVED_DEP-python3-soundfile}
 python3-sphinx:
 - python3-sphinx@openembedded-core
 python3-tabulate:
 - python3-tabulate@meta-python
 python3-termcolor:
 - python3-termcolor@meta-python
+python3-texttable:
+- python3-texttable@meta-python
 python3-tk:
 - python3-tkinter@openembedded-core
 python3-toml:
@@ -782,6 +849,8 @@ python3-types-pyyaml:
 - python3-types-pyyaml@meta-ros-common
 python3-typing-extensions:
 - python3-typing-extensions@openembedded-core
+python3-tz:
+- ${ROS_UNRESOLVED_DEP-python3-tz}
 python3-ujson:
 - python3-ujson@meta-python
 python3-unidiff:
@@ -790,6 +859,8 @@ python3-uvicorn:
 - python3-uvicorn@meta-python
 python3-uvloop:
 - python3-uvloop@meta-ros2
+python3-validators:
+- python3-validators@meta-python
 python3-vcstool:
 - python3-vcstool@meta-ros-common
 python3-venv:
@@ -864,6 +935,8 @@ qt6-multimedia-dev:
 - qtmultimedia@meta-qt6
 qt6-scxml-dev:
 - qtscxml@meta-qt6
+qt6-svg-dev:
+- qtsvg@meta-qt6
 qtbase5-dev:
 - qtbase@meta-qt5
 qtbase5-private-dev:
@@ -886,12 +959,16 @@ rti-connext-dds-7.7.0:
 - ${ROS_UNRESOLVED_DEP-rti-connext-dds-7.7.0}
 ruby:
 - ${ROS_UNRESOLVED_DEP-ruby}
+rustc:
+- ${ROS_UNRESOLVED_DEP-rustc}
 sdl2:
 - libsdl2@openembedded-core
 simde:
 - simde@meta-ros2
 socat:
 - socat@openembedded-core
+sound-theme-freedesktop:
+- sound-theme-freedesktop@meta-oe
 spacenavd:
 - ${ROS_UNRESOLVED_DEP-spacenavd}
 spdlog:
@@ -921,6 +998,8 @@ tl_expected:
 - ${ROS_UNRESOLVED_DEP-tl-expected}
 udev:
 - udev@openembedded-core
+uhubctl:
+- ${ROS_UNRESOLVED_DEP-uhubctl}
 uncrustify:
 - uncrustify@meta-ros-common
 unzip:
