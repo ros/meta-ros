@@ -19,7 +19,7 @@ ROS_CN = "open_manipulator"
 ROS_BPN = "open_manipulator_bringup"
 
 ROS_BUILD_DEPENDS = "\
-    dynamixel-hardware-interface \
+    ${ROS_UNRESOLVED_DEP-dynamixel-hardware-interface} \
     rclpy \
     ros-gz-bridge \
     ros-gz-image \
@@ -29,7 +29,7 @@ ROS_BUILD_DEPENDS = "\
 ROS_BUILDTOOL_DEPENDS = ""
 
 ROS_EXPORT_DEPENDS = "\
-    dynamixel-hardware-interface \
+    ${ROS_UNRESOLVED_DEP-dynamixel-hardware-interface} \
     rclpy \
     ros-gz-bridge \
     ros-gz-image \
@@ -39,7 +39,7 @@ ROS_EXPORT_DEPENDS = "\
 ROS_BUILDTOOL_EXPORT_DEPENDS = ""
 
 ROS_EXEC_DEPENDS = "\
-    dynamixel-hardware-interface \
+    ${ROS_UNRESOLVED_DEP-dynamixel-hardware-interface} \
     gz-ros2-control \
     open-manipulator-description \
     rclpy \
