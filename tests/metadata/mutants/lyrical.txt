@@ -55,3 +55,7 @@ meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@18078e33 gap
 # unmapped key matters can't be told from the files (many are test-only
 # dependencies, which never reach DEPENDS).
 meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@7770d221 gap
+# aws skips aws-sdk-cpp-vendor as untested with meta-aws: a policy, not a
+# missing dependency (its dependencies resolve here), so only a build of it
+# shows what the skip avoids.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@ac8ca39c gap
