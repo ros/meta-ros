@@ -63,3 +63,7 @@ meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@7770d221 gap
 # missing dependency (its dependencies resolve here), so only a build of it
 # shows what the skip avoids.
 meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@ac8ca39c gap
+# Nothing in these layers needs backward-ros-native or nativesdk-backward-ros
+# (only an SDK or a recipe outside meta-ros could). Deleting a BBCLASSEXTEND
+# that something here needs is killed: world and test_buildtools_resolve.
+meta-ros2-lyrical/recipes-bbappends/backward-ros/backward-ros_1.0.8-5.bbappend@435cb271 gap
