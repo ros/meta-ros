@@ -24,6 +24,7 @@ kind:ROS_BUILDTOOL_DEPENDS gap   # native tools do_configure/do_compile run; no 
 kind:ROS_BUILDTOOL_EXPORT_DEPENDS gap  # as ROS_BUILDTOOL_DEPENDS, for the recipes that depend on this one
 kind:ROS_EXPORT_DEPENDS gap      # headers and CMake configs dependent recipes find in do_configure
 kind:RDEPENDS gap                # survives for a runtime dependency added (ament-xmllint needs xmllint): only running the package shows it; deleting a :remove of one nothing provides is killed by world
+kind:ROS_EXEC_DEPENDS gap        # as RDEPENDS; a :remove of a package that ends up empty (sophus: headers only) shows only in do_package/do_rootfs, since the parse lists it
 kind:BBCLASSEXTEND gap           # survives only when nothing here needs the variant (an SDK or another layer might); when something does, world or test_buildtools_resolve kill it
 kind:ROS_BUILD_DEPENDS gap       # headers and CMake configs do_configure finds
 kind:DEPENDS gap                 # as ROS_BUILD_DEPENDS
