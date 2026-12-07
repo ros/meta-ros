@@ -300,6 +300,20 @@ class LayerConf(rosmeta.MetadataTest, unittest.TestCase):
             problems[own] = "LAYERVERSION_%s is %r, but meta-ros-common's is %r" % (own, actual, expected)
         self.check(problems, "layer version problem")
 
+    def test_baseline_platform_is_a_release_platform(self):
+        """ROS_DISTRO_BASELINE_PLATFORM (ros-distro.inc; ros_distro.bbclass
+        adds it to DISTROOVERRIDES) is one of the platforms the ROS distro
+        is released for, as superflore records them in
+        ROS_DISTRO_RELEASE_PLATFORMS. It goes stale when a distro moves to a
+        new Ubuntu release."""
+        platform = rosmeta.getvar("ROS_DISTRO_BASELINE_PLATFORM")
+        platforms = (rosmeta.getvar("ROS_DISTRO_RELEASE_PLATFORMS") or "").split()
+        problems = {}
+        if platform not in platforms:
+            problems["ROS_DISTRO_BASELINE_PLATFORM"] = (
+                "ROS_DISTRO_BASELINE_PLATFORM is %r, not one of %s" % (platform, " ".join(platforms)))
+        self.check(problems, "baseline platform problem")
+
     def test_layer_series_matches_meta_ros(self):
         """The distro layer's LAYERSERIES_COMPAT is meta-ros-common's, and
         names a release this oe-core is: each branch of meta-ros declares its
