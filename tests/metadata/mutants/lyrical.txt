@@ -113,3 +113,6 @@ meta-ros2-lyrical/recipes-devtools/python/python3-rosdoc2_0.2.1.bb@f111a1ba equi
 # in ROS_TEST_DEPENDS, so without the skip it resolves. Whether it builds
 # without nav2-bringup only a build shows.
 meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-recipe-blacklist.inc@7bfdce79 gap
+# A choice, not a dependency: aws-sdk-cpp-vendor resolves without meta-aws,
+# but is skipped as untested with it. Nothing in the metadata says so.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-recipe-blacklist.inc@a7b08822 gap
