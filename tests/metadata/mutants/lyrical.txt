@@ -34,6 +34,7 @@ kind:SRCREV gap                  # which commit: only do_fetch and the build sho
 kind:LIC_FILES_CHKSUM gap        # do_populate_lic checks it against the fetched sources
 kind:export gap                  # environment for the build tasks
 kind:PACKAGECONFIG gap           # build options
+kind:ROS_TEST_DEPENDS equivalent # informational only (REP-149): no task reads it
 kind:ROS_BUILD_TYPE gap          # which build class (cmake, ament_cmake): only do_configure shows the difference
 
 # --- Individual mutants -----------------------------------------------------
