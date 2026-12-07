@@ -255,14 +255,15 @@ def child_fingerprint(spec, logfile, out):
         return json.load(f)
 
 
-def child_tests(scope, logfile, out):
+def child_tests(scope, logfile, out, all_tests=False):
     env = dict(os.environ)
     env.pop("ROS_METADATA_TEST_SCOPE", None)
     if scope is not None:
         env["ROS_METADATA_TEST_SCOPE"] = " ".join(scope)
     if os.path.exists(out):
         os.unlink(out)
-    rc = run([sys.executable, os.path.join(TESTS, "runtests.py"), "--json", out], logfile, env)
+    rc = run([sys.executable, os.path.join(TESTS, "runtests.py"), "--json", out]
+             + ([] if all_tests else ["--failfast"]), logfile, env)
     results = {}
     if os.path.exists(out):
         with open(out) as f:
@@ -373,6 +374,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--untriaged", action="store_true", help="skip mutants already triaged")
     ap.add_argument("--list", action="store_true", help="list the mutants and exit")
+    ap.add_argument("--all-tests", action="store_true",
+                    help="run every test on each mutant, not only up to the first failure")
     ap.add_argument("--no-baseline-tests", action="store_true",
                     help="trust that the unmutated tests pass")
     ap.add_argument("--fingerprint", metavar="OUT", help=argparse.SUPPRESS)
@@ -459,7 +462,7 @@ def main():
     if baseline is None:
         sys.exit("can't parse the unmutated metadata; see %s/baseline.log" % work)
     if not args.no_baseline_tests:
-        rc, results = child_tests(None, os.path.join(work, "baseline.log"), os.path.join(work, "results.json"))
+        rc, results = child_tests(None, os.path.join(work, "baseline.log"), os.path.join(work, "results.json"), True)
         if rc or not results:
             sys.exit("the unmutated tests fail; fix that first (see %s/baseline.log)" % work)
         log("baseline: %d tests pass (%.1f min)" % (len(results), (time.monotonic() - start) / 60))
@@ -486,7 +489,7 @@ def main():
                     outcome = "equivalent"
                 else:
                     scope = spec.get("local") if not spec.get("global") else None
-                    rc, results = child_tests(scope, logfile, os.path.join(work, "results.json"))
+                    rc, results = child_tests(scope, logfile, os.path.join(work, "results.json"), args.all_tests)
                     outcome, failed = classify(rc, results)
             row = {"id": m["id"], "file": m["file"], "line": m["first"], "kind": m["kind"],
                    "statement": m["statement"], "outcome": outcome, "failed": failed,

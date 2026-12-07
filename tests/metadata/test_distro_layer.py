@@ -21,6 +21,8 @@ def setUpModule():
 
 class Licenses(rosmeta.MetadataTest, unittest.TestCase):
 
+    slow = True  # parses every distro recipe
+
     def test_every_license_has_generic_text(self):
         """Every license name in LICENSE has a generic license text, or a
         SPDXLICENSEMAP entry leading to one, as oe-core's license-exists QA
@@ -62,6 +64,8 @@ def local_urls(d):
 
 
 class Sources(rosmeta.MetadataTest, unittest.TestCase):
+
+    slow = True  # parses every distro recipe
 
     def test_local_files_exist(self):
         """Every file:// entry in SRC_URI is found on FILESPATH, including in

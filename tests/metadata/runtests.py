@@ -5,7 +5,11 @@
   runtests.py                  every test_*.py module here
   runtests.py -k license       only tests whose name matches
   runtests.py test_lyrical     only the named modules, classes or tests
-  runtests.py --json FILE      also write {test id: PASSED|FAILED|ERROR|SKIPPED}
+  runtests.py --json FILE      also write {test id: PASSED|FAILED|ERROR|SKIPPED|NOTRUN}
+  runtests.py --failfast       stop at the first failure
+
+Tests run cheapest first: a test class with "slow = True" (one that parses
+recipes one by one) runs after the others.
 
 Shuts the shared bitbake server down explicitly once the tests are done:
 leaving that to interpreter exit can hang.
@@ -36,6 +40,9 @@ def main():
         i = args.index("--json")
         json_out = args[i + 1]
         del args[i:i + 2]
+    failfast = "--failfast" in args
+    if failfast:
+        args.remove("--failfast")
     patterns = []
     while "-k" in args:
         i = args.index("-k")
@@ -48,12 +55,15 @@ def main():
         suite = loader.loadTestsFromNames(args)
     else:
         suite = loader.discover(HERE, pattern="test_*.py", top_level_dir=HERE)
-    # The runner drops each test from the suite once it has run
-    statuses = {t.id(): "PASSED" for t in _tests(suite)}
+    tests = sorted(_tests(suite), key=lambda t: bool(getattr(t, "slow", False)))
+    suite = unittest.TestSuite(tests)
+    statuses = {t.id(): "NOTRUN" for t in tests}
     ok = False
     try:
-        result = unittest.TextTestRunner(verbosity=2).run(suite)
+        result = unittest.TextTestRunner(verbosity=2, failfast=failfast).run(suite)
         ok = result.wasSuccessful()
+        # Tests run in order, so the first testsRun ran (failfast stops early)
+        statuses.update({t.id(): "PASSED" for t in tests[:result.testsRun]})
         for status, items in (("FAILED", result.failures), ("ERROR", result.errors),
                               ("SKIPPED", result.skipped)):
             statuses.update({t.id(): status for t, _ in items})

@@ -1,0 +1,32 @@
+# Triage of the mutants scripts/mutate-metadata.py makes of meta-ros2-lyrical.
+#
+#   <mutant id> <status>   # why
+#   kind:<kind> <status>   # why, for every mutant of a kind (see --list)
+#
+# status: "gap" for a mutant the metadata tests can't catch, which survives
+# by design; "equivalent" for one that changes nothing here but is kept on
+# purpose. A mutant's own line overrides its kind's. A survivor that has no
+# line here is reported as MISSED: write a test, or add a line with a reason.
+# See docs/mutation-testing.md.
+
+# --- Only a build shows these ---------------------------------------------
+# What a compile, link, configure or install needs isn't in the metadata:
+# it's in the sources. Parsing can't tell a needed one from a stale one.
+kind:CXXFLAGS gap                # -Wno-error=... for do_compile
+kind:CFLAGS gap                  # as CXXFLAGS
+kind:LDFLAGS gap                 # do_compile/link; most are per-architecture
+kind:EXTRA_OECMAKE gap           # CMake options for do_configure
+kind:OECMAKE_GENERATOR gap       # do_configure
+kind:ROS_BUILDTOOL_DEPENDS gap   # native tools do_configure/do_compile run; no rule predicts them (see docs)
+kind:ROS_BUILD_DEPENDS gap       # headers and CMake configs do_configure finds
+kind:DEPENDS gap                 # as ROS_BUILD_DEPENDS
+kind:inherit gap                 # pkgconfig, python3native, ros_insane_dev_so, ...: configure, compile or package QA
+kind:function gap                # do_install:append and similar: what they change only exists after the task runs
+kind:FILES gap                   # packaging: do_package and its QA
+kind:INSANE_SKIP gap             # package QA
+kind:ALLOW_EMPTY gap             # do_package
+kind:PACKAGES gap                # do_package
+kind:SRCREV gap                  # which commit: only do_fetch and the build show the difference
+kind:LIC_FILES_CHKSUM gap        # do_populate_lic checks it against the fetched sources
+kind:export gap                  # environment for the build tasks
+kind:PACKAGECONFIG gap           # build options
