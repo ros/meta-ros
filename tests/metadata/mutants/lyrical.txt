@@ -57,6 +57,7 @@ kind:BBMASK gap                  # survives when the mask leaves a recipe to ano
 kind:ROS_WORLD_SKIP_GROUPS gap   # survives when what the group skips is skipped anyway (libqglviewer: octovis, also qt6), unused (gripper), or skipped as a policy (aws); a group whose recipes would then fail is killed
 kind:ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES_DEPENDING_ON gap  # generated skip-groups lists (generate-skip-groups.py): ros_world_skip already drops what they list when its recipe is skipped
 kind:skip-group-remove gap       # the RDEPENDS:${PN}:remove line of each of those lists: the same
+kind:ROS_SUPERFLORE_GENERATED_ARCH_SPECIFIC gap  # packages world leaves out on some machines (libpointmatcher on x86-64): why only a build for that machine shows
 
 # --- Individual mutants -----------------------------------------------------
 # The priority decides between recipes of the same name in several layers,

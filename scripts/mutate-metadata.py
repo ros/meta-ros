@@ -125,6 +125,8 @@ def kind(statement):
         return "skip-group-remove"
     if name.startswith("ROS_UNRESOLVED_DEP-"):
         return "ROS_UNRESOLVED_DEP"
+    if name.startswith("ROS_SUPERFLORE_GENERATED_ARCH_SPECIFIC"):
+        return "ROS_SUPERFLORE_GENERATED_ARCH_SPECIFIC"
     if name.startswith("ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES_DEPENDING_ON_"):
         return "ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES_DEPENDING_ON"
     if name.startswith(("PREFERRED_VERSION_", "PREFERRED_PROVIDER_")):
