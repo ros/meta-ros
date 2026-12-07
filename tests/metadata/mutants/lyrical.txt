@@ -69,3 +69,9 @@ meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@ac8ca39c gap
 # (only an SDK or a recipe outside meta-ros could). Deleting a BBCLASSEXTEND
 # that something here needs is killed: world and test_buildtools_resolve.
 meta-ros2-lyrical/recipes-bbappends/backward-ros/backward-ros_1.0.8-5.bbappend@435cb271 gap
+# libg2o is skipped here (nothing provides suitesparse), and opengl is a
+# DISTRO_FEATURE, so mesa and libglu stay anyway: only a configuration
+# without opengl that builds libg2o shows the difference.
+meta-ros2-lyrical/recipes-bbappends/libg2o/libg2o_2020.5.29-7.bbappend@7c8d2e97
+meta-ros2-lyrical/recipes-bbappends/libg2o/libg2o_2020.5.29-7.bbappend@ed19ef4e
+meta-ros2-lyrical/recipes-bbappends/libg2o/libg2o_2020.5.29-7.bbappend@51a619f5 gap
