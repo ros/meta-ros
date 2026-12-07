@@ -299,6 +299,35 @@ class LayerConf(rosmeta.MetadataTest, unittest.TestCase):
         self.check(problems, "layer series problem")
 
 
+class Vendored(rosmeta.MetadataTest, unittest.TestCase):
+
+    slow = True  # parses every distro recipe
+
+    def test_vendored_versions_are_selected(self):
+        """A vendor package built against the system's library (DESCRIPTION
+        "Vendor package for: <name> <version>", e.g. gz-math-vendor) gets the
+        version of <name> it vendors: the one bitbake selects for <name>,
+        through PREFERRED_VERSION_<name> in ros-distro-preferred-versions.inc
+        when several are available."""
+        tinfoil = rosmeta.session()
+        pns = set(rosmeta.recipe_ids().values())
+        problems = {}
+        for real, fn in rosmeta.distro_recipes().items():
+            d = rosmeta.parse(fn)
+            m = re.match(r"Vendor package for: (\S+) (\d[\w.]*)", d.getVar("DESCRIPTION") or "")
+            if not m or m.group(1) not in pns:
+                continue  # vendors something this layer doesn't build from a recipe
+            name, version = m.groups()
+            if name not in (d.getVar("DEPENDS") or "").split():
+                continue  # builds its own copy
+            best = tinfoil.find_best_provider(name)[3]
+            selected = rosmeta.recipecache().pkg_pepvpr[best][1] if best else None
+            if selected != version:
+                problems["%s:%s" % (d.getVar("PN"), name)] = "%s vendors %s %s, but bitbake selects %s %s" % (
+                    d.getVar("PN"), name, version, name, selected)
+        self.check(problems, "vendored version(s) not selected")
+
+
 class Supported(rosmeta.MetadataTest, unittest.TestCase):
 
     def test_supported_packages_are_buildable(self):

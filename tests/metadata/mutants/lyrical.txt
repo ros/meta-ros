@@ -37,3 +37,8 @@ kind:PACKAGECONFIG gap           # build options
 # both lyrical and another layer, and lyrical's versions are higher anyway,
 # so nothing changes without it, here.
 meta-ros2-lyrical/conf/layer.conf@5d9ea74d gap
+# Each pins a version older than the newest available (pcl 1.14.1+git,
+# graphviz 14.1.5): carried over from rolling for what the ROS sources build
+# against, which only a build shows.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-preferred-versions.inc@e412c937 gap
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-preferred-versions.inc@c474d8c6 gap

@@ -197,15 +197,19 @@ PINNED = {"DATETIME": "20000101000000", "DATE": "20000101", "TIME": "000000", "P
           "BB_ORIGENV": ""}
 
 
-def datastore_digest(d):
+def datastore_digest(d, config=None):
     """A digest of every variable of a datastore, expanded, with its flags.
     Values compare as sorted words: some are built from Python sets, whose
-    order differs from one process to the next."""
+    order differs from one process to the next. With config ({name: value}
+    of the configuration), only the variables the recipe sets or changes:
+    a configuration variable counts through what it changes in recipes."""
     for key, value in PINNED.items():
         d.setVar(key, value)
     items = []
     for key in sorted(d.keys()):
         if key.startswith("__") or key in VOLATILE:
+            continue
+        if config is not None and key in config and config[key] == d.getVar(key, False):
             continue
         try:
             value = d.getVar(key)
@@ -228,7 +232,9 @@ def fingerprint(spec):
     ids = {}
     for fn in list(rosmeta.recipe_ids()) + list(rosmeta.skipped()):
         ids.setdefault(rosmeta.realfn(fn), []).append(fn)
-    skipped = rosmeta.skipped()
+    # A skip reason can list a Python set, in a different order each process
+    skipped = {fn: " ".join(sorted(re.findall(r"[^\s'\"]+", str(why))))
+               for fn, why in rosmeta.skipped().items()}
     pns = {}
     for fn, pn in sorted(rosmeta.recipe_ids().items(), key=lambda i: (i[0].count(":"), i[0])):
         pns.setdefault(pn, fn)
@@ -244,9 +250,18 @@ def fingerprint(spec):
             r["pv"] = rc.pkg_pepvpr.get(fn)
         world["skipped"] = skipped
         result["world"] = hashlib.sha256(json.dumps(world, sort_keys=True).encode()).hexdigest()
+    if spec.get("names"):
+        config = {}
+        cd = rosmeta.config()
+        for key in cd.keys():
+            if not key.startswith("__"):
+                try:
+                    config[key] = cd.getVar(key, False)
+                except Exception:  # noqa: BLE001 - compared as different
+                    pass
     for name in spec.get("names", []):
         if name in pns:
-            result["recipe " + name] = datastore_digest(tinfoil.parse_recipe_file(pns[name]))
+            result["recipe " + name] = datastore_digest(tinfoil.parse_recipe_file(pns[name]), config)
     rosmeta.close()
     return result
 
