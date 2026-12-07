@@ -1,0 +1,227 @@
+# SPDX-License-Identifier: MIT
+"""Properties every recipe of the configured ROS distro layer must have.
+
+Each test checks, from parsed metadata, something that would otherwise only
+fail in a build: a QA error, a fetch error, "Nothing PROVIDES ...".
+"Distro recipes" are the recipes in the distro layer, generated or not, and
+the recipes elsewhere that the distro layer appends to.
+"""
+import glob
+import importlib.util
+import os
+import re
+import unittest
+
+import rosmeta
+
+
+def setUpModule():
+    rosmeta.session()
+
+
+class Licenses(rosmeta.MetadataTest, unittest.TestCase):
+
+    def test_every_license_has_generic_text(self):
+        """Every license name in LICENSE has a generic license text, or a
+        SPDXLICENSEMAP entry leading to one, as oe-core's license-exists QA
+        check (an error) requires in do_populate_lic. superflore copies
+        package.xml's license, often a non-SPDX name such as "BSD" that a
+        bbappend has to correct."""
+        import oe.license
+        config = rosmeta.config()
+        known = set()
+        for directory in [config.getVar("COMMON_LICENSE_DIR")] + (config.getVar("LICENSE_PATH") or "").split():
+            if os.path.isdir(directory):
+                known.update(os.listdir(directory))
+        problems = {}
+        for real, fn in rosmeta.distro_recipes().items():
+            d = rosmeta.parse(fn)
+            pn, value = d.getVar("PN"), d.getVar("LICENSE") or ""
+            try:
+                names = oe.license.list_licenses(value)
+            except oe.license.LicenseError as e:
+                problems["%s:syntax" % pn] = "%s: LICENSE = %r doesn't parse: %s" % (rosmeta.short(real), value, e)
+                continue
+            for name in sorted(n.replace("+", "").replace("*", "") for n in names):
+                if (name in known or name == "CLOSED" or d.getVarFlag("SPDXLICENSEMAP", name) in known
+                        or d.getVarFlag("NO_GENERIC_LICENSE", name)):
+                    continue
+                problems["%s:%s" % (pn, name)] = "%s: no generic license text for %r (LICENSE = %r)" % (
+                    rosmeta.short(real), name, value)
+        self.check(problems, "license problem")
+
+
+def local_urls(d):
+    """{file:// url: the path the fetcher resolves it to} in SRC_URI."""
+    import bb.fetch2
+    urls = {}
+    for url in (d.getVar("SRC_URI") or "").split():
+        if url.startswith("file://"):
+            urls[url] = os.path.realpath(bb.fetch2.Fetch([url], d).localpath(url))
+    return urls
+
+
+class Sources(rosmeta.MetadataTest, unittest.TestCase):
+
+    def test_local_files_exist(self):
+        """Every file:// entry in SRC_URI is found on FILESPATH, or do_fetch
+        fails. A bbappend that adds a patch also has to extend
+        FILESEXTRAPATHS to the directory the patch is in."""
+        problems = {}
+        for real, fns in rosmeta.distro_recipe_ids().items():
+            for fn in fns:
+                d = rosmeta.parse(fn)
+                for url, path in local_urls(d).items():
+                    if not os.path.exists(path):
+                        problems["%s:%s" % (d.getVar("PN"), url)] = "%s (%s): %s isn't on FILESPATH" % (
+                            rosmeta.short(real), d.getVar("PN"), url)
+        self.check(problems, "missing file")
+
+    @staticmethod
+    def _patch_dirs(real):
+        """The directories of the distro layer's bbappends (or recipe) for a
+        recipe, which is where its local files are."""
+        layer = rosmeta.distro_layer()
+        return {os.path.dirname(os.path.realpath(f))
+                for f in [real] + rosmeta.appends(real) if rosmeta.in_dir(f, layer)}
+
+    def test_every_patch_is_used(self):
+        """Every patch in the distro layer is applied by some recipe, skipped
+        or not: its SRC_URI resolves to it through FILESPATH. An unused patch
+        is usually left behind when its bbappend stopped adding it, e.g.
+        when the recipe was regenerated."""
+        recipes = rosmeta.distro_recipe_ids(in_scope=False, include_skipped=True)
+        dirs = {real: self._patch_dirs(real) for real in recipes}
+        limit = rosmeta.scope()
+        checked_dirs = set().union(*[dirs[r] for r in recipes if limit is None or r in limit])
+        used = set()
+        for real, fns in recipes.items():
+            # Only recipes sharing a directory with the checked patches can use them
+            if dirs[real] & checked_dirs:
+                for fn in fns:
+                    used.update(local_urls(rosmeta.parse(fn)).values())
+        layer = rosmeta.distro_layer()
+        if limit is None:
+            # Everything, including directories no bbappend uses any more
+            checked_dirs = glob.glob(os.path.join(layer, "recipes-*"))
+        patches = set()
+        for directory in checked_dirs:
+            for ext in ("patch", "diff"):
+                patches.update(os.path.realpath(p)
+                               for p in glob.glob(os.path.join(directory, "**", "*." + ext), recursive=True))
+        problems = {rosmeta.short(p): rosmeta.short(p) for p in patches - used if rosmeta.in_dir(p, layer)}
+        self.check(problems, "patch(es) no recipe applies")
+
+    def test_patches_have_upstream_status(self):
+        """Every patch in the distro layer has an Upstream-Status line, as
+        oe-core's patch-status QA check requires."""
+        problems = {}
+        for path in glob.glob(os.path.join(rosmeta.distro_layer(), "recipes-*", "**", "*.patch"), recursive=True):
+            with open(path, errors="replace") as f:
+                if not re.search(r"^Upstream-Status: *\S", f.read(), re.MULTILINE):
+                    problems[rosmeta.short(path)] = rosmeta.short(path)
+        self.check(problems, "patch(es) without Upstream-Status")
+
+
+class Classes(rosmeta.MetadataTest, unittest.TestCase):
+
+    def test_recipes_inherit_distro_class(self):
+        """Every recipe in the distro layer inherits ros_distro_<ROS_DISTRO>,
+        which is what sets ROS_DISTRO for it (see that class)."""
+        inherits = rosmeta.recipecache().inherits
+        layer = rosmeta.distro_layer()
+        wanted = "ros_distro_%s.bbclass" % rosmeta.ros_distro()
+        problems = {}
+        for real, fn in rosmeta.distro_recipes().items():
+            if rosmeta.in_dir(real, layer) and not any(c.endswith("/" + wanted) for c in inherits.get(fn, ())):
+                problems[rosmeta.short(real)] = "%s doesn't inherit %s" % (rosmeta.short(real), wanted)
+        self.check(problems, "recipe(s) without the distro class")
+
+
+def _world_skips_script():
+    path = os.path.join(rosmeta.meta_ros_dir(), "scripts", "generate-world-skips.py")
+    spec = importlib.util.spec_from_file_location("generate_world_skips", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def world_data():
+    """The recipes that aren't skipped, as generate-world-skips.py's dump()
+    records them for its resolve()."""
+    rc = rosmeta.recipecache()
+    by_fn = {}
+    for attr in ("packages", "rproviders"):
+        for name, fns in getattr(rc, attr).items():
+            for fn in fns:
+                by_fn.setdefault((attr, fn), set()).add(name)
+    recipes = {}
+    for fn, pn in rc.pkg_fn.items():
+        rundeps = set()
+        for deps in rc.rundeps[fn].values():
+            rundeps.update(deps)
+        recipes[fn] = {
+            "pn": pn,
+            "depends": sorted(set(rc.deps[fn])),
+            "rundeps": sorted(rundeps),
+            "provides": sorted(set(rc.fn_provides.get(fn, [])) | {pn}),
+            "packages": sorted(by_fn.get(("packages", fn), ())),
+            "rprovides": sorted(by_fn.get(("rproviders", fn), ())),
+        }
+    return {
+        "recipes": recipes,
+        "assume_provided": (rosmeta.getvar("ASSUME_PROVIDED") or "").split(),
+        "dynamic": sorted(rc.packages_dynamic.keys()),
+    }
+
+
+def is_native(pn):
+    return pn.endswith(("-native", "-nativesdk", "-cross", "-crosssdk")) or pn.startswith("nativesdk-")
+
+
+class World(rosmeta.MetadataTest, unittest.TestCase):
+
+    def test_meta_ros_recipes_resolve(self):
+        """Every meta-ros target recipe that "bitbake world" builds (the
+        version bitbake prefers, not skipped) has a provider for each build
+        and runtime dependency, transitively; otherwise world, and with it
+        yocto-check-layer's test_world, stops with "Nothing PROVIDES". A
+        recipe that can't have one must be skipped, through
+        ros-distro-recipe-blacklist.inc or the generated
+        ros-distro-recipe-unavailable.inc (scripts/generate-world-skips.py)."""
+        bad, recipes = _world_skips_script().resolve(world_data())
+        meta_ros = rosmeta.meta_ros_dir()
+        problems = {}
+        for fn, causes in bad.items():
+            pn = recipes[fn]["pn"]
+            if fn.startswith("virtual:") or is_native(pn) or not rosmeta.in_dir(fn, meta_ros):
+                continue
+            preferred = rosmeta.session().find_best_provider(pn)[3]
+            if preferred and os.path.realpath(preferred) != os.path.realpath(fn):
+                continue  # world builds another version of it
+            problems[pn] = "%s (%s): nothing provides %s" % (pn, rosmeta.short(fn), ", ".join(sorted(causes)))
+        self.check(problems, "unbuildable recipe(s)")
+
+
+class Sdk(rosmeta.MetadataTest, unittest.TestCase):
+
+    def _available(self):
+        rc = rosmeta.recipecache()
+        return set(rc.packages) | set(rc.rproviders)
+
+    def test_sdk_packages_are_available(self):
+        """Every package in ROS_SDK_TARGET_PACKAGES and ROS_SDK_HOST_PACKAGES
+        (ros-sdk.inc; ros2-image-sdktest and packagegroup-ros2-dev install
+        them) is provided by a recipe that isn't skipped; otherwise
+        populate_sdk fails."""
+        available = self._available()
+        problems = {}
+        for var in ("ROS_SDK_TARGET_PACKAGES", "ROS_SDK_HOST_PACKAGES"):
+            for pkg in (rosmeta.getvar(var) or "").split():
+                if pkg not in available:
+                    problems["%s:%s" % (var, pkg)] = "%s: nothing provides %s" % (var, pkg)
+        self.check(problems, "unavailable SDK package(s)")
+
+
+if __name__ == "__main__":
+    unittest.main()
