@@ -208,6 +208,25 @@ class World(rosmeta.MetadataTest, unittest.TestCase):
             problems[pn] = "%s (%s): nothing provides %s" % (pn, rosmeta.short(fn), ", ".join(sorted(causes)))
         self.check(problems, "unbuildable recipe(s)")
 
+    def test_buildtools_resolve(self):
+        """Every native recipe of the distro layer that
+        ROS_SUPERFLORE_GENERATED_BUILDTOOLS lists (ros_superflore_generated
+        extends a recipe to native for it) and that isn't skipped has a
+        provider for each dependency, transitively. Recipes depend on these
+        through ROS_BUILDTOOL_DEPENDS; world only builds the ones they
+        reach, so the test above doesn't see the rest. A native variant that
+        can't be built is taken out with ROS_SUPERFLORE_GENERATED_BUILDTOOLS:remove
+        in ros-distro.inc."""
+        bad, recipes = _world_skips_script().resolve(world_data())
+        layer = rosmeta.distro_layer()
+        tools = set((rosmeta.getvar("ROS_SUPERFLORE_GENERATED_BUILDTOOLS") or "").split())
+        problems = {}
+        for fn, causes in bad.items():
+            pn = recipes[fn]["pn"]
+            if pn in tools and rosmeta.in_dir(fn, layer):
+                problems[pn] = "%s (%s): nothing provides %s" % (pn, rosmeta.short(fn), ", ".join(sorted(causes)))
+        self.check(problems, "unbuildable build tool(s)")
+
 
 class LayerDepends(rosmeta.MetadataTest, unittest.TestCase):
 

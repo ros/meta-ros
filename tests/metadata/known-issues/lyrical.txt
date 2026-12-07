@@ -67,3 +67,8 @@ test_supported_packages_are_buildable navigation2   # needs meta-qt6 (nav2-rviz-
 test_supported_packages_are_buildable roboplan      # needs pinocchio (meta-python-ai) and robin-map
 test_supported_packages_are_buildable ros-gz        # needs ffmpeg, gz-common and gz-gui
 test_supported_packages_are_buildable ur            # needs moveit-ros-visualization (meta-qt6)
+# Native build tools nothing can build: ffmpeg has no native variant, and
+# ros2nodl isn't extended to native (not in ROS_SUPERFLORE_GENERATED_BUILDTOOLS)
+test_buildtools_resolve ament-nodl-native              # needs ros2nodl-native
+test_buildtools_resolve gz-common-vendor-native        # needs ffmpeg-native
+test_buildtools_resolve rmf-building-map-tools-native  # needs ffmpeg-native

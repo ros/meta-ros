@@ -86,7 +86,7 @@ def meta_ros_dir():
 
 
 def in_dir(path, directory):
-    return os.path.realpath(path).startswith(directory.rstrip("/") + "/")
+    return os.path.realpath(realfn(path)).startswith(directory.rstrip("/") + "/")
 
 
 def realfn(fn):
