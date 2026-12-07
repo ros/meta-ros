@@ -109,3 +109,7 @@ meta-ros2-lyrical/recipes-core/packagegroups/packagegroup-ros-world-lyrical.bb@7
 # Dead: python3-rosdoc2 fetches from git and doesn't inherit pypi, the
 # class that reads PYPI_PACKAGE. Deleting it is safe.
 meta-ros2-lyrical/recipes-devtools/python/python3-rosdoc2_0.2.1.bb@f111a1ba equivalent
+# Probably stale: nav2-system-tests needs nav2-bringup (skipped here) only
+# in ROS_TEST_DEPENDS, so without the skip it resolves. Whether it builds
+# without nav2-bringup only a build shows.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-recipe-blacklist.inc@7bfdce79 gap
