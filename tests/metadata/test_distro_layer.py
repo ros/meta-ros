@@ -205,6 +205,54 @@ class World(rosmeta.MetadataTest, unittest.TestCase):
         self.check(problems, "unbuildable recipe(s)")
 
 
+class LayerDepends(rosmeta.MetadataTest, unittest.TestCase):
+
+    def test_dependencies_come_from_declared_layers(self):
+        """Every build and runtime dependency of a recipe in the distro layer
+        has a provider in the layer itself or in a layer it declares in
+        LAYERDEPENDS, directly or through those layers' own LAYERDEPENDS.
+        Otherwise a user with only the declared layers gets "Nothing
+        PROVIDES", and yocto-check-layer can't add the missing layer."""
+        config = rosmeta.config()
+        collections = (config.getVar("BBFILE_COLLECTIONS") or "").split()
+        patterns = {c: re.compile(config.getVar("BBFILE_PATTERN_" + c) or "^$") for c in collections}
+
+        def layer_of(fn):
+            real = rosmeta.realfn(fn)
+            matches = [c for c, p in patterns.items() if p.match(real)]
+            return max(matches, key=lambda c: len(patterns[c].pattern)) if matches else None
+
+        def depends(c):
+            words = (config.getVar("LAYERDEPENDS_" + c) or "").split()
+            return [w for w in words if not w.startswith("(") and not w.endswith(")")]
+
+        layer = layer_of(next(iter(rosmeta.distro_recipes(in_scope=False).values())))
+        allowed, todo = set(), [layer]
+        while todo:
+            c = todo.pop()
+            if c not in allowed:
+                allowed.add(c)
+                todo.extend(depends(c))
+        data = world_data()
+        assume = set(data["assume_provided"])
+        providers, rproviders = {}, {}
+        for fn, r in data["recipes"].items():
+            for p in r["provides"]:
+                providers.setdefault(p, set()).add(layer_of(fn))
+            for p in r["packages"] + r["rprovides"]:
+                rproviders.setdefault(p, set()).add(layer_of(fn))
+        problems = {}
+        for fn, r in data["recipes"].items():
+            if layer_of(fn) != layer:
+                continue
+            for dep, table in [(d, providers) for d in r["depends"]] + [(d, rproviders) for d in r["rundeps"]]:
+                if dep in assume or dep not in table or table[dep] & allowed:
+                    continue  # unprovided dependencies are test_meta_ros_recipes_resolve's
+                problems["%s:%s" % (r["pn"], dep)] = "%s depends on %s, provided only by %s" % (
+                    r["pn"], dep, ", ".join(sorted(str(c) for c in table[dep])))
+        self.check(problems, "dependencies on undeclared layers")
+
+
 class Supported(rosmeta.MetadataTest, unittest.TestCase):
 
     def test_supported_packages_are_buildable(self):

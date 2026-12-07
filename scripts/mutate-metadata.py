@@ -28,7 +28,8 @@ A survived mutant is either a missing test (write one that fails with the
 mutant and passes without it, then rerun it with --only) or a known gap: a
 statement whose effect only a build shows, e.g. a DEPENDS a compile needs.
 Record gaps in tests/metadata/mutants/<distro>.txt as "<id> gap # why" lines,
-and equivalents worth keeping as "<id> equivalent # why".
+or "kind:<kind> gap # why" for every mutant of a kind (see --list), and
+equivalents worth keeping as "<id> equivalent # why".
 
 Run inside a bitbake build directory (source oe-init-build-env) set up for
 the distro layer, as for tests/metadata/run, with the files to mutate
@@ -165,6 +166,11 @@ def mutated_text(text, m):
 def is_local(path):
     """Whether a mutant of this file only affects the recipes it is for."""
     return path.endswith((".bbappend", ".bb"))
+
+
+def triaged(triage, m):
+    """(status, why) for a mutant: its own line, else its kind's, else None."""
+    return triage.get(m["id"]) or triage.get("kind:" + m["kind"])
 
 
 def read_triage(distro):
@@ -315,13 +321,14 @@ def classify(rc, results):
     return ("killed" if failed or rc else "survived"), failed
 
 
-def verdict(outcome, triage):
+def verdict(outcome, triage, own):
+    """own: the triage is the mutant's own line, not its kind's."""
     status = triage[0] if triage else None
     if outcome == "survived":
         return "known gap" if status == "gap" else "MISSED"
     if outcome == "equivalent":
-        return "" if status in (None, "equivalent") else "triaged %s, but equivalent" % status
-    if outcome in KILLED and status:
+        return "" if status in (None, "equivalent") or not own else "triaged %s, but equivalent" % status
+    if outcome in KILLED and status and own:
         return "triaged %s, but caught: update the triage" % status
     return ""
 
@@ -409,7 +416,7 @@ def main():
     if args.kind:
         selected = [m for m in selected if m["kind"] in args.kind]
     if args.untriaged:
-        selected = [m for m in selected if m["id"] not in triage]
+        selected = [m for m in selected if not triaged(triage, m)]
     if args.per_kind:
         by_kind = {}
         for m in selected:
@@ -483,7 +490,7 @@ def main():
                     outcome, failed = classify(rc, results)
             row = {"id": m["id"], "file": m["file"], "line": m["first"], "kind": m["kind"],
                    "statement": m["statement"], "outcome": outcome, "failed": failed,
-                   "verdict": verdict(outcome, triage.get(m["id"])),
+                   "verdict": verdict(outcome, triaged(triage, m), m["id"] in triage),
                    "seconds": round(time.monotonic() - start, 1)}
             rows.append(row)
             log("[%d/%d] %s:%d %s: %s%s%s" % (
@@ -516,7 +523,7 @@ def write_report(work, rows, triage):
     lines += ["", "## Survived", "", "| Mutant | Line | Statement | Verdict |", "|---|---|---|---|"]
     for r in rows:
         if r["outcome"] == "survived":
-            why = triage.get(r["id"], ("", ""))[1]
+            why = (triaged(triage, r) or ("", ""))[1]
             lines.append("| `%s` | %d | `%s` | %s |" % (r["id"], r["line"], r["statement"].split("\n")[0][:70],
                                                        r["verdict"] + (": " + why if why else "")))
     lines += ["", "## Caught", "", "| Mutant | Line | Statement | Caught by |", "|---|---|---|---|"]
