@@ -161,13 +161,22 @@ class Classes(rosmeta.MetadataTest, unittest.TestCase):
 
     def test_recipes_inherit_distro_class(self):
         """Every recipe in the distro layer inherits ros_distro_<ROS_DISTRO>,
-        which is what sets ROS_DISTRO for it (see that class)."""
+        which is what sets ROS_DISTRO for it (see that class). Skipped
+        recipes too: a hand-written recipe that lost its require of the
+        generated one (fuse-ros) is skipped here, but builds elsewhere."""
         inherits = rosmeta.recipecache().inherits
         layer = rosmeta.distro_layer()
         wanted = "ros_distro_%s.bbclass" % rosmeta.ros_distro()
         problems = {}
-        for real, fn in rosmeta.distro_recipes().items():
-            if rosmeta.in_dir(real, layer) and not any(c.endswith("/" + wanted) for c in inherits.get(fn, ())):
+        for real, fns in rosmeta.distro_recipe_ids(include_skipped=True).items():
+            if not rosmeta.in_dir(real, layer):
+                continue
+            fn = fns[0]
+            if fn in inherits:
+                classes = inherits[fn]
+            else:  # skipped: not in the parse cache
+                classes = rosmeta.parse(fn).getVar("__inherit_cache", False) or []
+            if not any(c.endswith("/" + wanted) for c in classes):
                 problems[rosmeta.short(real)] = "%s doesn't inherit %s" % (rosmeta.short(real), wanted)
         self.check(problems, "recipe(s) without the distro class")
 

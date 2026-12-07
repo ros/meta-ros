@@ -42,6 +42,8 @@ kind:ROS_TEST_DEPENDS equivalent # informational only (REP-149): no task reads i
 kind:NOT_INCLUDED equivalent     # no task reads it; fields2cover's names three patches that no longer exist
 kind:DESCRIPTION equivalent      # documentation in the package metadata; no task depends on it
 kind:SUMMARY equivalent          # as DESCRIPTION
+kind:HOMEPAGE equivalent         # as DESCRIPTION
+kind:PTEST_PYTEST_DIR gap        # do_install_ptest
 kind:ROS_BUILD_TYPE gap          # which build class (cmake, ament_cmake): only do_configure shows the difference
 kind:lcl_maybe_fortify gap       # _FORTIFY_SOURCE flags: do_compile
 kind:VIRTUAL-RUNTIME_bash gap    # only used under the webos override, which this configuration never has
@@ -108,3 +110,6 @@ meta-ros2-lyrical/recipes-core/packagegroups/packagegroup-ros-world-lyrical.bb@1
 # lists), so it must be MACHINE_ARCH; only comparing two machines' signatures
 # (yocto-check-layer's test_signatures) shows it isn't.
 meta-ros2-lyrical/recipes-core/packagegroups/packagegroup-ros-world-lyrical.bb@784c44b2 gap
+# Dead: python3-rosdoc2 fetches from git and doesn't inherit pypi, the
+# class that reads PYPI_PACKAGE. Deleting it is safe.
+meta-ros2-lyrical/recipes-devtools/python/python3-rosdoc2_0.2.1.bb@f111a1ba equivalent
