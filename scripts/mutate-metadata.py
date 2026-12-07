@@ -37,6 +37,7 @@ undone with "git checkout -- <file>". See docs/mutation-testing.md.
 
   scripts/mutate-metadata.py --list                  the mutants
   scripts/mutate-metadata.py --grep '^LICENSE' --sample 20
+  scripts/mutate-metadata.py --per-kind 4             a few of every kind
   scripts/mutate-metadata.py --files 'meta-ros2-lyrical/recipes-bbappends/rclcpp/*'
   scripts/mutate-metadata.py --only ID [ID ...]
 
@@ -360,6 +361,8 @@ def main():
     ap.add_argument("--kind", nargs="+", help="only mutants of these kinds (see --list)")
     ap.add_argument("--only", nargs="+", metavar="ID")
     ap.add_argument("--sample", type=int, metavar="N", help="a random sample of N of the mutants")
+    ap.add_argument("--per-kind", type=int, metavar="N",
+                    help="a random sample of at most N mutants of each kind")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--untriaged", action="store_true", help="skip mutants already triaged")
     ap.add_argument("--list", action="store_true", help="list the mutants and exit")
@@ -407,6 +410,14 @@ def main():
         selected = [m for m in selected if m["kind"] in args.kind]
     if args.untriaged:
         selected = [m for m in selected if m["id"] not in triage]
+    if args.per_kind:
+        by_kind = {}
+        for m in selected:
+            by_kind.setdefault(m["kind"], []).append(m)
+        rng = random.Random(args.seed)
+        selected = sorted((m for ms in by_kind.values()
+                           for m in (rng.sample(ms, args.per_kind) if len(ms) > args.per_kind else ms)),
+                          key=lambda m: m["id"])
     if args.sample and args.sample < len(selected):
         selected = sorted(random.Random(args.seed).sample(selected, args.sample), key=lambda m: m["id"])
     if args.list:
