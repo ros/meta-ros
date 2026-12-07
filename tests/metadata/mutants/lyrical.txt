@@ -18,6 +18,7 @@ kind:LDFLAGS gap                 # do_compile/link; most are per-architecture
 kind:EXTRA_OECMAKE gap           # CMake options for do_configure
 kind:OECMAKE_GENERATOR gap       # do_configure
 kind:ROS_BUILDTOOL_DEPENDS gap   # native tools do_configure/do_compile run; no rule predicts them (see docs)
+kind:ROS_BUILDTOOL_EXPORT_DEPENDS gap  # as ROS_BUILDTOOL_DEPENDS, for the recipes that depend on this one
 kind:ROS_BUILD_DEPENDS gap       # headers and CMake configs do_configure finds
 kind:DEPENDS gap                 # as ROS_BUILD_DEPENDS
 kind:inherit gap                 # pkgconfig, python3native, ros_insane_dev_so, ...: configure, compile or package QA
