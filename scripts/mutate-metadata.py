@@ -197,19 +197,35 @@ PINNED = {"DATETIME": "20000101000000", "DATE": "20000101", "TIME": "000000", "P
           "BB_ORIGENV": ""}
 
 
+def _same(d, key, config_value):
+    """Whether a recipe's variable is what the configuration gives it:
+    the same expression, or one that expands to the same value there (a
+    recipe setting ROS_DISTRO = "lyrical" where the configuration computes
+    it). Never expanded in the configuration itself: expanding some
+    variables there (SRCPV) changes how the server parses recipes."""
+    value = d.getVar(key, False)
+    if value == config_value:
+        return True
+    try:
+        return d.expand(str(config_value)) == d.getVar(key)
+    except Exception:  # noqa: BLE001 - compared as different
+        return False
+
+
 def datastore_digest(d, config=None):
     """A digest of every variable of a datastore, expanded, with its flags.
     Values compare as sorted words: some are built from Python sets, whose
     order differs from one process to the next. With config ({name: value}
     of the configuration), only the variables the recipe sets or changes:
-    a configuration variable counts through what it changes in recipes."""
+    a configuration variable counts through what it changes in recipes,
+    and one a recipe sets to the value it has anyway doesn't count."""
     for key, value in PINNED.items():
         d.setVar(key, value)
     items = []
     for key in sorted(d.keys()):
         if key.startswith("__") or key in VOLATILE:
             continue
-        if config is not None and key in config and config[key] == d.getVar(key, False):
+        if config is not None and key in config and _same(d, key, config[key]):
             continue
         try:
             value = d.getVar(key)
