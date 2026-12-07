@@ -99,3 +99,7 @@ meta-ros2-lyrical/recipes-bbappends/libg2o/libg2o_2020.5.29-7.bbappend@51a619f5 
 # masked it (e94ed426bd, rolling) gives no reason. Probably to leave it to
 # another layer's librealsense2, which this configuration doesn't have.
 meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-recipe-blacklist.inc@f9fdcf17 gap
+# Stale: yasmin-viewer no longer depends on python3-expiringdict, which
+# meta-ros-common provides anyway, so world builds it without this line.
+# Deleting it is safe (and puts yasmin-viewer back in world).
+meta-ros2-lyrical/recipes-core/packagegroups/packagegroup-ros-world-lyrical.bb@186804c4 gap
