@@ -31,13 +31,25 @@ For each mutant, one at a time:
    every variant of the recipes a bbappend or recipe applies to; for a
    class or conf file, every recipe's dependencies, packages, inherits,
    version and skip reason, plus a few probe recipes (the packagegroups and
-   `ros2-image-sdktest`) and any recipe the statement names. If the
-   fingerprint matches the unmutated one, the mutant is **equivalent**: the
-   statement changes nothing in this configuration, and there's nothing to
-   test.
-3. Otherwise run the tests. For a bbappend or recipe, the per-recipe tests
-   check only the recipes it affects (`ROS_METADATA_TEST_SCOPE`).
+   `ros2-image-sdktest`) and any recipe the statement names; for
+   `conf/layer.conf`, which only the cooker reads, the variable itself. If
+   the fingerprint matches the unmutated one, the mutant is **equivalent**:
+   the statement changes nothing in this configuration, and there's
+   nothing to test.
+3. Otherwise run the tests, cheapest first, stopping at the first failure.
+   For a bbappend or recipe, the per-recipe tests check only the recipes it
+   affects (`ROS_METADATA_TEST_SCOPE`).
 4. Restore the file.
+
+Two parses of the same metadata differ unless the comparison is careful:
+the clock (`DATETIME`), the process (`PID`, log file names) and the order of
+Python sets all reach the datastore. The fingerprint pins the first two
+before comparing, and compares values and skip reasons as sorted words. A
+probe recipe counts only variables it changes from the configuration's, so
+that a conf mutant isn't "different" merely because every recipe carries a
+copy of the configuration; a recipe value that the configuration's
+expression gives anyway (a class setting `ROS_DISTRO = "lyrical"`) counts as
+unchanged.
 
 If bitbake can't parse the mutated metadata, the mutant is a
 **parse-error**: caught, though by bitbake rather than by a test.
@@ -55,10 +67,12 @@ mutated committed (they are edited in place, and restored afterwards):
 
 ```bash
 scripts/mutate-metadata.py --list                     # every mutant, with its id and kind
+scripts/mutate-metadata.py --per-kind 4               # up to 4 random mutants of each kind
 scripts/mutate-metadata.py --kind LICENSE --sample 20 # 20 random LICENSE mutants
 scripts/mutate-metadata.py --files 'meta-ros2-lyrical/recipes-bbappends/rclcpp/*'
 scripts/mutate-metadata.py --only <id> ...            # rerun some mutants
-scripts/mutate-metadata.py --untriaged                # skip mutants already triaged
+scripts/mutate-metadata.py --untriaged                # skip mutants (and kinds) already triaged
+scripts/mutate-metadata.py --all-tests                # every test on each mutant, not only to the first failure
 ```
 
 Logs, `report.md` and `report.json` go to `$BUILDDIR/mutate/<distro>/`. If
@@ -75,8 +89,12 @@ A survived mutant is one of:
   whole kind of mutant, and catches the next recipe regenerated without its
   fix.
 - **A known gap**: something only a build shows, such as a `DEPENDS` that
-  `do_configure` needs or a `-Wno-error` that `do_compile` needs. Record it
-  in `tests/metadata/mutants/<distro>.txt` as `<id> gap # why`.
+  `do_configure` needs or a `-Wno-error` that `do_compile` needs, or what
+  only another configuration shows (another `MACHINE`, a layer this one
+  lacks). Record it in `tests/metadata/mutants/<distro>.txt` as
+  `<id> gap # why`, or for every mutant of a kind as `kind:<kind> gap # why`.
+  A kind's line only applies to survivors: a mutant of that kind that a
+  test kills is still reported killed.
 
 An equivalent mutant needs no test, but it may be a finding: a statement
 that does nothing is usually a fix that upstream or a regeneration made
