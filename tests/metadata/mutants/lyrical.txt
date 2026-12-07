@@ -50,6 +50,7 @@ kind:RC_GENICAM_API_ARCHITECTURE gap  # as MSCL_ARCH: this machine's line is kil
 kind:COMPATIBLE_MACHINE gap      # which machines a recipe builds for: only a build for another machine shows it
 kind:OECMAKE_TARGET_COMPILE gap  # which targets do_compile builds
 kind:BBMASK gap                  # survives when the mask leaves a recipe to another layer's (libcamera: meta-multimedia's) or masks nothing (octomap: no generated recipe in lyrical); the fuse masks are killed
+kind:ROS_WORLD_SKIP_GROUPS gap   # survives when what the group skips is skipped anyway (libqglviewer: octovis, also qt6), unused (gripper), or skipped as a policy (aws); a group whose recipes would then fail is killed
 kind:ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES_DEPENDING_ON gap  # generated skip-groups lists (generate-skip-groups.py): ros_world_skip already drops what they list when its recipe is skipped
 kind:skip-group-remove gap       # the RDEPENDS:${PN}:remove line of each of those lists: the same
 
