@@ -256,6 +256,33 @@ class World(rosmeta.MetadataTest, unittest.TestCase):
         self.check(problems, "unbuildable build tool(s)")
 
 
+class Expansion(rosmeta.MetadataTest, unittest.TestCase):
+
+    slow = True  # parses every distro recipe
+
+    # What the build tasks pass on: configure options, flags, dependencies
+    TASK_VARS = ("EXTRA_OECMAKE", "EXTRA_OECONF", "EXTRA_OEMAKE", "PACKAGECONFIG_CONFARGS",
+                 "CFLAGS", "CXXFLAGS", "LDFLAGS", "DEPENDS", "RDEPENDS:${PN}", "RRECOMMENDS:${PN}")
+
+    def test_task_variables_expand(self):
+        """No variable the build tasks use (configure options, compiler
+        flags, dependencies) of a distro recipe refers to a variable that
+        isn't set, which bitbake leaves as a literal ${NAME}: CMake gets
+        -DARCHITECTURE=${RC_GENICAM_API_ARCHITECTURE}, or a dependency
+        nothing provides. A bbappend that sets the variable only for some
+        architectures must cover this machine's. Skipped recipes count too."""
+        problems = {}
+        for real, fns in rosmeta.distro_recipe_ids(include_skipped=True).items():
+            d = rosmeta.parse(fns[0])
+            pn = d.getVar("PN")
+            for var in self.TASK_VARS:
+                var = d.expand(var)
+                for ref in sorted(set(re.findall(r"\$\{[^}]*\}", d.getVar(var) or ""))):
+                    problems["%s:%s:%s" % (pn, var.replace(":" + pn, ""), ref)] = (
+                        "%s: %s refers to %s, which isn't set (%s)" % (pn, var, ref, rosmeta.short(real)))
+        self.check(problems, "unexpanded reference(s)")
+
+
 class LayerDepends(rosmeta.MetadataTest, unittest.TestCase):
 
     def test_dependencies_come_from_declared_layers(self):
