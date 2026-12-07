@@ -16,7 +16,7 @@ layer appends to (`tests/metadata/test_distro_layer.py`):
 
 | Test | Fails when | Otherwise found by |
 |---|---|---|
-| `test_every_license_has_generic_text` | a name in `LICENSE` has no generic license text, e.g. superflore's `"BSD"` without the bbappend that corrects it; skipped recipes too | the `license-exists` QA error in `do_populate_lic` |
+| `test_every_license_has_generic_text` | a name in `LICENSE` has no generic license text, e.g. superflore's `"BSD"` without the bbappend that corrects it, or is an obsolete name such as `"GPL-2"`; skipped recipes too | the `license-exists` QA error in `do_populate_lic`, the `obsolete-license` one in `do_package_qa` |
 | `test_local_files_exist` | a `file://` entry in `SRC_URI` isn't on `FILESPATH`, e.g. a bbappend lacks its `FILESEXTRAPATHS` | `do_fetch` |
 | `test_remote_files_have_checksums` | a downloaded `SRC_URI` entry has an unexpanded variable in it, or no checksum (e.g. a per-architecture variable that doesn't cover this machine) | `do_fetch` |
 | `test_every_patch_is_used` | a patch in the layer isn't applied by any recipe, in any variant, skipped or not | `scripts/check-patch-files.sh`, run by hand |

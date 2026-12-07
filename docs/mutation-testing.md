@@ -103,3 +103,107 @@ An equivalent mutant needs no test, but it may be a finding: a statement
 that does nothing is usually a fix that upstream or a regeneration made
 redundant, and can be deleted. Record one worth keeping (e.g. it only
 matters for another `MACHINE`) as `<id> equivalent # why`.
+
+## Results for meta-ros2-lyrical
+
+The layer has 2527 mutants. They were sampled by kind (`--per-kind`), so
+that a few thousand `LICENSE` and `SKIP_RECIPE` lines didn't crowd out the
+rarer kinds, over three rounds after a trial; each survivor led to a test or to a line in
+`tests/metadata/mutants/lyrical.txt`, and the next round sampled only what
+was left untriaged.
+
+| Round | Sample | Changed the parse | Caught (killed + parse error) | Survived | Equivalent |
+|---|---|---|---|---|---|
+| 2 | `--per-kind 4`, all kinds | 91 | 29 (23 + 6) | 62 | 19 |
+| 3 | `--per-kind 4 --untriaged` | 68 | 37 (31 + 6) | 31 | 17 |
+| 4 | `--per-kind 12 --untriaged`, mostly `LICENSE`, `SKIP_RECIPE`, `SRC_URI`, `FILESEXTRAPATHS`, `ROS_UNRESOLVED_DEP` | 73 | 69 (54 + 15) | 4 | 30 |
+
+(Round 1 was a 7-mutant trial of the runner.) The tests were written
+between rounds, so each round ran against more of them: when round 3's 31
+survivors were run again with the round's tests, one was killed, four were
+equivalent (the baseline had drifted during round 3, which the runner now
+rechecks) and the other 26 were triaged. Round 4's four survivors led to
+one more test and three triage lines. The parse-error mutants count as
+caught: bitbake itself rejects the metadata.
+
+### Tests the survivors led to
+
+| Survivor | Test |
+|---|---|
+| `LAYERDEPENDS`, `BBFILE_COLLECTIONS` deleted from `layer.conf` | `test_dependencies_come_from_declared_layers` |
+| `LAYERVERSION`, `LAYERSERIES_COMPAT` deleted (bitbake only warns) | `test_layer_version_matches_meta_ros`, `test_layer_series_matches_meta_ros` |
+| the `require` of `ros-sdk.inc`, `ROS_SDK_*_PACKAGES` deleted | `test_sdk_packages_are_available` fails on an empty list too |
+| `ROS_SUPERFLORE_GENERATED_BUILDTOOLS:remove` of an unbuildable native tool deleted | `test_buildtools_resolve` |
+| `ROS_DISTRO_BASELINE_PLATFORM` deleted | `test_baseline_platform_is_a_release_platform` |
+| a `LICENSE` fix deleted from the bbappend of a recipe skipped here (tile-map, rqt-topic, ur-description) | `test_every_license_has_generic_text` checks skipped recipes too |
+| `MSCL_ARCH`, `MSCL_CHECKSUM`, `MSCL_VERSION` (this machine's) deleted from microstrain-inertial-driver | `test_remote_files_have_checksums` |
+| `RC_PROJECT_VERSION`, this machine's `RC_GENICAM_API_ARCHITECTURE` deleted from rc-genicam-api | `test_task_variables_expand` |
+| the `require` of the generated recipe deleted from fuse-ros (skipped here) | `test_recipes_inherit_distro_class` checks skipped recipes too |
+| an obsolete license name (`GPL-2`) restored by deleting video-to-image-msg-publisher's `LICENSE` fix | `test_every_license_has_generic_text` flags obsolete names too |
+| a `PREFERRED_VERSION` of a vendored library (gz-math, sdformat, ...) | `test_vendored_versions_are_selected`; every such pin is the newest version available now, so deleting one is equivalent until a newer one is added |
+
+Three more things came out of writing them, recorded as known issues:
+native build tools nothing can build (`ament-nodl-native`,
+`gz-common-vendor-native`, `rmf-building-map-tools-native`), and recipes
+skipped here whose `LICENSE` has no license text (spacenav `BSD`, wiimote
+`GPL`, rqt-dotgraph `CC0`).
+
+### What the tests can't catch
+
+What survives is triaged by kind, mostly:
+
+- **Only a build shows it**: compiler and linker flags, CMake options,
+  `ROS_BUILDTOOL_DEPENDS` and `ROS_BUILD_DEPENDS` additions, `inherit`s
+  (`pkgconfig`, `ros_insane_dev_so`, ...), `do_install` functions, `FILES`,
+  `INSANE_SKIP`, `SRCREV`, `LIC_FILES_CHKSUM`, `ROS_BUILD_TYPE`, a runtime
+  dependency the package needs to run (`RDEPENDS += "bash"`). Nothing in
+  the metadata says which are needed: the sources do.
+- **Only another configuration shows it**: lines for another `MACHINE`
+  (`COMPATIBLE_MACHINE`, per-architecture variables), the `webos`
+  override, and everything about recipes this configuration skips because
+  a layer is missing (meta-qt6, meta-zenoh, meta-python-ai...): the CI
+  configuration has only the hard `LAYERDEPENDS`, so 391 of the layer's
+  1807 recipes are skipped in it, and a mutant of their bbappends can only be caught by
+  the tests that read skipped recipes too. A second CI configuration with
+  the optional layers would cover them.
+- **Documentation**: `DESCRIPTION`, `SUMMARY`, `HOMEPAGE`
+  (`equivalent`).
+
+### Findings
+
+Statements that change nothing, or that look wrong, found along the way:
+
+- `PYPI_PACKAGE` in `python3-rosdoc2_0.2.1.bb` is unused: the recipe
+  fetches from git and doesn't inherit `pypi`.
+- `ROS_UNRESOLVED_DEP-opende = ""` in ompl's bbappend is unused: the
+  generated ompl no longer depends on opende.
+- `NOT_INCLUDED` in fields2cover's bbappend names three patches that no
+  longer exist.
+- The `octomap` `BBMASK` matches nothing: lyrical has no generated octomap.
+  The `librealsense2` `BBMASK` gives no reason, and the generated recipe
+  resolves here without it.
+- `packagegroup-ros-world-lyrical.bb` removes `yasmin-viewer` (and
+  `yasmin-demos`) because they "depend on python3-expiringdict": they no
+  longer do, and meta-ros-common provides it anyway.
+- `SKIP_RECIPE[nav2-system-tests]` gives "depends on nav2-bringup", but
+  nav2-bringup is only in its `ROS_TEST_DEPENDS`: probably stale.
+- The `gripper` skip group drops packages no recipe needs (nothing depends
+  on `gripper-controllers`); `libqglviewer` skips only octovis, which `qt6`
+  skips too.
+- `meta-ros2/recipes-support/pid-controller/pid-controller_1.0.bb` (RPS98's
+  `pid_controller`) has the same name as ros2_controllers' generated
+  `pid-controller`, which bitbake selects; nothing uses the first.
+- Of the 24 `PREFERRED_VERSION`s in `ros-distro-preferred-versions.inc`,
+  only pcl's and graphviz's change what bitbake selects here; the others
+  name the newest version available, or a recipe skipped here (the gz
+  recipes, dartsim).
+- meta-ros2-rolling's `ROS_DISTRO_BASELINE_PLATFORM` is still
+  `ubuntu-focal`.
+
+### The runner
+
+Most of the work of the first rounds went into the comparison, not the
+tests: until two parses of the same metadata compared equal, every mutant
+looked like a change (see [Method](#method)). In a long run the baseline
+can still drift from the unmutated metadata, so a survivor is compared
+again with a fresh fingerprint before it is reported.
