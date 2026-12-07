@@ -9,6 +9,9 @@
 # kortex-api is generated with package.xml's "BSD": the license-exists QA
 # check fails its do_populate_lic. Needs LICENSE = "BSD-3-Clause" in a bbappend.
 test_every_license_has_generic_text kortex-api:BSD
+test_every_license_has_generic_text spacenav:BSD       # skipped here (libspnav); needs a bbappend like kortex-api's
+test_every_license_has_generic_text wiimote:GPL        # skipped here; GPL which version?
+test_every_license_has_generic_text rqt-dotgraph:CC0   # skipped here; CC0-1.0
 
 # python3-rosdoc2 is a hand-written recipe for a Python tool, not a ROS
 # package, so it may not need the class; decide, then fix the recipe or the test.

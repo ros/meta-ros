@@ -28,7 +28,7 @@ class Licenses(rosmeta.MetadataTest, unittest.TestCase):
         SPDXLICENSEMAP entry leading to one, as oe-core's license-exists QA
         check (an error) requires in do_populate_lic. superflore copies
         package.xml's license, often a non-SPDX name such as "BSD" that a
-        bbappend has to correct."""
+        bbappend has to correct. Skipped recipes count too."""
         import oe.license
         config = rosmeta.config()
         known = set()
@@ -36,8 +36,10 @@ class Licenses(rosmeta.MetadataTest, unittest.TestCase):
             if os.path.isdir(directory):
                 known.update(os.listdir(directory))
         problems = {}
-        for real, fn in rosmeta.distro_recipes().items():
-            d = rosmeta.parse(fn)
+        # Skipped recipes too: they build in a configuration with the
+        # layers or features this one lacks
+        for real, fns in rosmeta.distro_recipe_ids(include_skipped=True).items():
+            d = rosmeta.parse(fns[0])
             pn, value = d.getVar("PN"), d.getVar("LICENSE") or ""
             try:
                 names = oe.license.list_licenses(value)
