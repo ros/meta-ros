@@ -183,11 +183,15 @@ def read_triage(distro):
     triage = {}
     if os.path.exists(path):
         with open(path) as f:
-            for line in f:
+            for number, line in enumerate(f, 1):
                 line, _, why = line.partition("#")
                 words = line.split()
-                if len(words) == 2:
-                    triage[words[0]] = (words[1], why.strip())
+                if not words:
+                    continue
+                if len(words) != 2 or words[1] not in ("gap", "equivalent"):
+                    sys.exit("%s:%d: expected '<mutant id or kind:KIND> gap|equivalent  # why', got %r"
+                             % (path, number, line.strip()))
+                triage[words[0]] = (words[1], why.strip())
     return triage
 
 
