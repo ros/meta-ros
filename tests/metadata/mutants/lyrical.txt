@@ -49,3 +49,9 @@ meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-preferred-versions.
 # need meta-qt6 or ffmpeg), so the parsed world is the same without it.
 # Probably stale; a configuration with meta-qt6 would show whether it is.
 meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@18078e33 gap
+# Used only by gz-sim-vendor and gz-launch-vendor, which this configuration
+# skips (they need gz-gui, meta-qt6): the world test would catch the
+# placeholder dependency in a configuration that builds them. Whether an
+# unmapped key matters can't be told from the files (many are test-only
+# dependencies, which never reach DEPENDS).
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@7770d221 gap
