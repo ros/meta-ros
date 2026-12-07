@@ -120,6 +120,32 @@ class Sources(rosmeta.MetadataTest, unittest.TestCase):
         problems = {rosmeta.short(p): rosmeta.short(p) for p in patches - used if rosmeta.in_dir(p, layer)}
         self.check(problems, "patch(es) no recipe applies")
 
+    def test_remote_files_have_checksums(self):
+        """Every file a recipe of the distro layer downloads (an http, https
+        or ftp entry in SRC_URI) has its URL fully expanded and a checksum
+        (sha256sum, or one of the others bitbake accepts), or do_fetch fails
+        ("No checksum specified"). A bbappend that builds
+        the URL from per-architecture variables (microstrain-inertial-driver)
+        must cover this machine's. Skipped recipes count too."""
+        import bb.fetch2
+        problems = {}
+        for real, fns in rosmeta.distro_recipe_ids(include_skipped=True).items():
+            d = rosmeta.parse(fns[0])
+            pn = d.getVar("PN")
+            for url in (d.getVar("SRC_URI") or "").split():
+                if not url.startswith(("http://", "https://", "ftp://")):
+                    continue
+                if "${" in url:
+                    problems["%s:%s" % (pn, url)] = "%s: SRC_URI has an unexpanded %s" % (pn, url)
+                    continue
+                name = bb.fetch2.decodeurl(url)[5].get("name")
+                prefix = name + "." if name else ""
+                if not any(re.fullmatch(r"[0-9a-f]{32,128}", d.getVarFlag("SRC_URI", prefix + kind + "sum") or "")
+                           for kind in ("md5", "sha1", "sha256", "sha384", "sha512")):
+                    problems["%s:%s" % (pn, url)] = "%s: no checksum for %s (SRC_URI[%ssha256sum])" % (
+                        pn, url, prefix)
+        self.check(problems, "download(s) without a checksum")
+
     def test_patches_have_upstream_status(self):
         """Every patch in the distro layer has an Upstream-Status line, as
         oe-core's patch-status QA check requires."""

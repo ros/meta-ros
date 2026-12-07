@@ -37,6 +37,13 @@ kind:PACKAGECONFIG gap           # build options
 kind:ROS_TEST_DEPENDS equivalent # informational only (REP-149): no task reads it
 kind:NOT_INCLUDED equivalent     # no task reads it; fields2cover's names three patches that no longer exist
 kind:ROS_BUILD_TYPE gap          # which build class (cmake, ament_cmake): only do_configure shows the difference
+kind:lcl_maybe_fortify gap       # _FORTIFY_SOURCE flags: do_compile
+kind:VIRTUAL-RUNTIME_bash gap    # only used under the webos override, which this configuration never has
+# microstrain-inertial-driver: the lines for this machine (x86-64) are killed
+# by test_remote_files_have_checksums; those for aarch64 and armv7 apply only
+# on those machines
+kind:MSCL_ARCH gap
+kind:MSCL_CHECKSUM gap
 
 # --- Individual mutants -----------------------------------------------------
 # The priority decides between recipes of the same name in several layers,
