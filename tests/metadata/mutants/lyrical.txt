@@ -30,6 +30,7 @@ kind:SRCREV gap                  # which commit: only do_fetch and the build sho
 kind:LIC_FILES_CHKSUM gap        # do_populate_lic checks it against the fetched sources
 kind:export gap                  # environment for the build tasks
 kind:PACKAGECONFIG gap           # build options
+kind:ROS_BUILD_TYPE gap          # which build class (cmake, ament_cmake): only do_configure shows the difference
 
 # --- Individual mutants -----------------------------------------------------
 # The priority decides between recipes of the same name in several layers,
@@ -42,3 +43,9 @@ meta-ros2-lyrical/conf/layer.conf@5d9ea74d gap
 # against, which only a build shows.
 meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-preferred-versions.inc@e412c937 gap
 meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-preferred-versions.inc@c474d8c6 gap
+# The gripper group only drops five packages from packagegroup-ros-world in
+# its generated :remove block. No recipe needs gripper-controllers (nothing
+# provides it), and this configuration skips the other four anyway (they
+# need meta-qt6 or ffmpeg), so the parsed world is the same without it.
+# Probably stale; a configuration with meta-qt6 would show whether it is.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@18078e33 gap
