@@ -30,3 +30,10 @@ kind:SRCREV gap                  # which commit: only do_fetch and the build sho
 kind:LIC_FILES_CHKSUM gap        # do_populate_lic checks it against the fetched sources
 kind:export gap                  # environment for the build tasks
 kind:PACKAGECONFIG gap           # build options
+
+# --- Individual mutants -----------------------------------------------------
+# The priority decides between recipes of the same name in several layers,
+# and the order bbappends apply. Only magic-enum and pid-controller exist in
+# both lyrical and another layer, and lyrical's versions are higher anyway,
+# so nothing changes without it, here.
+meta-ros2-lyrical/conf/layer.conf@5d9ea74d gap

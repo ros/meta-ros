@@ -257,6 +257,48 @@ class LayerDepends(rosmeta.MetadataTest, unittest.TestCase):
         self.check(problems, "dependencies on undeclared layers")
 
 
+class LayerConf(rosmeta.MetadataTest, unittest.TestCase):
+
+    def _collection(self):
+        config = rosmeta.config()
+        layer = rosmeta.distro_layer()
+        own = [c for c in (config.getVar("BBFILE_COLLECTIONS") or "").split()
+               if (config.getVar("BBFILE_PATTERN_" + c) or "").lstrip("^").rstrip("/") == layer]
+        self.assertEqual(len(own), 1, "no collection for %s" % layer)
+        return own[0]
+
+    def test_layer_version_matches_meta_ros(self):
+        """The distro layer has the same LAYERVERSION as meta-ros-common: all
+        meta-ros sub-layers share one, which says how their recipes are
+        organized (see the history comment in each conf/layer.conf), and
+        which other layers' LAYERDEPENDS can require."""
+        config = rosmeta.config()
+        own = self._collection()
+        expected = config.getVar("LAYERVERSION_ros-common-layer")
+        actual = config.getVar("LAYERVERSION_" + own)
+        problems = {}
+        if actual != expected:
+            problems[own] = "LAYERVERSION_%s is %r, but meta-ros-common's is %r" % (own, actual, expected)
+        self.check(problems, "layer version problem")
+
+    def test_layer_series_matches_meta_ros(self):
+        """The distro layer's LAYERSERIES_COMPAT is meta-ros-common's, and
+        names a release this oe-core is: each branch of meta-ros declares its
+        own Yocto release only (see AGENTS.md). Without it, bitbake only
+        warns, and yocto-check-layer fails."""
+        config = rosmeta.config()
+        own = self._collection()
+        actual = (config.getVar("LAYERSERIES_COMPAT_" + own) or "").split()
+        expected = (config.getVar("LAYERSERIES_COMPAT_ros-common-layer") or "").split()
+        core = (config.getVar("LAYERSERIES_CORENAMES") or "").split()
+        problems = {}
+        if actual != expected:
+            problems[own] = "LAYERSERIES_COMPAT_%s is %r, but meta-ros-common's is %r" % (own, actual, expected)
+        elif not set(actual) & set(core):
+            problems[own] = "LAYERSERIES_COMPAT_%s is %r, but oe-core is %r" % (own, actual, core)
+        self.check(problems, "layer series problem")
+
+
 class Supported(rosmeta.MetadataTest, unittest.TestCase):
 
     def test_supported_packages_are_buildable(self):
