@@ -35,6 +35,7 @@ kind:LIC_FILES_CHKSUM gap        # do_populate_lic checks it against the fetched
 kind:export gap                  # environment for the build tasks
 kind:PACKAGECONFIG gap           # build options
 kind:ROS_TEST_DEPENDS equivalent # informational only (REP-149): no task reads it
+kind:NOT_INCLUDED equivalent     # no task reads it; fields2cover's names three patches that no longer exist
 kind:ROS_BUILD_TYPE gap          # which build class (cmake, ament_cmake): only do_configure shows the difference
 
 # --- Individual mutants -----------------------------------------------------
