@@ -28,13 +28,16 @@ class Licenses(rosmeta.MetadataTest, unittest.TestCase):
         SPDXLICENSEMAP entry leading to one, as oe-core's license-exists QA
         check (an error) requires in do_populate_lic. superflore copies
         package.xml's license, often a non-SPDX name such as "BSD" that a
-        bbappend has to correct. Skipped recipes count too."""
+        bbappend has to correct. Nor is it an obsolete name such as "GPL-2"
+        (the obsolete-license QA check, an error in do_package_qa), though
+        SPDXLICENSEMAP maps it to a text. Skipped recipes count too."""
         import oe.license
         config = rosmeta.config()
         known = set()
         for directory in [config.getVar("COMMON_LICENSE_DIR")] + (config.getVar("LICENSE_PATH") or "").split():
             if os.path.isdir(directory):
                 known.update(os.listdir(directory))
+        obsolete = set(oe.license.obsolete_license_list())
         problems = {}
         # Skipped recipes too: they build in a configuration with the
         # layers or features this one lacks
@@ -46,6 +49,9 @@ class Licenses(rosmeta.MetadataTest, unittest.TestCase):
             except oe.license.LicenseError as e:
                 problems["%s:syntax" % pn] = "%s: LICENSE = %r doesn't parse: %s" % (rosmeta.short(real), value, e)
                 continue
+            for name in sorted(set(names) & obsolete):
+                problems["%s:%s" % (pn, name)] = "%s: %r is an obsolete license name (LICENSE = %r)" % (
+                    rosmeta.short(real), name, value)
             for name in sorted(n.replace("+", "").replace("*", "") for n in names):
                 if (name in known or name == "CLOSED" or d.getVarFlag("SPDXLICENSEMAP", name) in known
                         or d.getVarFlag("NO_GENERIC_LICENSE", name)):
