@@ -123,6 +123,8 @@ def kind(statement):
         return "function"
     if name.startswith("ROS_UNRESOLVED_DEP-"):
         return "ROS_UNRESOLVED_DEP"
+    if name.startswith("ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES_DEPENDING_ON_"):
+        return "ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES_DEPENDING_ON"
     if name.startswith(("PREFERRED_VERSION_", "PREFERRED_PROVIDER_")):
         return name.split("_")[0] + "_" + name.split("_")[1]
     if name.startswith("SRCREV"):
