@@ -554,9 +554,24 @@ def main():
                 elif fp == relevant(baseline, spec):
                     outcome = "equivalent"
                 else:
+                    differ = sorted(k for k, v in relevant(baseline, spec).items() if fp.get(k) != v)
+                    with open(logfile, "a") as f:
+                        f.write("differs from the unmutated parse in: %s\n" % ", ".join(differ))
                     scope = spec.get("local") if not spec.get("global") else None
                     rc, results = child_tests(scope, logfile, os.path.join(work, "results.json"), args.all_tests)
                     outcome, failed = classify(rc, results)
+            if outcome == "survived":
+                # Before calling it a survivor, make sure the unmutated
+                # metadata still fingerprints as the baseline: in a long run,
+                # something outside the files (bitbake's caches, the clock)
+                # can make it drift, and then nothing would be equivalent
+                fresh = child_fingerprint(spec, logfile, os.path.join(work, "fp.json"))
+                if fresh is not None and fresh != relevant(baseline, spec):
+                    with open(logfile, "a") as f:
+                        f.write("the unmutated parse has drifted from the baseline; compared with it again\n")
+                    baseline.update(fresh)
+                    if fp == fresh:
+                        outcome = "equivalent"
             row = {"id": m["id"], "file": m["file"], "line": m["first"], "kind": m["kind"],
                    "statement": m["statement"], "outcome": outcome, "failed": failed,
                    "verdict": verdict(outcome, triaged(triage, m), m["id"] in triage),
