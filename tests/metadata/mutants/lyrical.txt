@@ -104,3 +104,7 @@ meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-recipe-blacklist.in
 # meta-ros-common provides anyway, so world builds it without this line.
 # Deleting it is safe (and puts yasmin-viewer back in world).
 meta-ros2-lyrical/recipes-core/packagegroups/packagegroup-ros-world-lyrical.bb@186804c4 gap
+# The world packagegroup's RDEPENDS depend on the MACHINE (the arch-specific
+# lists), so it must be MACHINE_ARCH; only comparing two machines' signatures
+# (yocto-check-layer's test_signatures) shows it isn't.
+meta-ros2-lyrical/recipes-core/packagegroups/packagegroup-ros-world-lyrical.bb@784c44b2 gap
