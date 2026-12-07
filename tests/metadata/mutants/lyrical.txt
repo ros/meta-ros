@@ -116,3 +116,5 @@ meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-recipe-blacklist.in
 # A choice, not a dependency: aws-sdk-cpp-vendor resolves without meta-aws,
 # but is skipped as untested with it. Nothing in the metadata says so.
 meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-recipe-blacklist.inc@a7b08822 gap
+# Dead: the generated ompl no longer depends on ROS_UNRESOLVED_DEP-opende.
+meta-ros2-lyrical/recipes-bbappends/ompl/ompl_%.bbappend@fc18dc0c equivalent
