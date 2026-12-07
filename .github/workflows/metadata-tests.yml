@@ -1,0 +1,151 @@
+# Runs the metadata tests (tests/metadata) for each ROS distro in the matrix.
+#
+# The tests parse the metadata through bitbake's tinfoil and check, without
+# building anything, what a build would otherwise find out late: license
+# texts, local files and patches, unresolvable dependencies, the SDK package
+# lists. See docs/metadata-tests.md.
+#
+# When porting this workflow to another branch, update the *_BRANCH values
+# below to the bitbake/oe-core/meta-openembedded branches matching that
+# branch's LAYERSERIES_COMPAT; the check step fails if they disagree.
+name: metadata-tests
+
+on:
+  pull_request:
+    paths:
+      - 'meta-ros-common/**'
+      - 'meta-ros2/**'
+      - 'meta-ros2-lyrical/**'
+      - 'tests/metadata/**'
+      - 'scripts/generate-world-skips.py'
+      - '.github/workflows/metadata-tests.yml'
+  push:
+    paths:
+      - 'meta-ros-common/**'
+      - 'meta-ros2/**'
+      - 'meta-ros2-lyrical/**'
+      - 'tests/metadata/**'
+      - 'scripts/generate-world-skips.py'
+      - '.github/workflows/metadata-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BITBAKE_BRANCH: '2.18'
+  OE_CORE_BRANCH: wrynose
+  META_OE_BRANCH: wrynose
+
+jobs:
+  metadata-tests:
+    name: ${{ matrix.layer }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # Add a distro layer here once its tests pass (with its
+        # tests/metadata/known-issues/<distro>.txt).
+        layer:
+          - meta-ros2-lyrical
+    steps:
+      - name: Check out meta-ros
+        uses: actions/checkout@v4
+        with:
+          path: meta-ros
+
+      - name: Install build host packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential chrpath cpio debianutils diffstat file gawk gcc \
+            git iputils-ping libacl1 liblz4-tool locales python3 \
+            python3-git python3-jinja2 python3-pexpect python3-subunit \
+            socat texinfo unzip wget xz-utils zstd
+          sudo locale-gen en_US.UTF-8
+          # BitBake needs unprivileged user namespaces, which Ubuntu 24.04
+          # restricts through AppArmor by default
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Clone bitbake, openembedded-core and meta-openembedded
+        run: |
+          git clone --depth 1 --branch "$BITBAKE_BRANCH" \
+            https://git.openembedded.org/bitbake bitbake
+          git clone --depth 1 --branch "$OE_CORE_BRANCH" \
+            https://git.openembedded.org/openembedded-core openembedded-core
+          git clone --depth 1 --branch "$META_OE_BRANCH" \
+            https://github.com/openembedded/meta-openembedded.git meta-openembedded
+          for repo in bitbake openembedded-core meta-openembedded; do
+            echo "$repo: $(git -C "$repo" log -1 --format='%H %cs %s')"
+          done
+
+      - name: Check oe-core matches LAYERSERIES_COMPAT
+        run: |
+          layer_conf="meta-ros/${{ matrix.layer }}/conf/layer.conf"
+          compat=$(sed -n 's/^LAYERSERIES_COMPAT_[^ ]* *= *"\(.*\)"/\1/p' "$layer_conf")
+          corenames=$(sed -n 's/^LAYERSERIES_CORENAMES *= *"\(.*\)"/\1/p' openembedded-core/meta/conf/layer.conf)
+          for series in $compat; do
+            if grep -qw "$series" <<<"$corenames"; then
+              exit 0
+            fi
+          done
+          echo "::error file=$layer_conf::LAYERSERIES_COMPAT is \"$compat\" but openembedded-core $OE_CORE_BRANCH provides \"$corenames\"; update the *_BRANCH values in this workflow"
+          exit 1
+
+      - name: Run the metadata tests
+        env:
+          LANG: en_US.UTF-8
+          LC_ALL: en_US.UTF-8
+          LAYER: ${{ matrix.layer }}
+        run: |
+          set -o pipefail
+          source openembedded-core/oe-init-build-env build "$GITHUB_WORKSPACE/bitbake"
+          meta_ros="$GITHUB_WORKSPACE/meta-ros"
+          meta_oe="$GITHUB_WORKSPACE/meta-openembedded"
+          cat > conf/bblayers.conf <<EOF
+          BBPATH = "\${TOPDIR}"
+          BBFILES ?= ""
+          BBLAYERS = " \\
+            $GITHUB_WORKSPACE/openembedded-core/meta \\
+            $meta_oe/meta-oe \\
+            $meta_oe/meta-python \\
+            $meta_oe/meta-multimedia \\
+            $meta_oe/meta-networking \\
+            $meta_ros/meta-ros-common \\
+            $meta_ros/meta-ros2 \\
+            $meta_ros/$LAYER \\
+          "
+          EOF
+          echo 'DISTRO_FEATURES:append = " usrmerge"' >> conf/local.conf
+          "$meta_ros/tests/metadata/run" 2>&1 | tee "$GITHUB_WORKSPACE/metadata-tests.log"
+
+      - name: Summarize results
+        if: always()
+        env:
+          LAYER: ${{ matrix.layer }}
+        run: |
+          log=metadata-tests.log
+          {
+            echo "## Metadata tests: $LAYER"
+            if [[ ! -f $log ]]; then
+              echo "No log produced; see the job output."
+              exit 0
+            fi
+            echo '```'
+            sed -n '/^=\{20,\}$/,$p' "$log" | head -200
+            grep -E '^(Ran|OK|FAILED)' "$log" || true
+            echo '```'
+          } >>"$GITHUB_STEP_SUMMARY"
+
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: metadata-tests-${{ matrix.layer }}
+          path: metadata-tests.log
+          if-no-files-found: ignore

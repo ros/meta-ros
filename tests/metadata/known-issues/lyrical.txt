@@ -57,3 +57,13 @@ test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/slam-toolbox/slam-t
 test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/smacc2/smacc2/0001-Fix-ISmaccStateMachine-getCurrentStateCounter-return.patch
 test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/urdf-parser-py/urdfdom-py/0002-setup.py-install-data_files-without-share-prefix.patch
 test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/yaml-cpp-vendor/yaml-cpp-vendor/0001-Use-platform-yaml-cpp.patch
+
+# Supported packages this test configuration (no meta-qt6, no ffmpeg license
+# flags, no meta-python-ai) can't build. They are skipped here, legitimately;
+# remove a line if the CI configuration gains what the package needs.
+test_supported_packages_are_buildable desktop-full  # needs ffmpeg and gz-common
+test_supported_packages_are_buildable moveit        # needs meta-qt6 (rviz2)
+test_supported_packages_are_buildable navigation2   # needs meta-qt6 (nav2-rviz-plugins)
+test_supported_packages_are_buildable roboplan      # needs pinocchio (meta-python-ai) and robin-map
+test_supported_packages_are_buildable ros-gz        # needs ffmpeg, gz-common and gz-gui
+test_supported_packages_are_buildable ur            # needs moveit-ros-visualization (meta-qt6)

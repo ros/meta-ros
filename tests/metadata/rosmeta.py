@@ -1,5 +1,3 @@
-# Copyright (c) 2026 meta-ros contributors
-#
 # SPDX-License-Identifier: MIT
 """Shared bitbake session for the meta-ros metadata tests.
 
@@ -232,7 +230,7 @@ class MetadataTest:
             fixed = ["%s %s" % (test, key) for key in known if key not in problems]
         message = []
         if new:
-            message.append(failures(new).replace("problem", what, 1))
+            message.append(failures(new).replace("problem(s)", what, 1))
         if fixed:
             message.append("fixed, so remove from tests/metadata/known-issues/%s.txt: %s"
                            % (ros_distro(), failures(fixed)))

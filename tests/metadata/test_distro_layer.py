@@ -64,11 +64,13 @@ def local_urls(d):
 class Sources(rosmeta.MetadataTest, unittest.TestCase):
 
     def test_local_files_exist(self):
-        """Every file:// entry in SRC_URI is found on FILESPATH, or do_fetch
-        fails. A bbappend that adds a patch also has to extend
-        FILESEXTRAPATHS to the directory the patch is in."""
+        """Every file:// entry in SRC_URI is found on FILESPATH, including in
+        recipes skipped here (e.g. for want of meta-qt6 or x11) that others
+        build. bitbake reports a missing file while parsing, but only for
+        recipes it doesn't skip. A bbappend that adds a patch also has to
+        extend FILESEXTRAPATHS to the directory the patch is in."""
         problems = {}
-        for real, fns in rosmeta.distro_recipe_ids().items():
+        for real, fns in rosmeta.distro_recipe_ids(include_skipped=True).items():
             for fn in fns:
                 d = rosmeta.parse(fn)
                 for url, path in local_urls(d).items():
@@ -201,6 +203,41 @@ class World(rosmeta.MetadataTest, unittest.TestCase):
                 continue  # world builds another version of it
             problems[pn] = "%s (%s): nothing provides %s" % (pn, rosmeta.short(fn), ", ".join(sorted(causes)))
         self.check(problems, "unbuildable recipe(s)")
+
+
+class Supported(rosmeta.MetadataTest, unittest.TestCase):
+
+    def test_supported_packages_are_buildable(self):
+        """Every package of packagegroup-ros2-<distro>-supported ("the
+        packages tested for each Patch Release") is neither skipped nor
+        unbuildable, so none silently drops out: ros_world_skip removes a
+        skipped package from the packagegroup without a word. A package
+        that this configuration can't build (it needs an optional layer, a
+        DISTRO_FEATURE or a license flag) is a known issue."""
+        group = "packagegroup-ros2-%s-supported" % rosmeta.ros_distro()
+        pns = set(rosmeta.recipe_ids().values())
+        if group not in pns:
+            self.skipTest("no %s" % group)
+        # The RDEPENDS as written: once parsed, ros_world_skip has already
+        # dropped the skipped ones
+        fn = next(f for f, p in rosmeta.recipe_ids().items() if p == group)
+        with open(rosmeta.realfn(fn)) as f:
+            text = f.read()
+        m = re.search(r'^RDEPENDS:\$\{PN\}\s*=\s*"((?:[^"\\]|\\\n|\\.)*)"', text, re.MULTILINE)
+        self.assertTrue(m, "no RDEPENDS:${PN} = \"...\" in %s" % rosmeta.short(rosmeta.realfn(fn)))
+        wanted = m.group(1).replace("\\\n", " ").split()
+        bad, recipes = _world_skips_script().resolve(world_data())
+        bad_pns = {recipes[fn]["pn"]: causes for fn, causes in bad.items()}
+        problems = {}
+        for pn in wanted:
+            reason = rosmeta.config().getVarFlag("SKIP_RECIPE", pn)
+            if reason:
+                problems[pn] = "%s is skipped: %s" % (pn, reason[:200])
+            elif pn not in pns:
+                problems[pn] = "%s: no such recipe, or it is skipped" % pn
+            elif pn in bad_pns:
+                problems[pn] = "%s: nothing provides %s" % (pn, ", ".join(sorted(bad_pns[pn])))
+        self.check(problems, "supported package(s) that can't be built")
 
 
 class Sdk(rosmeta.MetadataTest, unittest.TestCase):
