@@ -61,8 +61,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TESTS = os.path.join(ROOT, "tests", "metadata")
 KILLED = ("killed", "parse-error")
 
-# Variables whose values differ between two parses of the same metadata
-VOLATILE = {"DATE", "TIME", "DATETIME", "BB_TASKHASH", "BBINCLUDED", "FILE", "BB_CMDLINE", "BB_ORIGENV"}
+# Variables left out of the comparison: they differ between two parses of
+# the same metadata, or only say which files were parsed
+VOLATILE = {"BB_TASKHASH", "BBINCLUDED", "FILE"}
 # Recipes whose datastores a conf or class mutant is compared by, besides
 # every recipe's dependencies, packages and inherits, and any recipe the
 # deleted statement names
@@ -188,7 +189,20 @@ def read_triage(distro):
 
 # --- fingerprints (run in a child process: bitbake allows one server) -------
 
+# Variables that differ between two parses of the same metadata (the clock,
+# the process, its log files), pinned before a datastore is compared, so that
+# everything expanded from them compares equal too
+PINNED = {"DATETIME": "20000101000000", "DATE": "20000101", "TIME": "000000", "PID": "0",
+          "BB_CONSOLELOG": "", "LOGFIFO": "", "BB_DEFAULT_EVENTLOG": "", "BB_CMDLINE": "",
+          "BB_ORIGENV": ""}
+
+
 def datastore_digest(d):
+    """A digest of every variable of a datastore, expanded, with its flags.
+    Values compare as sorted words: some are built from Python sets, whose
+    order differs from one process to the next."""
+    for key, value in PINNED.items():
+        d.setVar(key, value)
     items = []
     for key in sorted(d.keys()):
         if key.startswith("__") or key in VOLATILE:
@@ -198,8 +212,9 @@ def datastore_digest(d):
         except Exception as e:  # noqa: BLE001 - an expansion error is a value too
             value = "<%s>" % type(e).__name__
         flags = d.getVarFlags(key, internalflags=False) or {}
-        flags = sorted((f, str(v)) for f, v in flags.items() if f not in ("filename", "lineno"))
-        items.append((key, str(value), flags))
+        flags = sorted((f, " ".join(sorted(str(v).split())))
+                       for f, v in flags.items() if f not in ("filename", "lineno"))
+        items.append((key, " ".join(sorted(str(value).split())), flags))
     return hashlib.sha256(repr(items).encode()).hexdigest()
 
 
