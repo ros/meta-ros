@@ -275,6 +275,13 @@ def fingerprint(spec):
                     config[key] = cd.getVar(key, False)
                 except Exception:  # noqa: BLE001 - compared as different
                     pass
+    for var in spec.get("config", []):
+        cd = rosmeta.config()
+        # Unexpanded: expanding some variables in the configuration changes
+        # how the server parses recipes afterwards (see _same)
+        result["config " + var] = hashlib.sha256(repr(
+            (cd.getVar(var, False), sorted((cd.getVarFlags(var, internalflags=False) or {}).items()))
+        ).encode()).hexdigest()
     for name in spec.get("names", []):
         if name in pns:
             result["recipe " + name] = datastore_digest(tinfoil.parse_recipe_file(pns[name]), config)
@@ -351,13 +358,21 @@ def mutant_spec(m, appends_of, pns, distro):
     if is_local(m["file"]):
         return {"local": sorted(affected(m, appends_of))}
     probes = [p.format(distro=distro) for p in PROBES]
-    return {"global": True, "names": sorted(set(probes + named_recipes(m["statement"], pns)) & pns)}
+    spec = {"global": True, "names": sorted(set(probes + named_recipes(m["statement"], pns)) & pns)}
+    if m["file"].endswith("conf/layer.conf"):
+        # Read by the cooker (layer priority, version, series, dependencies),
+        # never by a recipe: compare the variable itself
+        assigned = re.match(r"\s*([A-Za-z_][\w${}.-]*)\s*(?:\[[^]]*\])?\s*[?:+.]*=", m["statement"])
+        if assigned:
+            spec["config"] = [assigned.group(1)]
+    return spec
 
 
 def relevant(baseline, spec):
     """The entries of the baseline fingerprint that a mutant's covers."""
     local = set(spec.get("local", []))
-    keys = {"recipe " + n for n in spec.get("names", [])} | ({"world"} if spec.get("global") else set())
+    keys = ({"recipe " + n for n in spec.get("names", [])} | {"config " + v for v in spec.get("config", [])}
+            | ({"world"} if spec.get("global") else set()))
     return {k: v for k, v in baseline.items() if k.split(":")[-1] in local or k in keys}
 
 
@@ -502,7 +517,8 @@ def main():
     # Baseline: fingerprints of the unmutated metadata, and passing tests
     merged = {"local": sorted({r for s in specs.values() for r in s.get("local", [])}),
               "global": any(s.get("global") for s in specs.values()),
-              "names": sorted({n for s in specs.values() for n in s.get("names", [])})}
+              "names": sorted({n for s in specs.values() for n in s.get("names", [])}),
+              "config": sorted({v for s in specs.values() for v in s.get("config", [])})}
     start = time.monotonic()
     baseline = child_fingerprint(merged, os.path.join(work, "baseline.log"), os.path.join(work, "fp.json"))
     if baseline is None:

@@ -373,11 +373,15 @@ class Sdk(rosmeta.MetadataTest, unittest.TestCase):
         """Every package in ROS_SDK_TARGET_PACKAGES and ROS_SDK_HOST_PACKAGES
         (ros-sdk.inc; ros2-image-sdktest and packagegroup-ros2-dev install
         them) is provided by a recipe that isn't skipped; otherwise
-        populate_sdk fails."""
+        populate_sdk fails. Neither list is empty: an SDK without them has
+        no ROS in it."""
         available = self._available()
         problems = {}
         for var in ("ROS_SDK_TARGET_PACKAGES", "ROS_SDK_HOST_PACKAGES"):
-            for pkg in (rosmeta.getvar(var) or "").split():
+            pkgs = (rosmeta.getvar(var) or "").split()
+            if not pkgs:
+                problems[var] = "%s is empty" % var
+            for pkg in pkgs:
                 if pkg not in available:
                     problems["%s:%s" % (var, pkg)] = "%s: nothing provides %s" % (var, pkg)
         self.check(problems, "unavailable SDK package(s)")
