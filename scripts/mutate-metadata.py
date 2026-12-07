@@ -121,6 +121,8 @@ def kind(statement):
     name = m.group(1) if m else first[:20]
     if "()" in first:
         return "function"
+    if first.startswith("RDEPENDS:${PN}:remove") and "contains('ROS_WORLD_SKIP_GROUPS'" in first:
+        return "skip-group-remove"
     if name.startswith("ROS_UNRESOLVED_DEP-"):
         return "ROS_UNRESOLVED_DEP"
     if name.startswith("ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES_DEPENDING_ON_"):

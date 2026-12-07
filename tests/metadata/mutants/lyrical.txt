@@ -50,6 +50,7 @@ kind:RC_GENICAM_API_ARCHITECTURE gap  # as MSCL_ARCH: this machine's line is kil
 kind:COMPATIBLE_MACHINE gap      # which machines a recipe builds for: only a build for another machine shows it
 kind:OECMAKE_TARGET_COMPILE gap  # which targets do_compile builds
 kind:ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES_DEPENDING_ON gap  # generated skip-groups lists (generate-skip-groups.py): ros_world_skip already drops what they list when its recipe is skipped
+kind:skip-group-remove gap       # the RDEPENDS:${PN}:remove line of each of those lists: the same
 
 # --- Individual mutants -----------------------------------------------------
 # The priority decides between recipes of the same name in several layers,
