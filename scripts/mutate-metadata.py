@@ -397,7 +397,8 @@ def verdict(outcome, triage, own):
     """own: the triage is the mutant's own line, not its kind's."""
     status = triage[0] if triage else None
     if outcome == "survived":
-        return "known gap" if status == "gap" else "MISSED"
+        # equivalent: the parse differs, but in nothing a task depends on
+        return {"gap": "known gap", "equivalent": "known equivalent"}.get(status, "MISSED")
     if outcome == "equivalent":
         return "" if status in (None, "equivalent") or not own else "triaged %s, but equivalent" % status
     if outcome in KILLED and status and own:

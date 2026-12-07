@@ -96,6 +96,9 @@ A survived mutant is one of:
   A kind's line only applies to survivors: a mutant of that kind that a
   test kills is still reported killed.
 
+A survivor can be equivalent too, though the parse changed: deleting a
+`DESCRIPTION` or a variable no class reads. Record it as `equivalent`.
+
 An equivalent mutant needs no test, but it may be a finding: a statement
 that does nothing is usually a fix that upstream or a regeneration made
 redundant, and can be deleted. Record one worth keeping (e.g. it only
