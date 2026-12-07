@@ -89,3 +89,7 @@ meta-ros2-lyrical/recipes-bbappends/backward-ros/backward-ros_1.0.8-5.bbappend@4
 meta-ros2-lyrical/recipes-bbappends/libg2o/libg2o_2020.5.29-7.bbappend@7c8d2e97
 meta-ros2-lyrical/recipes-bbappends/libg2o/libg2o_2020.5.29-7.bbappend@ed19ef4e
 meta-ros2-lyrical/recipes-bbappends/libg2o/libg2o_2020.5.29-7.bbappend@51a619f5 gap
+# The generated librealsense2 resolves here, unmasked; the commit that
+# masked it (e94ed426bd, rolling) gives no reason. Probably to leave it to
+# another layer's librealsense2, which this configuration doesn't have.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-recipe-blacklist.inc@f9fdcf17 gap
