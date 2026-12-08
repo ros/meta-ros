@@ -33,9 +33,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  BITBAKE_BRANCH: master
-  OE_CORE_BRANCH: master
-  META_OE_BRANCH: master
+  BITBAKE_BRANCH: "2.18"
+  OE_CORE_BRANCH: wrynose
+  META_OE_BRANCH: wrynose
 
 jobs:
   yocto-check-layer:
