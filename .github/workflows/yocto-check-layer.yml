@@ -63,7 +63,7 @@ jobs:
           - meta-spaceros-jazzy
     steps:
       - name: Check out meta-ros
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: meta-ros
 
@@ -166,7 +166,7 @@ jobs:
 
       - name: Upload log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: yocto-check-layer-${{ matrix.layer }}
           path: yocto-check-layer.log
