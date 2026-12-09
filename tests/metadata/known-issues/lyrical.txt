@@ -1,0 +1,77 @@
+# Known issues of the lyrical metadata tests: problems that already existed
+# when a test was written. "<test method> <key> [# why]" per line; see
+# known_issues() in ../rosmeta.py.
+#
+# A listed problem doesn't fail its test, so that new ones still do. Once it
+# is fixed the test fails until its line is removed here, so the list only
+# shrinks. Don't add lines for a problem a change introduces: fix it.
+
+# kortex-api is generated with package.xml's "BSD": the license-exists QA
+# check fails its do_populate_lic. Needs LICENSE = "BSD-3-Clause" in a bbappend.
+test_every_license_has_generic_text kortex-api:BSD
+test_every_license_has_generic_text spacenav:BSD       # skipped here (libspnav); needs a bbappend like kortex-api's
+test_every_license_has_generic_text wiimote:GPL        # skipped here; GPL which version?
+test_every_license_has_generic_text rqt-dotgraph:CC0   # skipped here; CC0-1.0
+
+# python3-rosdoc2 is a hand-written recipe for a Python tool, not a ROS
+# package, so it may not need the class; decide, then fix the recipe or the test.
+test_recipes_inherit_distro_class meta-ros2-lyrical/recipes-devtools/python/python3-rosdoc2_0.2.1.bb
+
+# Patches no recipe applies (scripts/check-patch-files.sh reports the same):
+# most were copied from another distro layer when meta-ros2-lyrical was
+# created, or outlived the SRC_URI entry or bbappend that used them. Delete
+# each, or apply it again if it is still needed.
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-alphanumeric-viewer/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-behavior/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-behaviors-motion/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-behaviors-perception/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-behaviors-platform/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-behaviors-trajectory-generation/add-dynamic-trajectory-generator.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-behaviors-trajectory-generation/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-behaviors-trajectory-generation/add-project-dependencies.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-behavior-tree/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-motion-reference-handlers/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-platform-crazyflie/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-platform-tello/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-realsense-interface/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-state-estimator/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/aerostack2/as2-usb-camera-interface/add-geographiclib-find-package.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/flexbe-behavior-engine/flexbe-mirror/0001-remove-unnecessary-entrypoints.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/flexbe-behavior-engine/flexbe-onboard/0001-remove-unnecessary-entrypoints.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/grid-map/grid-map-filters/0001-Modify-tbb-pkg-check.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/gz-dartsim-vendor/gz-dartsim-vendor/use-oe-compiler-flags.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/gz-tools-vendor/gz-tools-vendor/use-system-backwardcpp.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/mrpt2/mrpt2/add-prefix-to-hwdrivers-isystem.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/mrpt2/mrpt2/move-dtor-to-its-proper-translation-unit.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/mrpt2/mrpt2/no-cmake-find-root-path-for-nanogui-ttf.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/mrpt2/mrpt2/set-cmake-toolchain-file-for-nanoflann.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/osqp-vendor/osqp-vendor/0001-CMakeLists.txt-user-relative-destination-path.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/python-qt-binding/python-qt-binding/adding-sip5-integration.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/rmf-ros2/rmf-traffic-ros2/0001-CMakeLists-explicitly-link-with-pthread.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/ros2-control/hardware-interface/use-ament-target-dependencies.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/rosbag2/rosbag2-py/0001-CMakeLists-search-for-Python3-Development.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/rosbag2/shared-queues-vendor/0001-CMakeLists.txt-fetch-readerwriterqueue.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/rosbag2-storage-mcap/mcap-vendor/0001-cpp-add-missing-cstdint-include-gcc15-build-failure-.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/rtabmap/rtabmap/fixed-build-with-latest-g2o-cpp17.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/rtabmap/rtabmap/fixed-g2o-version-not-correctly-used.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/rviz/rviz-ogre-vendor/0001-CMakeLists-remove-all-ament_vendor-calls.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/sick-safetyscanners-base/sick-safetyscanners-base/0001-Add-map-to-udppacketmerger.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/slam-toolbox/slam-toolbox/remove_duplicate_xml_files.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/smacc2/smacc2/0001-Fix-ISmaccStateMachine-getCurrentStateCounter-return.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/urdf-parser-py/urdfdom-py/0002-setup.py-install-data_files-without-share-prefix.patch
+test_every_patch_is_used meta-ros2-lyrical/recipes-bbappends/yaml-cpp-vendor/yaml-cpp-vendor/0001-Use-platform-yaml-cpp.patch
+
+# Supported packages this test configuration (no meta-qt6, no ffmpeg license
+# flags, no meta-python-ai) can't build. They are skipped here, legitimately;
+# remove a line if the CI configuration gains what the package needs.
+test_supported_packages_are_buildable desktop-full  # needs ffmpeg and gz-common
+test_supported_packages_are_buildable moveit        # needs meta-qt6 (rviz2)
+test_supported_packages_are_buildable navigation2   # needs meta-qt6 (nav2-rviz-plugins)
+test_supported_packages_are_buildable roboplan      # needs pinocchio (meta-python-ai) and robin-map
+test_supported_packages_are_buildable ros-gz        # needs ffmpeg, gz-common and gz-gui
+test_supported_packages_are_buildable ur            # needs moveit-ros-visualization (meta-qt6)
+# Native build tools nothing can build: ffmpeg has no native variant, and
+# ros2nodl isn't extended to native (not in ROS_SUPERFLORE_GENERATED_BUILDTOOLS)
+test_buildtools_resolve ament-nodl-native              # needs ros2nodl-native
+test_buildtools_resolve gz-common-vendor-native        # needs ffmpeg-native
+test_buildtools_resolve rmf-building-map-tools-native  # needs ffmpeg-native

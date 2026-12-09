@@ -1,0 +1,18 @@
+#!/bin/sh
+# Run the meta-ros metadata tests against the current bitbake build directory.
+#
+# Source oe-init-build-env first; bblayers.conf must include one ROS distro
+# layer (e.g. meta-ros2-lyrical). Extra arguments go to unittest, e.g.
+#
+#   tests/metadata/run -k license
+#   tests/metadata/run test_distro_layer.Sdk
+#
+# See docs/metadata-tests.md.
+set -e
+here=$(cd "$(dirname "$0")" && pwd)
+if [ -z "$BUILDDIR" ] || ! command -v bitbake >/dev/null; then
+    echo "source oe-init-build-env first" >&2
+    exit 2
+fi
+cd "$BUILDDIR"
+exec python3 "$here/runtests.py" "$@"

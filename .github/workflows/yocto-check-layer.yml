@@ -33,9 +33,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  BITBAKE_BRANCH: master
-  OE_CORE_BRANCH: master
-  META_OE_BRANCH: master
+  BITBAKE_BRANCH: "2.18"
+  OE_CORE_BRANCH: wrynose
+  META_OE_BRANCH: wrynose
 
 jobs:
   yocto-check-layer:
@@ -63,7 +63,7 @@ jobs:
           - meta-spaceros-jazzy
     steps:
       - name: Check out meta-ros
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: meta-ros
 
@@ -166,7 +166,7 @@ jobs:
 
       - name: Upload log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: yocto-check-layer-${{ matrix.layer }}
           path: yocto-check-layer.log
