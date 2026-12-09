@@ -207,3 +207,42 @@ tests: until two parses of the same metadata compared equal, every mutant
 looked like a change (see [Method](#method)). In a long run the baseline
 can still drift from the unmutated metadata, so a survivor is compared
 again with a fresh fingerprint before it is reported.
+
+## References
+
+The method follows the mutation-testing literature:
+
+- R. A. DeMillo, R. J. Lipton and F. G. Sayward, "Hints on Test Data
+  Selection: Help for the Practicing Programmer", *IEEE Computer* 11(4),
+  pp. 34–41, 1978. Mutation testing: plant small faults and see whether
+  the tests notice.
+- Y. Jia and M. Harman, "An Analysis and Survey of the Development of
+  Mutation Testing", *IEEE Transactions on Software Engineering* 37(5),
+  2011. The standard survey.
+  <https://mutationtesting.uni.lu/survey.pdf>
+- L. Deng, J. Offutt and N. Li, "Empirical Evaluation of the Statement
+  Deletion Mutation Operator", ICST 2013, pp. 84–93. Deleting statements
+  alone gives tests nearly as good as larger sets of mutation operators,
+  with far fewer mutants and few equivalent ones: the only mutation this
+  script makes.
+- M. Papadakis, Y. Jia, M. Harman and Y. Le Traon, "Trivial Compiler
+  Equivalence: A Large Scale Empirical Study of a Simple, Fast and
+  Effective Equivalent Mutant Detection Technique", ICSE 2015,
+  pp. 936–946. A mutant whose compiled program equals the original's is
+  equivalent; here the parsed datastores are compared instead.
+  <https://orbilu.uni.lu/bitstream/10993/20289/1/ICSE15.pdf>
+- L. Zhang, S.-S. Hou, J.-J. Hu, T. Xie and H. Mei, "Is Operator-Based
+  Mutant Selection Superior to Random Mutant Selection?", ICSE 2010.
+  Random sampling (`--per-kind`) does as well as choosing operators.
+- G. Petrović and M. Ivanković, "State of Mutation Testing at Google",
+  ICSE-SEIP 2018, pp. 163–171. Mutation testing in practice: surface only
+  the survivors someone can act on, and record why the rest don't matter.
+  <https://research.google/pubs/state-of-mutation-testing-at-google/>
+
+In the OpenEmbedded community,
+[meta-shift](https://github.com/shift-left-test/meta-shift) runs mutation
+testing (`do_checktest`) on the C/C++ source that recipes build, to judge
+that software's unit tests. This script mutates the metadata instead, to
+judge `tests/metadata`; the checks it complements are
+`yocto-check-layer`, patchtest, oe-selftest and the build-time QA checks
+of `insane.bbclass`.
