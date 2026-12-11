@@ -10,3 +10,7 @@ header:
 repos:
   zenoh:
     branch: "master"
+  python-ai:
+    branch: "master"
+  raspberrypi:
+    branch: "master"
