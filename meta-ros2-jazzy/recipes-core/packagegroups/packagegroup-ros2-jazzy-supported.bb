@@ -23,4 +23,5 @@ RDEPENDS:${PN} = "\
         rosbag2 \
         ros-gz \
         ur \
+        v4l2-camera \
 "
