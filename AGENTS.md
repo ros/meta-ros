@@ -140,12 +140,32 @@ Every script is described in [`docs/scripts.md`](docs/scripts.md), including how
 - `ros-cherrypick.sh` — ports bbappend patches between ROS-distro layers
   within the same Yocto branch (e.g. humble → iron); see its header
   comment for a worked example.
+- `mutate-metadata.py` — mutation testing of a distro layer's
+  hand-written metadata against `tests/metadata` (see below).
+
 - `check-rosdistro-tags.sh` — compares `ros/rosdistro`'s newest
   `<distro>/<date>` tag per ROS distro against the release date already
   recorded in this repo's `generated/cache.yaml`, and reports which
   distros are due for a `generate_recipes.yml` run. Backs the scheduled
   `check-rosdistro-tags.yml` workflow; safe to run locally/read-only at
   any time to check staleness without dispatching anything.
+
+## Metadata tests and mutation testing
+
+`tests/metadata/` parses a distro layer through tinfoil (no build) and
+checks what a build would otherwise find late: license texts, local files
+and unused patches, dependencies nothing provides, the SDK package lists.
+`.github/workflows/metadata-tests.yml` runs it for meta-ros2-lyrical on
+pull requests. Run it locally (`tests/metadata/run`, in a build directory)
+after changing that layer's bbappends, skips or conf. Pre-existing problems
+live in `tests/metadata/known-issues/<distro>.txt`; never add a line there
+to make your own change pass. See
+[`docs/metadata-tests.md`](docs/metadata-tests.md).
+
+`scripts/mutate-metadata.py` deletes hand-written statements one at a time
+to find what those tests miss; triage decisions are in
+`tests/metadata/mutants/<distro>.txt`. See
+[`docs/mutation-testing.md`](docs/mutation-testing.md).
 
 ## CI: `yocto-check-layer.yml`
 

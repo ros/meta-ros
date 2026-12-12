@@ -67,7 +67,8 @@ meta-ros has two scripts for this. They solve different problems and use differe
 
 | Script | Purpose |
 |---|---|
-| `check-patch-files.sh <dir>` | Reports every `.patch` file under `<dir>` that has no `Upstream-Status:` line or that no recipe references. It is not run by CI. |
+| `check-patch-files.sh <dir>` | Reports every `.patch` file under `<dir>` that has no `Upstream-Status:` line or that no recipe references. It is not run by CI. For the tested distro layers, `tests/metadata` checks the same through bitbake (see [metadata-tests.md](metadata-tests.md)). |
+| `mutate-metadata.py` | Mutation testing of a distro layer's hand-written metadata: deletes one statement at a time and reports whether the metadata tests (`tests/metadata`) notice. Run inside a bitbake build directory. See [mutation-testing.md](mutation-testing.md). |
 | `ros-cherrypick.sh` | Ports a range of commits between ROS distro layers on the same Yocto branch. It renames recipes to the new versions and drops files for packages that no longer exist. The result is a series of patch files for `git am`. |
 
 See also `AGENTS.md` and `docs/recipe-overrides.md`.

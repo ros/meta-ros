@@ -3,3 +3,7 @@
 
 # From scripts/ros-generate-recipes.sh
 /.pr-*.tmp
+
+# Local bitbake build directory (tests/metadata, scripts/mutate-metadata.py)
+/build/
+__pycache__/
