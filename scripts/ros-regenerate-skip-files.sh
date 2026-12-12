@@ -89,14 +89,15 @@ GENERATOR=$SELF_DIR/generate-world-skips.py
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/ros-skip-files.XXXXXX")
 [ -n "$MIN" ] || MIN=$WORK/build-min
 INC_BACKUP=$WORK/inc.orig
-if [ -f "$INC" ]; then cp "$INC" "$INC_BACKUP"; else : > "$INC_BACKUP"; fi
+INC_EXISTED=0
+if [ -f "$INC" ]; then INC_EXISTED=1; cp "$INC" "$INC_BACKUP"; fi
 DONE=0
 
 cleanup() {
     local rc=$?
     if [ $DONE -ne 1 ]; then
-        cp "$INC_BACKUP" "$INC"
-        echo "FAILED (exit $rc): restored the previous $INC_REL" >&2
+        if [ $INC_EXISTED -eq 1 ]; then cp "$INC_BACKUP" "$INC"; else rm -f "$INC"; fi
+        echo "FAILED (exit $rc): restored the previous $INC_REL (or removed it, if there was none)" >&2
         echo "Logs are in $WORK" >&2
     elif [ $KEEP_TMP -eq 0 ]; then
         rm -rf "$WORK" 2>/dev/null || echo "Note: could not fully remove $WORK"
@@ -141,6 +142,7 @@ if ! run_in_build "$FULL" "$WORK/parse.log" bitbake -p; then
         if [ "$REMOVE_ORPHANS" -eq 1 ]; then
             # only files inside this checkout can be removed
             while IFS= read -r f; do
+                f=$(realpath -m -- "$f")   # bitbake prints paths with ".." (TOPDIR-relative layers)
                 case $f in "$META_ROS"/*) git -C "$META_ROS" rm -q -- "$f" ;; *) die "orphan outside meta-ros: $f" ;; esac
             done < "$WORK/orphans.txt"
             echo "Removed them with git rm (not committed). Parsing again."
