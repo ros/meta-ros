@@ -63,6 +63,14 @@ meta-ros has two scripts for this. They solve different problems and use differe
 | Optional layers | Not considered | Skips depend on which optional layers are present |
 | Applied | Pasted or merged in by hand | Automatically, through `require` |
 
+### `ros-regenerate-skip-files.sh`
+
+Runs the whole `generate-world-skips.py` procedure for any distro and Yocto release: it lists or removes
+bbappends whose recipe the sync deleted, dumps the full and a minimal configuration, writes
+`ros-distro-recipe-unavailable.inc`, and checks `packagegroup-ros-world-<distro>` in both configurations. It
+restores the previous `.inc` if a step fails and leaves the changes uncommitted. It does not touch
+`packagegroup-ros-world-<distro>.bb`. See `docs/regenerating-skip-files.md`.
+
 ## Checking the repository
 
 | Script | Purpose |
