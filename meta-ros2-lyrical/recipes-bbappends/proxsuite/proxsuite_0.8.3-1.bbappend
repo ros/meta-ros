@@ -1,10 +1,15 @@
-# Copyright (c) 2023 Wind River Systems, Inc.
+# Copyright (c) 2023-2026 Wind River Systems, Inc.
 
 ROS_BUILD_DEPENDS += "matio"
 
 ROS_EXEC_DEPENDS:remove = "${ROS_UNRESOLVED_DEP-simde}"
 
 inherit python3native
+
+# CMake Error at recipe-sysroot/opt/ros/lyrical/share/cmake/jrl-cmakemodules/v2/modules/jrl.cmake:2053 (find_package):
+#   Could not find a package configuration file provided by "tsl-robin-map"
+# nanobind needs robin-map when it is built with nanobind_add_module() but python3-nanobind doesn't depend on it.
+DEPENDS += "robin-map"
 
 EXTRA_OECMAKE += "-DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DBUILD_PYTHON_INTERFACE=ON"
 
