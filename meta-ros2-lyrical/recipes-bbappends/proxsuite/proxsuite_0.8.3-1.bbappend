@@ -31,3 +31,6 @@ FILES:${PN}:prepend = " \
 "
 
 LICENSE = "BSD-2-Clause"
+
+# ERROR: proxsuite-0.8.3-1-r0 do_package: QA Issue: File '/opt/ros/lyrical/lib/python3.14/site-packages/proxsuite/proxsuite_pywrap.cpython-314-x86_64-linux-gnu.so' from proxsuite was already stripped, this will prevent future debugging! [already-stripped]
+INSANE_SKIP:${PN} += "already-stripped"
