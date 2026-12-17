@@ -13,6 +13,12 @@ DEPENDS += "robin-map"
 
 EXTRA_OECMAKE += "-DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DBUILD_PYTHON_INTERFACE=ON"
 
+# CMake Error at recipe-sysroot/usr/lib/cmake/nanobind/nanobind-config.cmake:143 (add_library):
+#   Cannot find source file: recipe-sysroot/usr/lib/cmake/include/nanobind/make_iterator.h
+# python3-nanobind copies nanobind-config.cmake to ${libdir}/cmake/nanobind, but the file finds the nanobind
+# sources relative to its own location. Use the config in the python package instead.
+EXTRA_OECMAKE += "-Dnanobind_DIR=${STAGING_LIBDIR}/${PYTHON_DIR}/site-packages/nanobind/cmake"
+
 # ERROR: proxsuite-0.3.6-2-r0 do_package: QA Issue: proxsuite: Files/directories were installed but not shipped in any package:
 #   /usr/share/ament_index
 #   /usr/share/ament_index/resource_index
