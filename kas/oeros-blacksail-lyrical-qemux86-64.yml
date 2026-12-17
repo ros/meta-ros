@@ -12,3 +12,5 @@ repos:
     branch: "master"
   python-ai:
     branch: "master"
+  qt6:
+    branch: "6.13"
