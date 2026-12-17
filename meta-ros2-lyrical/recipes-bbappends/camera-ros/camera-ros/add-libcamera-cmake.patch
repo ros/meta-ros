@@ -6,11 +6,11 @@ in exported CMake files.
 Upstream-Status: Pending
 Signed-off by: Rob Woolley <rob.woolley@windriver.com>
 
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index aea7317..7ed85a9 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -24,6 +19,13 @@ foreach(PKGDEP IN LISTS PACKAGE_DEPENDENCIES)
+Index: camera-ros-0.8.1-1/CMakeLists.txt
+===================================================================
+--- camera-ros-0.8.1-1.orig/CMakeLists.txt
++++ camera-ros-0.8.1-1/CMakeLists.txt
+@@ -20,6 +20,13 @@ foreach(PKGDEP IN LISTS PACKAGE_DEPENDEN
  endforeach()
  pkg_check_modules(libcamera REQUIRED libcamera>=0.1)
  
@@ -23,8 +23,8 @@ index aea7317..7ed85a9 100644
 +
  # new param callbacks need at least 17.0.0
  if(${rclcpp_VERSION} VERSION_GREATER_EQUAL "17")
-     add_compile_definitions(RCLCPP_HAS_PARAM_EXT_CB)
-@@ -44,10 +46,9 @@ add_library(utils OBJECT
+   add_compile_definitions(RCLCPP_HAS_PARAM_EXT_CB)
+@@ -46,10 +53,9 @@ add_library(utils OBJECT
    src/format_mapping.cpp
    src/pretty_print.cpp
  )
@@ -36,10 +36,10 @@ index aea7317..7ed85a9 100644
    ${sensor_msgs_TARGETS}
  )
  set_property(TARGET utils PROPERTY POSITION_INDEPENDENT_CODE ON)
-@@ -62,10 +63,10 @@ add_library(param OBJECT
-     src/ParameterHandler.cpp
-     src/ParameterConflictHandler.cpp
- )
+@@ -63,10 +69,10 @@ add_library(param OBJECT
+   src/type_extent.cpp
+   src/ParameterHandler.cpp
+   src/ParameterConflictHandler.cpp)
 -target_include_directories(param PUBLIC ${libcamera_INCLUDE_DIRS})
 -target_link_libraries(param ${libcamera_LINK_LIBRARIES})
 +
@@ -49,7 +49,7 @@ index aea7317..7ed85a9 100644
    rclcpp::rclcpp
  )
  set_property(TARGET param PROPERTY POSITION_INDEPENDENT_CODE ON)
-@@ -80,9 +81,7 @@ target_link_libraries(camera_component PUBLIC
+@@ -82,9 +88,7 @@ target_link_libraries(camera_component P
    camera_info_manager::camera_info_manager
    cv_bridge::cv_bridge
  )
