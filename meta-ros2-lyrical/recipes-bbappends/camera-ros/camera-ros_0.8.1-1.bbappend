@@ -2,7 +2,6 @@
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 SRC_URI += "file://disable-compiler-warnings.patch \
-            file://add-libcamera-cmake.patch \
-            file://libcamera-0.8-api-updates.patch"
+            file://add-libcamera-cmake.patch"
 
 inherit pkgconfig
