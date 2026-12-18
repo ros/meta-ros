@@ -8,11 +8,11 @@ Remove the explicit pal_statistics include directories.
 Upstream-Status: Pending
 Signed-off-by: Rob Woolley <rob.woolley@windriver.com>
 
-Index: hardware-interface-5.12.0-1/CMakeLists.txt
+Index: hardware-interface-5.20.0-1/CMakeLists.txt
 ===================================================================
---- hardware-interface-5.12.0-1.orig/CMakeLists.txt
-+++ hardware-interface-5.12.0-1/CMakeLists.txt
-@@ -38,7 +38,6 @@ target_compile_features(hardware_interfa
+--- hardware-interface-5.20.0-1.orig/CMakeLists.txt
++++ hardware-interface-5.20.0-1/CMakeLists.txt
+@@ -40,7 +40,6 @@ target_compile_features(hardware_interfa
  target_include_directories(hardware_interface PUBLIC
    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
    $<INSTALL_INTERFACE:include/hardware_interface>
@@ -20,7 +20,7 @@ Index: hardware-interface-5.12.0-1/CMakeLists.txt
  )
  target_link_libraries(hardware_interface PUBLIC
                        rclcpp::rclcpp
-@@ -49,9 +48,8 @@ target_link_libraries(hardware_interface
+@@ -51,9 +50,8 @@ target_link_libraries(hardware_interface
                        rcutils::rcutils
                        rcpputils::rcpputils
                        ${joint_limits_TARGETS}
@@ -31,4 +31,4 @@ Index: hardware-interface-5.12.0-1/CMakeLists.txt
 +                      pal_statistics::pal_statistics
                        ${control_msgs_TARGETS}
                        ${lifecycle_msgs_TARGETS}
-                       fmt::fmt)
+                       ${libstatistics_collector_TARGETS}
