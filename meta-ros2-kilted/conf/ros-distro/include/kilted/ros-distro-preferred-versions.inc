@@ -19,7 +19,7 @@ PREFERRED_VERSION_python3-gast = "0.5.4"
 
 PREFERRED_VERSION_dartsim = "6.13.2"
 
-PREFERRED_VERSION_gz-cmake4 = "4.3.0"
+PREFERRED_VERSION_gz-cmake4 = "4.4.1"
 PREFERRED_VERSION_gz-common6 = "6.4.0"
 PREFERRED_VERSION_gz-fuel_tools10 = "10.1.0"
 PREFERRED_VERSION_gz-gui9 = "9.0.2"
