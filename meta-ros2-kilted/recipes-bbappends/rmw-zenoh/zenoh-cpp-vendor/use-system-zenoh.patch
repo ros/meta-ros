@@ -4,13 +4,13 @@ Upstream-Status: Pending
 
 Signed-off-by: Rob Woolley <rob.woolley@windriver.com>
 
-Index: zenoh-cpp-vendor-0.6.7-1/CMakeLists.txt
+Index: zenoh-cpp-vendor-0.6.10-1/CMakeLists.txt
 ===================================================================
---- zenoh-cpp-vendor-0.6.7-1.orig/CMakeLists.txt
-+++ zenoh-cpp-vendor-0.6.7-1/CMakeLists.txt
-@@ -41,7 +41,10 @@ else()
-     set(zenoh_c_commit b31348fa7f94f44f1f7b049c111a710e970a2725)
-   endif()
+--- zenoh-cpp-vendor-0.6.10-1.orig/CMakeLists.txt
++++ zenoh-cpp-vendor-0.6.10-1/CMakeLists.txt
+@@ -42,7 +42,10 @@ else()
+   set(zenoh_c_commit b8df2bb0bca17c14cf2a7b4813199af9f92f101a)
+   set(zenoh_cpp_commit 1e343e61b92a73af3bc247c178214bcc1042c34c)
  
 +  find_package(zenohc)
 +
@@ -19,8 +19,8 @@ Index: zenoh-cpp-vendor-0.6.7-1/CMakeLists.txt
      VCS_URL https://github.com/eclipse-zenoh/zenoh-c.git
      VCS_VERSION ${zenoh_c_commit}
      CMAKE_ARGS
-@@ -50,14 +53,16 @@ else()
-       "-DZENOHC_CUSTOM_TARGET=${ZENOHC_CUSTOM_TARGET}"
+@@ -52,14 +55,16 @@ else()
+       "-DZENOHC_MSRV_1_75=${ZENOHC_MSRV_1_75}"
    )
  
 +  find_package(zenohcxx)
@@ -28,7 +28,7 @@ Index: zenoh-cpp-vendor-0.6.7-1/CMakeLists.txt
    ament_vendor(zenoh_cpp_vendor
 +    SATISFIED zenohcxx_FOUND
      VCS_URL https://github.com/eclipse-zenoh/zenoh-cpp
-     VCS_VERSION af381b420cc8837ac7da42c9984594ef8f110e90
+     VCS_VERSION ${zenoh_cpp_commit}
      CMAKE_ARGS
        -DZENOHCXX_ZENOHC=OFF
    )
