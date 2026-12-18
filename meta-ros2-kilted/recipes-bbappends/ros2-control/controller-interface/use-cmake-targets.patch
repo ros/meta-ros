@@ -8,11 +8,11 @@ Remove the explicit pal_statistics include directories.
 Upstream-Status: Pending
 Signed-off-by: Rob Woolley <rob.woolley@windriver.com>
 
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index c05c330dd..f49c90679 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -28,13 +28,12 @@ target_compile_features(controller_interface PUBLIC cxx_std_17)
+Index: controller-interface-5.20.0-1/CMakeLists.txt
+===================================================================
+--- controller-interface-5.20.0-1.orig/CMakeLists.txt
++++ controller-interface-5.20.0-1/CMakeLists.txt
+@@ -30,7 +30,6 @@ target_compile_features(controller_inter
  target_include_directories(controller_interface PUBLIC
    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
    $<INSTALL_INTERFACE:include/controller_interface>
@@ -20,6 +20,8 @@ index c05c330dd..f49c90679 100644
  )
  target_link_libraries(controller_interface PUBLIC
                        hardware_interface::hardware_interface
+@@ -39,7 +38,7 @@ target_link_libraries(controller_interfa
+                       rclcpp::rclcpp
                        rclcpp_lifecycle::rclcpp_lifecycle
                        realtime_tools::realtime_tools
 -                      ${pal_statistics_LIBRARIES}
