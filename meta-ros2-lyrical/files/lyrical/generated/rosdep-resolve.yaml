@@ -207,6 +207,8 @@ libccd-dev:
 - libccd@meta-ros-common
 libcereal-dev:
 - libcereal@meta-oe
+libceres:
+- ${ROS_UNRESOLVED_DEP-libceres}
 libceres-dev:
 - ceres-solver@meta-oe
 libclang-dev:
@@ -445,8 +447,6 @@ libqwt-qt5-dev:
 - qwt-qt5@meta-qt5
 libreadline:
 - readline@openembedded-core
-libserial-dev:
-- ${ROS_UNRESOLVED_DEP-libserial-dev}
 libshaderc-dev:
 - shaderc@openembedded-core
 libspnav-dev:
@@ -509,8 +509,6 @@ libxml2:
 - libxml2@openembedded-core
 libxml2-utils:
 - libxml2@openembedded-core
-libxmlrpc-c++:
-- xmlrpc-c@meta-oe
 libxmu-dev:
 - libxmu@openembedded-core
 libxrandr:
@@ -542,7 +540,7 @@ lz4:
 matio:
 - ${ROS_UNRESOLVED_DEP-matio}
 meson:
-- ${ROS_UNRESOLVED_DEP-meson}
+- meson@openembedded-core
 muparser:
 - muparser@meta-qt5-extra
 nanobind-dev:
@@ -555,8 +553,6 @@ nodl_python:
 - ${ROS_UNRESOLVED_DEP-nodl-python}
 nvidia-cuda:
 - ${ROS_UNRESOLVED_DEP-nvidia-cuda}
-nvidia-cuda-dev:
-- ${ROS_UNRESOLVED_DEP-nvidia-cuda-dev}
 ocl-icd-opencl-dev:
 - opencl-icd-loader@meta-oe
 opencl-headers:
@@ -973,14 +969,8 @@ spacenavd:
 - ${ROS_UNRESOLVED_DEP-spacenavd}
 spdlog:
 - spdlog@meta-oe
-spirv-headers:
-- spirv-headers@openembedded-core
-spirv-tools:
-- spirv-tools@openembedded-core
 sqlite3:
 - sqlite3@openembedded-core
-subversion:
-- subversion@openembedded-core
 suitesparse:
 - suitesparse-cholmod@meta-ros-common
 - suitesparse-cxsparse@meta-ros-common
