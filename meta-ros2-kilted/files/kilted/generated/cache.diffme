@@ -1,4 +1,4 @@
-# kilted/cache.yaml 2026-11-19 25031fab67f6863c28f8d2069a119ff07311a9a7 20261119185011 1.9.0
+# kilted/cache.yaml 2026-11-30 b375322227d90be4841f1065d7ae7758f8a01f26 20261130181516 1.9.0
 distribution_file:
 - release_platforms:
 -----
@@ -1339,7 +1339,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/camera_aravis2-release.git',
-version: 1.2.0-2
+version: 1.3.0-1
 },
 source: {
 type: git,
@@ -1594,7 +1594,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/facontidavide/cloudini-release.git',
-version: 1.4.0-1
+version: 1.5.0-1
 },
 source: {
 test_pull_requests: true,
@@ -1852,7 +1852,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/control_toolbox-release.git',
-version: 5.11.0-1
+version: 5.11.1-1
 },
 source: {
 type: git,
@@ -1916,12 +1916,13 @@ release: {
 packages: [cras_bag_tools,
 cras_cpp_common,
 cras_lint,
+cras_py_common,
 cras_topic_tools],
 tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/cras_ros_utils-release.git',
-version: 4.0.2-1
+version: 4.1.0-1
 },
 source: {
 type: git,
@@ -2251,6 +2252,30 @@ source: {
 type: git,
 url: 'https://github.com/pradyum/dual_laser_merger.git',
 version: rolling
+},
+status: developed
+}
+-----
+dynamic_message_introspection: {
+doc: {
+type: git,
+url: 'https://github.com/osrf/dynamic_message_introspection.git',
+version: main
+},
+release: {
+packages: [dynmsg,
+dynmsg_demo,
+dynmsg_msgs],
+tags: {
+release: 'release/kilted/{package}/{version}'
+},
+url: 'https://github.com/ros2-gbp/dynamic_message_introspection-release.git',
+version: 1.1.0-1
+},
+source: {
+type: git,
+url: 'https://github.com/osrf/dynamic_message_introspection.git',
+version: main
 },
 status: developed
 }
@@ -2847,7 +2872,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/event_camera_renderer-release.git',
-version: 3.0.0-1
+version: 3.0.1-1
 },
 source: {
 type: git,
@@ -2868,7 +2893,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/event_camera_tools-release.git',
-version: 3.1.2-1
+version: 3.1.6-1
 },
 source: {
 type: git,
@@ -2993,7 +3018,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/fastcdr-release.git',
-version: 2.3.7-1
+version: 2.3.8-1
 },
 source: {
 test_commits: false,
@@ -3016,7 +3041,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/fastdds-release.git',
-version: 3.2.5-1
+version: 3.2.6-1
 },
 source: {
 test_commits: true,
@@ -4008,7 +4033,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/gz_common_vendor-release.git',
-version: 0.2.10-1
+version: 0.2.11-1
 },
 source: {
 test_pull_requests: true,
@@ -4052,7 +4077,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/gz_fuel_tools_vendor-release.git',
-version: 0.2.5-1
+version: 0.2.6-1
 },
 source: {
 test_pull_requests: true,
@@ -4096,7 +4121,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/gz_launch_vendor-release.git',
-version: 0.2.5-1
+version: 0.2.6-1
 },
 source: {
 test_pull_requests: true,
@@ -4118,7 +4143,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/gz_math_vendor-release.git',
-version: 0.2.9-1
+version: 0.2.10-1
 },
 source: {
 test_pull_requests: true,
@@ -4184,7 +4209,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/gz_physics_vendor-release.git',
-version: 0.2.7-1
+version: 0.2.8-1
 },
 source: {
 test_pull_requests: true,
@@ -4228,7 +4253,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/gz_rendering_vendor-release.git',
-version: 0.2.9-1
+version: 0.2.10-1
 },
 source: {
 test_pull_requests: true,
@@ -4295,7 +4320,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/gz_sim_vendor-release.git',
-version: 0.2.5-1
+version: 0.2.6-1
 },
 source: {
 test_pull_requests: true,
@@ -4361,7 +4386,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/gz_utils_vendor-release.git',
-version: 0.3.2-1
+version: 0.3.3-1
 },
 source: {
 test_pull_requests: true,
@@ -4920,6 +4945,37 @@ version: master
 status: developed
 }
 -----
+jsk_3rdparty: {
+release: {
+packages: [chaplus_ros,
+emotion_analyzer,
+gdrive_ros,
+google_chat_ros,
+influxdb_store,
+jsk_power_switching_tools,
+nfc_ros,
+respeaker_ros,
+ros_speech_recognition,
+rospatlite,
+rosping,
+sesame_ros,
+switchbot_ros,
+zdepth,
+zdepth_image_transport],
+tags: {
+release: 'release/kilted/{package}/{version}'
+},
+url: 'https://github.com/tork-a/jsk_3rdparty-release.git',
+version: 3.0.2-1
+},
+source: {
+type: git,
+url: 'https://github.com/jsk-ros-pkg/jsk_3rdparty.git',
+version: master
+},
+status: developed
+}
+-----
 jsk_common: {
 doc: {
 type: git,
@@ -4973,6 +5029,44 @@ source: {
 test_commits: false,
 type: git,
 url: 'https://github.com/jsk-ros-pkg/jsk_common_msgs.git',
+version: master
+},
+status: developed
+}
+-----
+jsk_recognition: {
+release: {
+packages: [jsk_recognition_msgs,
+jsk_recognition_utils],
+tags: {
+release: 'release/kilted/{package}/{version}'
+},
+url: 'https://github.com/tork-a/jsk_recognition-release.git',
+version: 2.0.1-1
+},
+source: {
+type: git,
+url: 'https://github.com/jsk-ros-pkg/jsk_recognition.git',
+version: master
+},
+status: developed
+}
+-----
+jsk_visualization: {
+release: {
+packages: [jsk_interactive_marker,
+jsk_rqt_plugins,
+jsk_rviz_plugins,
+jsk_visualization],
+tags: {
+release: 'release/kilted/{package}/{version}'
+},
+url: 'https://github.com/tork-a/jsk_visualization-release.git',
+version: 3.0.2-1
+},
+source: {
+type: git,
+url: 'https://github.com/jsk-ros-pkg/jsk_visualization.git',
 version: master
 },
 status: developed
@@ -5547,7 +5641,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/libcaer_driver-release.git',
-version: 1.5.6-1
+version: 1.5.7-1
 },
 source: {
 type: git,
@@ -5843,7 +5937,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/mapviz-release.git',
-version: 4.2.1-1
+version: 4.3.0-1
 },
 source: {
 type: git,
@@ -7223,7 +7317,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/multisensor_calibration-release.git',
-version: 2.1.0-1
+version: 2.2.1-1
 },
 source: {
 type: git,
@@ -8083,7 +8177,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros-perception/opencv_apps-release.git',
-version: 3.0.0-1
+version: 3.1.0-1
 }
 }
 -----
@@ -8429,7 +8523,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/perception_pcl-release.git',
-version: 2.10.0-1
+version: 2.11.0-1
 },
 source: {
 test_pull_requests: true,
@@ -8877,7 +8971,7 @@ pointcloud_to_laserscan: {
 doc: {
 type: git,
 url: 'https://github.com/ros-perception/pointcloud_to_laserscan.git',
-version: rolling
+version: kilted
 },
 release: {
 tags: {
@@ -8890,7 +8984,7 @@ source: {
 test_pull_requests: true,
 type: git,
 url: 'https://github.com/ros-perception/pointcloud_to_laserscan.git',
-version: rolling
+version: kilted
 },
 status: maintained
 }
@@ -10800,7 +10894,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/robotraconteur-release.git',
-version: 1.2.9-1
+version: 1.3.0-1
 },
 source: {
 type: git,
@@ -10816,7 +10910,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/robotraconteur_companion-release.git',
-version: 0.4.3-1
+version: 0.4.4-1
 },
 source: {
 type: git,
@@ -10912,7 +11006,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/ros2_control-release.git',
-version: 5.20.0-1
+version: 5.21.0-1
 },
 source: {
 type: git,
@@ -10985,7 +11079,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/ros2_controllers-release.git',
-version: 5.18.1-1
+version: 5.19.0-1
 },
 source: {
 type: git,
@@ -11018,11 +11112,11 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/ros2_eventdispatch-release.git',
-version: 0.2.32-1
+version: 0.3.2-1
 },
 source: {
 type: git,
-url: 'https://github.com/cyan-at/ros2_eventdispatch.git',
+url: 'https://github.com/pontlabsai/ros2_eventdispatch.git',
 version: main
 },
 status: developed
@@ -11097,8 +11191,8 @@ release: {
 tags: {
 release: 'release/kilted/{package}/{version}'
 },
-url: 'https://github.com/TanayK07/ros2_pulse-release.git',
-version: 0.7.0-1
+url: 'https://github.com/ros2-gbp/ros2_pulse-release.git',
+version: 0.9.3-1
 },
 source: {
 type: git,
@@ -12906,7 +13000,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/rviz-release.git',
-version: 15.0.15-1
+version: 15.0.17-1
 },
 source: {
 test_pull_requests: true,
@@ -13047,7 +13141,7 @@ tags: {
 release: 'release/kilted/{package}/{version}'
 },
 url: 'https://github.com/ros2-gbp/sdformat_vendor-release.git',
-version: 0.2.8-1
+version: 0.2.9-1
 },
 source: {
 test_pull_requests: true,
@@ -14348,6 +14442,41 @@ version: main
 status: developed
 }
 -----
+turtlebot3_applications: {
+doc: {
+type: git,
+url: 'https://github.com/ROBOTIS-GIT/turtlebot3_applications.git',
+version: main
+},
+source: {
+type: git,
+url: 'https://github.com/ROBOTIS-GIT/turtlebot3_applications.git',
+version: main
+},
+status: developed
+}
+-----
+turtlebot3_applications_msgs: {
+doc: {
+type: git,
+url: 'https://github.com/ROBOTIS-GIT/turtlebot3_applications_msgs.git',
+version: main
+},
+release: {
+tags: {
+release: 'release/kilted/{package}/{version}'
+},
+url: 'https://github.com/ros2-gbp/turtlebot3_applications_msgs-release.git',
+version: 1.0.1-1
+},
+source: {
+type: git,
+url: 'https://github.com/ROBOTIS-GIT/turtlebot3_applications_msgs.git',
+version: main
+},
+status: developed
+}
+-----
 turtlebot3_autorace: {
 doc: {
 type: git,
@@ -14357,6 +14486,34 @@ version: main
 source: {
 type: git,
 url: 'https://github.com/ROBOTIS-GIT/turtlebot3_autorace.git',
+version: main
+},
+status: developed
+}
+-----
+turtlebot3_home_service_challenge: {
+doc: {
+type: git,
+url: 'https://github.com/ROBOTIS-GIT/turtlebot3_home_service_challenge.git',
+version: main
+},
+source: {
+type: git,
+url: 'https://github.com/ROBOTIS-GIT/turtlebot3_home_service_challenge.git',
+version: main
+},
+status: developed
+}
+-----
+turtlebot3_machine_learning: {
+doc: {
+type: git,
+url: 'https://github.com/ROBOTIS-GIT/turtlebot3_machine_learning.git',
+version: main
+},
+source: {
+type: git,
+url: 'https://github.com/ROBOTIS-GIT/turtlebot3_machine_learning.git',
 version: main
 },
 status: developed
@@ -19258,6 +19415,7 @@ camera_aravis2: <?xml version="1.0" ?>
 <buildtool_depend>ament_cmake</buildtool_depend>
 <build_depend>aravis-dev</build_depend>
 <build_depend>libglib-dev</build_depend>
+<build_depend>pkg-config</build_depend>
 <depend>rclcpp</depend>
 <depend>rclcpp_components</depend>
 <depend>cv_bridge</depend>
@@ -19934,6 +20092,30 @@ chained_filter_controller: <?xml version="1.0" ?>
 </export>
 </package>
 -----
+chaplus_ros: <?xml version="1.0" ?>
+<package format="3">
+<name>chaplus_ros</name>
+<description>The ROS package for chaplus service</description>
+<maintainer email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</maintainer>
+<license>BSD-3-Clause</license>
+<author email="a-fujii@jsk.imi.i.u-tokyo.ac.jp">Ayaka Fujii</author>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-requests</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 3">python3-requests</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">rospy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">ament_index_python</exec_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+</export>
+</package>
+-----
 chomp_motion_planner: <?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
@@ -20064,13 +20246,10 @@ the pointcloud compression library</description>
 <license>Apache-2.0</license>
 <author>Davide Faconti</author>
 <buildtool_depend>ament_cmake</buildtool_depend>
-<build_depend>libpcl-all-dev</build_depend>
-<build_export_depend>libpcl-all-dev</build_export_depend>
-<exec_depend>libpcl-common</exec_depend>
-<exec_depend>libpcl-io</exec_depend>
 <build_depend>libzstd-dev</build_depend>
 <build_depend>lz4</build_depend>
 <test_depend>ament_cmake_gtest</test_depend>
+<test_depend>libpcl-all-dev</test_depend>
 <export>
 <build_type>ament_cmake</build_type>
 </export>
@@ -20095,6 +20274,10 @@ the pointcloud compression library</description>
 <depend>rclcpp_components</depend>
 <depend>rosbag2_cpp</depend>
 <depend>pcl_conversions</depend>
+<build_depend>libpcl-all-dev</build_depend>
+<build_export_depend>libpcl-all-dev</build_export_depend>
+<exec_depend>libpcl-common</exec_depend>
+<exec_depend>libpcl-io</exec_depend>
 <test_depend>ament_lint_common</test_depend>
 <test_depend>ament_lint_auto</test_depend>
 <export>
@@ -20772,7 +20955,9 @@ cras_cpp_common: <?xml version="1.0" ?>
 <depend>filters</depend>
 <depend>fmt</depend>
 <depend>geometry_msgs</depend>
+<depend>image_transport</depend>
 <depend>libexpected-dev</depend>
+<depend>point_cloud_transport</depend>
 <depend>rcl</depend>
 <depend>rclcpp</depend>
 <depend>rclcpp_components</depend>
@@ -20791,9 +20976,12 @@ cras_cpp_common: <?xml version="1.0" ?>
 <exec_depend>tf2_geometry_msgs</exec_depend>
 <test_depend>ament_cmake_gtest</test_depend>
 <test_depend>ament_cmake_ros</test_depend>
+<test_depend>compressed_image_transport</test_depend>
 <test_depend>cras_lint</test_depend>
+<test_depend>point_cloud_interfaces</test_depend>
 <test_depend>std_msgs</test_depend>
 <test_depend>tf2</test_depend>
+<test_depend>zstd_point_cloud_transport</test_depend>
 <export>
 <build_type>ament_cmake</build_type>
 </export>
@@ -20854,6 +21042,28 @@ cras_msgs: <?xml version="1.0" ?>
 <rosdoc config="rosdoc.yaml"/>
 <build_type condition="$ROS_VERSION == 1">catkin</build_type>
 <build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+</export>
+</package>
+-----
+cras_py_common: <?xml version="1.0" ?>
+<package format="3">
+<name>cras_py_common</name>
+<description>A Czech-army knife for ROS code written in Python.</description>
+<maintainer email="peckama2@fel.cvut.cz">Martin Pecka</maintainer>
+<author email="peckama2@fel.cvut.cz">Martin Pecka</author>
+<license>BSD-3-Clause</license>
+<url type="website">https://wiki.ros.org/cras_py_common</url>
+<url type="bugtracker">https://github.com/ctu-vras/ros-utils/issues</url>
+<url type="repository">https://github.com/ctu-vras/ros-utils</url>
+<buildtool_depend>ament_cmake_core</buildtool_depend>
+<buildtool_depend>ament_cmake_python</buildtool_depend>
+<exec_depend>language-pack-en</exec_depend>
+<exec_depend>rclpy</exec_depend>
+<test_depend>ament_cmake_pytest</test_depend>
+<test_depend>cras_lint</test_depend>
+<export>
+<build_type>ament_cmake</build_type>
+<rosdoc config="rosdoc.yaml"/>
 </export>
 </package>
 -----
@@ -22729,6 +22939,83 @@ dynamixel_workbench_toolbox: <?xml version="1.0" ?>
 <buildtool_depend>ament_cmake</buildtool_depend>
 <depend>rclcpp</depend>
 <depend>dynamixel_sdk</depend>
+<export>
+<build_type>ament_cmake</build_type>
+</export>
+</package>
+-----
+dynmsg: <?xml version="1.0" ?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+<name>dynmsg</name>
+<description>Introspection tools for message to/from YAML conversions</description>
+<maintainer email="geoff@openrobotics.org">Geoffrey Biggs</maintainer>
+<license>Apache-2.0</license>
+<author email="bedard.christophe@gmail.com">Christophe Bedard</author>
+<author email="geoff@openrobotics.org">Geoffrey Biggs</author>
+<author email="koonpeng@openrobotics.org">Koon Peng Teo</author>
+<buildtool_depend>ament_cmake</buildtool_depend>
+<buildtool_depend>ament_cmake_ros_core</buildtool_depend>
+<buildtool_export_depend>ament_cmake_ros_core</buildtool_export_depend>
+<depend>rcutils</depend>
+<depend>rosidl_runtime_c</depend>
+<depend>rosidl_runtime_cpp</depend>
+<depend>rosidl_typesupport_introspection_c</depend>
+<depend>rosidl_typesupport_introspection_cpp</depend>
+<depend>yaml_cpp_vendor</depend>
+<test_depend>ament_cmake_gtest</test_depend>
+<test_depend>ament_lint_auto</test_depend>
+<test_depend>ament_lint_common</test_depend>
+<test_depend>std_msgs</test_depend>
+<export>
+<build_type>ament_cmake</build_type>
+</export>
+</package>
+-----
+dynmsg_demo: <?xml version="1.0" ?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+<name>dynmsg_demo</name>
+<description>Demo of dynamic message type loading</description>
+<maintainer email="geoff@openrobotics.org">Geoffrey Biggs</maintainer>
+<license>Apache-2.0</license>
+<author email="geoff@openrobotics.org">Geoffrey Biggs</author>
+<author email="koonpeng@openrobotics.org">Koon Peng Teo</author>
+<buildtool_depend>ament_cmake</buildtool_depend>
+<buildtool_depend>ament_cmake_ros_core</buildtool_depend>
+<buildtool_export_depend>ament_cmake_ros_core</buildtool_export_depend>
+<depend>dynmsg</depend>
+<depend>rcl</depend>
+<depend>rcl_action</depend>
+<depend>rmw</depend>
+<depend>yaml_cpp_vendor</depend>
+<test_depend>ament_lint_auto</test_depend>
+<test_depend>ament_lint_common</test_depend>
+<test_depend>dynmsg_msgs</test_depend>
+<test_depend>example_interfaces</test_depend>
+<test_depend>geometry_msgs</test_depend>
+<test_depend>std_msgs</test_depend>
+<test_depend>test_msgs</test_depend>
+<export>
+<build_type>ament_cmake</build_type>
+</export>
+</package>
+-----
+dynmsg_msgs: <?xml version="1.0" ?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+<name>dynmsg_msgs</name>
+<description>Test messages for dynamic message type loading</description>
+<maintainer email="geoff@openrobotics.org">Geoffrey Biggs</maintainer>
+<license>Apache-2.0</license>
+<author email="geoff@openrobotics.org">Geoffrey Biggs</author>
+<author email="koonpeng@openrobotics.org">Koon Peng Teo</author>
+<buildtool_depend>ament_cmake</buildtool_depend>
+<build_depend>rosidl_default_generators</build_depend>
+<exec_depend>rosidl_default_runtime</exec_depend>
+<test_depend>ament_lint_auto</test_depend>
+<test_depend>ament_lint_common</test_depend>
+<member_of_group>rosidl_interface_packages</member_of_group>
 <export>
 <build_type>ament_cmake</build_type>
 </export>
@@ -25064,6 +25351,40 @@ eiquadprog: <?xml version="1.0" ?>
 </export>
 </package>
 -----
+emotion_analyzer: <?xml version="1.0" ?>
+<package format="3">
+<name>emotion_analyzer</name>
+<description>The emotion_analyzer package</description>
+<maintainer email="k-okada@jsk.imi.i.u-tokyo.ac.jp">Kei Okada</maintainer>
+<maintainer email="obinata@jsk.imi.i.u-tokyo.ac.jp">Yoshiki Obinata</maintainer>
+<license>BSD-3-Clause</license>
+<author email="nagata@jsk.imi.i.u-tokyo.ac.jp">Ayaha Nagata</author>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake_python</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">rosidl_default_generators</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">catkin_virtualenv</build_depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<exec_depend>audio_capture</exec_depend>
+<exec_depend>audio_common_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">message_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_default_runtime</exec_depend>
+<exec_depend>python3-pydub</exec_depend>
+<exec_depend>python3-soundfile</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">rospy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<depend>std_msgs</depend>
+<member_of_group>rosidl_interface_packages</member_of_group>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<pip_requirements>requirements.txt</pip_requirements>
+</export>
+</package>
+-----
 etsi_its_cam_coding: <?xml version="1.0" ?>
 <package format="3">
 <name>etsi_its_cam_coding</name>
@@ -25986,6 +26307,7 @@ event_camera_tools: <?xml version="1.0" ?>
 <test_depend condition="$ROS_VERSION == 2">ament_lint_common</test_depend>
 <test_depend condition="$ROS_VERSION == 2">ament_cmake_clang_format</test_depend>
 <test_depend condition="$ROS_VERSION == 2">ament_cmake_black</test_depend>
+<test_depend condition="$ROS_VERSION == 2">ament_cmake_test</test_depend>
 <buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
 <depend condition="$ROS_VERSION == 1">nodelet</depend>
 <depend condition="$ROS_VERSION == 1">roscpp</depend>
@@ -26687,7 +27009,7 @@ as defined and maintained by the Object Management Group (OMG) consortium. RTPS 
 giving the user full access to the protocol internals.</description>
 <maintainer email="raulsanchezmateos@eprosima.com">Raul Sanchez Mateos</maintainer>
 <maintainer email="miguelcompany@eprosima.com">Miguel Company</maintainer>
-<license file="LICENSE">Apache 2.0</license>
+<license file="LICENSE">Apache-2.0</license>
 <replace>fastrtps</replace>
 <url type="website">https://www.eprosima.com/</url>
 <url type="bugtracker">https://github.com/eProsima/Fast-DDS/issues</url>
@@ -28051,6 +28373,40 @@ fuse_viz: <?xml version="1.0" ?>
 </export>
 </package>
 -----
+gdrive_ros: <?xml version="1.0" ?>
+<package format="3">
+<name>gdrive_ros</name>
+<description>Google drive upload and download package</description>
+<maintainer email="shingogo.5511@gmail.com">Shingo Kitagawa</maintainer>
+<author email="shingogo.5511@gmail.com">Shingo Kitagawa</author>
+<license>BSD-3-Clause</license>
+<url type="website">http://ros.org/wiki/gdrive_ros</url>
+<url type="repository">https://github.com/jsk-ros-pkg/jsk_3rdparty</url>
+<url type="bugtracker">https://github.com/jsk-ros-pkg/jsk_3rdparty/issues</url>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake_python</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">rosidl_default_generators</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">rospy</build_depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<build_depend condition="$ROS_VERSION == 1">catkin_virtualenv</build_depend>
+<exec_depend condition="$ROS_VERSION == 1">rospy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">message_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_default_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<test_depend condition="$ROS_VERSION == 1">rostest</test_depend>
+<test_depend condition="$ROS_VERSION == 1">roslaunch</test_depend>
+<member_of_group>rosidl_interface_packages</member_of_group>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<pip_requirements>requirements.txt</pip_requirements>
+</export>
+</package>
+-----
 generate_parameter_library: <?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
@@ -28330,6 +28686,48 @@ google_benchmark_vendor: <?xml version="1.0" ?>
 <depend>benchmark</depend>
 <export>
 <build_type>cmake</build_type>
+</export>
+</package>
+-----
+google_chat_ros: <?xml version="1.0" ?>
+<package format="3">
+<name>google_chat_ros</name>
+<description>Use Google Chat API clients via ROS</description>
+<author email="obinata@jsk.imi.i.u-tokyo.ac.jp">Yoshiki Obinata</author>
+<maintainer email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</maintainer>
+<license>BSD-3-Clause</license>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake_python</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">rosidl_default_generators</buildtool_depend>
+<buildtool_depend condition="$ROS_PYTHON_VERSION == 2">python-setuptools</buildtool_depend>
+<buildtool_depend condition="$ROS_PYTHON_VERSION == 3">python3-setuptools</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<build_depend>std_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 1">actionlib_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 1">catkin_virtualenv</build_depend>
+<build_export_depend>std_msgs</build_export_depend>
+<build_export_depend condition="$ROS_VERSION == 1">actionlib_msgs</build_export_depend>
+<depend condition="$ROS_VERSION == 2">action_msgs</depend>
+<exec_depend condition="$ROS_VERSION == 1">message_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_default_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">rospy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend>gdrive_ros</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">dialogflow_task_executive</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">sound_play</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">sound_play_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<test_depend condition="$ROS_VERSION == 1">catkin_virtualenv</test_depend>
+<test_depend condition="$ROS_VERSION == 1">rostest</test_depend>
+<member_of_group>rosidl_interface_packages</member_of_group>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<pip_requirements>requirements.txt</pip_requirements>
 </export>
 </package>
 -----
@@ -29201,12 +29599,12 @@ gz_common_vendor: '<?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
 <name>gz_common_vendor</name>
-<description>Vendor package for: gz-common6 6.4.0 Gazebo Common : AV,
+<description>Vendor package for: gz-common6 6.4.1 Gazebo Common : AV,
 Graphics,
 Events,
 and much more.</description>
 <maintainer email="addisuzt@intrinsic.ai">Addisu Z. Taddese</maintainer>
-<license>Apache License 2.0</license>
+<license>Apache-2.0</license>
 <url type="website">https://github.com/gazebosim/gz-common</url>
 <buildtool_depend>ament_cmake_core</buildtool_depend>
 <buildtool_depend>ament_cmake_test</buildtool_depend>
@@ -29275,9 +29673,9 @@ gz_fuel_tools_vendor: '<?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
 <name>gz_fuel_tools_vendor</name>
-<description>Vendor package for: gz-fuel_tools10 10.1.0 Gazebo Fuel Tools: Classes and tools for interacting with Gazebo Fuel</description>
+<description>Vendor package for: gz-fuel_tools10 10.1.1 Gazebo Fuel Tools: Classes and tools for interacting with Gazebo Fuel</description>
 <maintainer email="addisuzt@intrinsic.ai">Addisu Z. Taddese</maintainer>
-<license>Apache License 2.0</license>
+<license>Apache-2.0</license>
 <url type="website">https://github.com/gazebosim/gz-fuel-tools</url>
 <buildtool_depend>ament_cmake_core</buildtool_depend>
 <buildtool_depend>ament_cmake_test</buildtool_depend>
@@ -29393,9 +29791,9 @@ gz_launch_vendor: '<?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
 <name>gz_launch_vendor</name>
-<description>Vendor package for: gz-launch8 8.0.3 Gazebo Launch : Run and manage programs and plugins</description>
+<description>Vendor package for: gz-launch8 8.0.4 Gazebo Launch : Run and manage programs and plugins</description>
 <maintainer email="addisuzt@intrinsic.ai">Addisu Z. Taddese</maintainer>
-<license>Apache License 2.0</license>
+<license>Apache-2.0</license>
 <url type="website">https://github.com/gazebosim/gz-launch</url>
 <buildtool_depend>ament_cmake_core</buildtool_depend>
 <buildtool_depend>ament_cmake_test</buildtool_depend>
@@ -29440,9 +29838,9 @@ gz_math_vendor: '<?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
 <name>gz_math_vendor</name>
-<description>Vendor package for: gz-math8 8.4.0 Gazebo Math : Math classes and functions for robot applications</description>
+<description>Vendor package for: gz-math8 8.5.0 Gazebo Math : Math classes and functions for robot applications</description>
 <maintainer email="addisuzt@intrinsic.ai">Addisu Z. Taddese</maintainer>
-<license>Apache License 2.0</license>
+<license>Apache-2.0</license>
 <url type="website">https://github.com/gazebosim/gz-math</url>
 <buildtool_depend>ament_cmake_core</buildtool_depend>
 <buildtool_depend>ament_cmake_test</buildtool_depend>
@@ -29543,7 +29941,7 @@ gz_physics_vendor: '<?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
 <name>gz_physics_vendor</name>
-<description>Vendor package for: gz-physics8 8.5.0 Gazebo Physics : Physics classes and functions for robot applications</description>
+<description>Vendor package for: gz-physics8 8.5.1 Gazebo Physics : Physics classes and functions for robot applications</description>
 <maintainer email="addisuzt@intrinsic.ai">Addisu Z. Taddese</maintainer>
 <license>Apache-2.0</license>
 <url type="website">https://github.com/gazebosim/gz-physics</url>
@@ -29601,7 +29999,7 @@ gz_rendering_vendor: '<?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
 <name>gz_rendering_vendor</name>
-<description>Vendor package for: gz-rendering9 9.6.0 Gazebo Rendering: Rendering library for robot applications</description>
+<description>Vendor package for: gz-rendering9 9.6.1 Gazebo Rendering: Rendering library for robot applications</description>
 <maintainer email="addisuzt@intrinsic.ai">Addisu Z. Taddese</maintainer>
 <license>Apache-2.0</license>
 <url type="website">https://github.com/gazebosim/gz-rendering</url>
@@ -29747,9 +30145,9 @@ gz_sim_vendor: '<?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
 <name>gz_sim_vendor</name>
-<description>Vendor package for: gz-sim9 9.6.0 Gazebo Sim : A Robotic Simulator</description>
+<description>Vendor package for: gz-sim9 9.7.0 Gazebo Sim : A Robotic Simulator</description>
 <maintainer email="addisuzt@intrinsic.ai">Addisu Z. Taddese</maintainer>
-<license>Apache License 2.0</license>
+<license>Apache-2.0</license>
 <url type="website">https://github.com/gazebosim/gz-sim</url>
 <buildtool_depend>ament_cmake_core</buildtool_depend>
 <buildtool_depend>ament_cmake_test</buildtool_depend>
@@ -29893,9 +30291,9 @@ gz_utils_vendor: '<?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
 <name>gz_utils_vendor</name>
-<description>Vendor package for: gz-utils3 3.1.1 Gazebo Utils : Classes and functions for robot applications</description>
+<description>Vendor package for: gz-utils3 3.2.0 Gazebo Utils : Classes and functions for robot applications</description>
 <maintainer email="addisuzt@intrinsic.ai">Addisu Z. Taddese</maintainer>
-<license>Apache License 2.0</license>
+<license>Apache-2.0</license>
 <url type="website">https://github.com/gazebosim/gz-utils</url>
 <buildtool_depend>ament_cmake_core</buildtool_depend>
 <buildtool_depend>ament_cmake_test</buildtool_depend>
@@ -30823,6 +31221,36 @@ imu_transformer: <?xml version="1.0" ?>
 </export>
 </package>
 -----
+influxdb_store: "<?xml version=\"1.0\" ?>
+<?xml-model href=\"http://download.ros.org/schema/package_format3.xsd\"\n  schematypens=\"http://www.w3.org/2001/XMLSchema\"?>
+<package format=\"3\">
+<name>influxdb_store</name>
+<description>The influxdb_store package</description>
+<maintainer email=\"shingogo.5511@gmail.com\">Shingo Kitagawa</maintainer>
+<author email=\"shingogo.5511@gmail.com\">Shingo Kitagawa</author>
+<license>BSD-3-Clause</license>
+<buildtool_depend condition=\"$ROS_VERSION == 1\">catkin</buildtool_depend>
+<buildtool_depend condition=\"$ROS_VERSION == 2\">ament_cmake</buildtool_depend>
+<buildtool_depend condition=\"$ROS_VERSION == 2\">ros_environment</buildtool_depend>
+<buildtool_depend condition=\"$ROS_VERSION == 2\">ament_cmake_python</buildtool_depend>
+<buildtool_depend condition=\"$ROS_PYTHON_VERSION == 2\">python-setuptools</buildtool_depend>
+<buildtool_depend condition=\"$ROS_PYTHON_VERSION == 3\">python3-setuptools</buildtool_depend>
+<exec_depend condition=\"$ROS_VERSION == 1\">pr2_msgs</exec_depend>
+<exec_depend>sensor_msgs</exec_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend condition=\"$ROS_VERSION == 2\">rclpy</exec_depend>
+<exec_depend condition=\"$ROS_VERSION == 2\" version_gte=\"3.0.2\">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition=\"$ROS_VERSION == 2\" version_gte=\"3.0.2\">jsk_ros1_ros2_compat</buildtool_depend>
+<exec_depend condition=\"$ROS_PYTHON_VERSION == 2\">python-influxdb</exec_depend>
+<exec_depend condition=\"$ROS_PYTHON_VERSION == 3\">python3-influxdb</exec_depend>
+<exec_depend condition=\"$ROS_PYTHON_VERSION == 2\">python-tz</exec_depend>
+<exec_depend condition=\"$ROS_PYTHON_VERSION == 3\">python3-tz</exec_depend>
+<export>
+<build_type condition=\"$ROS_VERSION == 1\">catkin</build_type>
+<build_type condition=\"$ROS_VERSION == 2\">ament_cmake</build_type>
+</export>
+</package>"
+-----
 interactive_marker_twist_server: <?xml version="1.0" ?>
 <package format="2">
 <name>interactive_marker_twist_server</name>
@@ -31638,6 +32066,203 @@ jsk_hark_msgs: <?xml version="1.0" ?>
 </export>
 </package>
 -----
+jsk_interactive_marker: <?xml version="1.0" ?>
+<package format="3">
+<name>jsk_interactive_marker</name>
+<description>jsk interactive markers</description>
+<author email="furuta@jsk.t.u-tokyo.ac.jp">furuta</author>
+<maintainer email="furuta@jsk.t.u-tokyo.ac.jp">furuta</maintainer>
+<license>BSD-3-Clause</license>
+<url>http://ros.org/wiki/interactive_marker</url>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">rosidl_default_generators</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">jsk_ros1_ros2_compat</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">mk</build_depend>
+<build_depend condition="$ROS_VERSION == 1">rosbuild</build_depend>
+<build_depend condition="$ROS_VERSION == 1">cmake_modules</build_depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<exec_depend condition="$ROS_VERSION == 1">message_runtime</exec_depend>
+<depend>geometry_msgs</depend>
+<depend>visualization_msgs</depend>
+<depend>sensor_msgs</depend>
+<depend>interactive_markers</depend>
+<depend>yaml-cpp</depend>
+<depend>tinyxml</depend>
+<depend>jsk_rviz_plugins</depend>
+<depend condition="$ROS_VERSION == 1">roseus</depend>
+<depend condition="$ROS_VERSION == 1">dynamic_tf_publisher</depend>
+<depend condition="$ROS_VERSION == 1">dynamic_reconfigure</depend>
+<depend condition="$ROS_VERSION == 1">urdf</depend>
+<depend condition="$ROS_VERSION == 1">tf</depend>
+<depend condition="$ROS_VERSION == 1">jsk_footstep_msgs</depend>
+<depend condition="$ROS_VERSION == 1">actionlib</depend>
+<depend condition="$ROS_VERSION == 1">eigen_conversions</depend>
+<depend condition="$ROS_VERSION == 1">tf_conversions</depend>
+<depend condition="$ROS_VERSION == 1">roscpp</depend>
+<depend condition="$ROS_VERSION == 1">roslib</depend>
+<depend condition="$ROS_VERSION == 1">message_filters</depend>
+<depend condition="$ROS_VERSION == 1">moveit_msgs</depend>
+<build_depend version_gte="1.2.0">jsk_recognition_msgs</build_depend>
+<build_export_depend condition="$ROS_VERSION == 1" version_gte="1.0.0">jsk_recognition_msgs</build_export_depend>
+<exec_depend version_gte="1.0.0">jsk_recognition_msgs</exec_depend>
+<build_depend>jsk_recognition_utils</build_depend>
+<build_export_depend condition="$ROS_VERSION == 1">jsk_recognition_utils</build_export_depend>
+<exec_depend>jsk_recognition_utils</exec_depend>
+<depend condition="$ROS_VERSION == 1">jsk_topic_tools</depend>
+<depend condition="$ROS_VERSION == 1">rviz</depend>
+<build_depend condition="$ROS_VERSION == 2">jsk_ros1_ros2_compat</build_depend>
+<build_export_depend condition="$ROS_VERSION == 2">jsk_ros1_ros2_compat</build_export_depend>
+<depend condition="$ROS_VERSION == 2">rclcpp</depend>
+<depend condition="$ROS_VERSION == 2">std_msgs</depend>
+<depend condition="$ROS_VERSION == 2">builtin_interfaces</depend>
+<depend condition="$ROS_VERSION == 2">tf2</depend>
+<depend condition="$ROS_VERSION == 2">tf2_ros</depend>
+<depend condition="$ROS_VERSION == 2">tf2_geometry_msgs</depend>
+<depend condition="$ROS_VERSION == 2">boost</depend>
+<depend condition="$ROS_VERSION == 2">std_srvs</depend>
+<depend condition="$ROS_VERSION == 2">tf2_eigen</depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_default_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2 or $ROS_DISTRO == one">jsk_ros1_ros2_compat</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">launch</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">launch_ros</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rviz2</exec_depend>
+<test_depend condition="$ROS_VERSION == 2">launch_testing</test_depend>
+<test_depend condition="$ROS_VERSION == 2">launch_testing_ament_cmake</test_depend>
+<test_depend condition="$ROS_VERSION == 2">rclpy</test_depend>
+<member_of_group condition="$ROS_VERSION == 2">rosidl_interface_packages</member_of_group>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<rviz plugin="${prefix}/plugin_description.xml"/>
+</export>
+</package>
+-----
+jsk_power_switching_tools: <?xml version="1.0" ?>
+<package format="3">
+<name>jsk_power_switching_tools</name>
+<description>ROS tools for power switching tools</description>
+<maintainer email="pazeshun3682@gmail.com">Shun Hasegawa</maintainer>
+<maintainer email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</maintainer>
+<author email="pazeshun3682@gmail.com">Shun Hasegawa</author>
+<license>BSD-3-Clause</license>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake_python</buildtool_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-serial</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 3">python3-serial</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">rospy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<exec_depend>std_srvs</exec_depend>
+<exec_depend>uhubctl</exec_depend>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+</export>
+</package>
+-----
+jsk_recognition_msgs: <?xml version="1.0" ?>
+<package format="3">
+<name>jsk_recognition_msgs</name>
+<description>ROS messages for jsk_pcl_ros and jsk_perception.</description>
+<url type="repository">http://github.com/jsk-ros-pkg/jsk_recognition</url>
+<url type="bugtracker">http://github.com/jsk-ros-pkg/jsk_recognition/issues</url>
+<url type="website">https://jsk-docs.readthedocs.io/projects/jsk_recognition/en/latest/jsk_recognition_msgs</url>
+<maintainer email="ueda@jsk.t.u-tokyo.ac.jp">Ryohei Ueda</maintainer>
+<license>BSD-3-Clause</license>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">rosidl_default_generators</buildtool_depend>
+<build_depend>ros_environment</build_depend>
+<depend>pcl_msgs</depend>
+<depend>std_msgs</depend>
+<depend>geometry_msgs</depend>
+<depend>sensor_msgs</depend>
+<depend condition="$ROS_VERSION == 2">builtin_interfaces</depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<exec_depend condition="$ROS_VERSION == 1">message_generation</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_default_runtime</exec_depend>
+<depend>jsk_footstep_msgs</depend>
+<test_depend condition="$ROS_VERSION == 1">rostest</test_depend>
+<member_of_group>rosidl_interface_packages</member_of_group>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+</export>
+</package>
+-----
+jsk_recognition_utils: <?xml version="1.0" ?>
+<package format="3">
+<name>jsk_recognition_utils</name>
+<description>C++ library about sensor model,
+geometrical modeling and perception.</description>
+<maintainer email="ueda@jsk.t.u-tokyo.ac.jp">Ryohei Ueda</maintainer>
+<url type="repository">http://github.com/jsk-ros-pkg/jsk_recognition</url>
+<url type="bugtracker">http://github.com/jsk-ros-pkg/jsk_recognition/issues</url>
+<url type="website">https://jsk-docs.readthedocs.io/projects/jsk_recognition/en/latest/jsk_recognition_utils</url>
+<license>BSD-3-Clause</license>
+<license>MIT</license>
+<license>Apache-2.0</license>
+<buildtool_depend condition="$ROS_VERSION != 2">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_PYTHON_VERSION == 2">python-setuptools</buildtool_depend>
+<buildtool_depend condition="$ROS_PYTHON_VERSION == 3">python3-setuptools</buildtool_depend>
+<build_depend>ros_environment</build_depend>
+<depend>geometry_msgs</depend>
+<depend>image_geometry</depend>
+<depend>jsk_recognition_msgs</depend>
+<depend>pcl_msgs</depend>
+<depend>sensor_msgs</depend>
+<depend>std_msgs</depend>
+<depend>visualization_msgs</depend>
+<depend>yaml-cpp</depend>
+<build_depend condition="$ROS_PYTHON_VERSION == 2">cython</build_depend>
+<build_depend condition="$ROS_PYTHON_VERSION == 3">cython3</build_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2" version_lt="7.0.0">python-chainer-pip</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-chainercv-pip</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-skimage</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 3">python3-skimage</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-fcn-pip</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-shapely</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 3">python3-shapely</exec_depend>
+<depend condition="$ROS_VERSION != 2">cv_bridge</depend>
+<depend condition="$ROS_VERSION != 2">eigen_conversions</depend>
+<depend condition="$ROS_VERSION != 2">jsk_topic_tools</depend>
+<depend condition="$ROS_VERSION != 2">pcl_ros</depend>
+<depend condition="$ROS_VERSION != 2">tf</depend>
+<depend condition="$ROS_VERSION != 2">tf2_ros</depend>
+<depend condition="$ROS_VERSION != 2">tf_conversions</depend>
+<build_depend condition="$ROS_VERSION != 2">dynamic_reconfigure</build_depend>
+<build_depend condition="$ROS_VERSION != 2">jsk_data</build_depend>
+<build_depend condition="$ROS_VERSION != 2">message_generation</build_depend>
+<build_depend condition="$ROS_VERSION != 2">qtbase5-dev</build_depend>
+<exec_depend condition="$ROS_VERSION != 2">image_view</exec_depend>
+<exec_depend condition="$ROS_VERSION != 2">message_runtime</exec_depend>
+<test_depend condition="$ROS_VERSION != 2">jsk_tools</test_depend>
+<depend condition="$ROS_VERSION == 2">pcl_conversions</depend>
+<depend condition="$ROS_VERSION == 2">rclcpp</depend>
+<build_depend condition="$ROS_VERSION == 2">boost</build_depend>
+<build_depend condition="$ROS_VERSION == 2">eigen</build_depend>
+<build_depend condition="$ROS_VERSION == 2">libopencv-dev</build_depend>
+<build_depend condition="$ROS_VERSION == 2">libpcl-all-dev</build_depend>
+<build_depend condition="$ROS_VERSION == 2">libjsoncpp-dev</build_depend>
+<build_export_depend condition="$ROS_VERSION == 2">libjsoncpp-dev</build_export_depend>
+<build_export_depend condition="$ROS_VERSION == 2">boost</build_export_depend>
+<build_export_depend condition="$ROS_VERSION == 2">eigen</build_export_depend>
+<build_export_depend condition="$ROS_VERSION == 2">libopencv-dev</build_export_depend>
+<build_export_depend condition="$ROS_VERSION == 2">libpcl-all-dev</build_export_depend>
+<exec_depend condition="$ROS_VERSION == 2">libpcl-all</exec_depend>
+<test_depend condition="$ROS_VERSION == 2">ament_cmake_gtest</test_depend>
+<export>
+<build_type condition="$ROS_VERSION != 2">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+</export>
+</package>
+-----
 jsk_ros1_ros2_compat: <?xml version="1.0" ?>
 <package format="3">
 <name>jsk_ros1_ros2_compat</name>
@@ -31716,6 +32341,179 @@ jsk_rosbag_tools: <?xml version="1.0" ?>
 <build_type condition="$ROS_VERSION == 1">catkin</build_type>
 <build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
 <pip_requirements condition="$ROS_VERSION == 1">requirements.txt</pip_requirements>
+</export>
+</package>
+-----
+jsk_rqt_plugins: <?xml version="1.0" ?>
+<package format="3">
+<name>jsk_rqt_plugins</name>
+<description>The jsk_rqt_plugins package</description>
+<maintainer email="ueda@jsk.t.u-tokyo.ac.jp">Ryohei Ueda</maintainer>
+<license>BSD-3-Clause</license>
+<url type="repository">http://github.com/jsk-ros-pkg/jsk_visualization</url>
+<url type="bugtracker">http://github.com/jsk-ros-pkg/jsk_visualization/issues</url>
+<url type="website">https://jsk-visualization.readthedocs.io/en/latest/jsk_rqt_plugins/index.html</url>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake_python</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">jsk_ros1_ros2_compat</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">mk</build_depend>
+<build_depend condition="$ROS_VERSION == 1">rosbuild</build_depend>
+<build_depend condition="$ROS_VERSION == 1">image_view2</build_depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<exec_depend>rqt_gui</exec_depend>
+<exec_depend>rqt_gui_py</exec_depend>
+<exec_depend>rqt_plot</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">rqt_image_view</exec_depend>
+<exec_depend>qt_gui_py_common</exec_depend>
+<exec_depend>resource_retriever</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1" version_gte="1.12.23">image_publisher</exec_depend>
+<exec_depend>image_view2</exec_depend>
+<exec_depend version_gte="4.3.0">jsk_gui_msgs</exec_depend>
+<exec_depend>cv_bridge</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-sklearn</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 3">python3-sklearn</exec_depend>
+<build_depend condition="$ROS_VERSION == 2">jsk_recognition_msgs</build_depend>
+<exec_depend>jsk_recognition_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">message_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2 or $ROS_DISTRO == one">jsk_ros1_ros2_compat</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">python_qt_binding</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">builtin_interfaces</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_runtime_py</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rqt_py_common</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">std_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">std_srvs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">python3-matplotlib</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">python3-numpy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">python3-opencv</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">python3-yaml</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">ament_index_python</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">launch</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">launch_ros</exec_depend>
+<test_depend condition="$ROS_VERSION == 1">roslaunch</test_depend>
+<test_depend condition="$ROS_VERSION == 1">rostest</test_depend>
+<test_depend condition="$ROS_VERSION == 2">ament_cmake_pytest</test_depend>
+<test_depend condition="$ROS_VERSION == 2">diagnostic_msgs</test_depend>
+<test_depend condition="$ROS_VERSION == 2">launch_testing</test_depend>
+<test_depend condition="$ROS_VERSION == 2">launch_testing_ament_cmake</test_depend>
+<test_depend condition="$ROS_VERSION == 2">launch_ros</test_depend>
+<test_depend condition="$ROS_VERSION == 2">python3-pytest</test_depend>
+<test_depend condition="$ROS_VERSION == 2">rosidl_runtime_py</test_depend>
+<test_depend condition="$ROS_VERSION == 2">visualization_msgs</test_depend>
+<test_depend condition="$ROS_VERSION == 2">xvfb</test_depend>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<rqt_gui plugin="${prefix}/plugin.xml"/>
+</export>
+</package>
+-----
+jsk_rviz_plugins: <?xml version="1.0" ?>
+<package format="3">
+<name>jsk_rviz_plugins</name>
+<description>The jsk_rviz_plugins package</description>
+<maintainer email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</maintainer>
+<license>BSD-3-Clause</license>
+<license>OFL-1.1</license>
+<license>CC-BY-SA-3.0</license>
+<license>CC-BY-4.0</license>
+<author email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</author>
+<author email="youhei@jsk.t.u-tokyo.ac.jp">Yohei Kakiuchi</author>
+<author email="s-fujii@jsk.t.u-tokyo.ac.jp">Shohei Fujii</author>
+<author email="ueda@jsk.t.u-tokyo.ac.jp">Ryohei Ueda</author>
+<author email="obinata@jsk.t.u-tokyo.ac.jp">Yoshiki Obinata</author>
+<url type="repository">http://github.com/jsk-ros-pkg/jsk_visualization</url>
+<url type="bugtracker">http://github.com/jsk-ros-pkg/jsk_visualization/issues</url>
+<url type="website">https://jsk-visualization.readthedocs.io/en/latest/jsk_rviz_plugins/index.html</url>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">rosidl_default_generators</buildtool_depend>
+<build_depend>cv_bridge</build_depend>
+<build_depend>diagnostic_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 1">dynamic_reconfigure</build_depend>
+<build_depend>geometry_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 1">image_geometry</build_depend>
+<build_depend>jsk_footstep_msgs</build_depend>
+<build_depend>jsk_gui_msgs</build_depend>
+<build_depend>jsk_hark_msgs</build_depend>
+<build_depend>jsk_recognition_msgs</build_depend>
+<build_depend>jsk_recognition_utils</build_depend>
+<build_depend condition="$ROS_VERSION == 1">jsk_topic_tools</build_depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<build_depend condition="$ROS_VERSION == 1">mk</build_depend>
+<build_depend condition="$ROS_VERSION == 1">people_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 1">rosbuild</build_depend>
+<build_depend condition="$ROS_VERSION == 1">rviz</build_depend>
+<build_depend>std_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 1">urdfdom_py</build_depend>
+<build_depend condition="$ROS_VERSION == 1">view_controller_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 2">jsk_ros1_ros2_compat</build_depend>
+<build_depend condition="$ROS_VERSION == 2">boost</build_depend>
+<build_depend condition="$ROS_VERSION == 2">eigen</build_depend>
+<depend condition="$ROS_VERSION == 2">action_msgs</depend>
+<depend condition="$ROS_VERSION == 2">ament_index_cpp</depend>
+<depend condition="$ROS_VERSION == 2">image_transport</depend>
+<depend condition="$ROS_VERSION == 2">libopencv-dev</depend>
+<depend condition="$ROS_VERSION == 2">pluginlib</depend>
+<depend condition="$ROS_VERSION == 2">qtbase5-dev</depend>
+<depend condition="$ROS_VERSION == 2">rclcpp</depend>
+<depend condition="$ROS_VERSION == 2">resource_retriever</depend>
+<depend condition="$ROS_VERSION == 2">rviz_common</depend>
+<depend condition="$ROS_VERSION == 2">rviz_default_plugins</depend>
+<depend condition="$ROS_VERSION == 2">rviz_ogre_vendor</depend>
+<depend condition="$ROS_VERSION == 2">rviz_rendering</depend>
+<depend condition="$ROS_VERSION == 2">sensor_msgs</depend>
+<depend condition="$ROS_VERSION == 2">std_srvs</depend>
+<depend condition="$ROS_VERSION == 2">visualization_msgs</depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-scipy</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 3">python3-scipy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">python3-numpy</exec_depend>
+<exec_depend>cv_bridge</exec_depend>
+<exec_depend>diagnostic_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">dynamic_reconfigure</exec_depend>
+<exec_depend>geometry_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">image_geometry</exec_depend>
+<exec_depend>image_publisher</exec_depend>
+<exec_depend>jsk_footstep_msgs</exec_depend>
+<exec_depend>jsk_gui_msgs</exec_depend>
+<exec_depend>jsk_hark_msgs</exec_depend>
+<exec_depend>jsk_recognition_msgs</exec_depend>
+<exec_depend>jsk_recognition_utils</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">jsk_topic_tools</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">message_generation</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">people_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">posedetection_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">rviz</exec_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">urdfdom_py</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">view_controller_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_default_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rviz2</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2 or $ROS_DISTRO == one">jsk_ros1_ros2_compat</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">ament_index_python</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">launch</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">launch_ros</exec_depend>
+<test_depend condition="$ROS_VERSION == 1">rostest</test_depend>
+<test_depend condition="$ROS_VERSION == 1">pr2_description</test_depend>
+<test_depend condition="$ROS_VERSION == 1">joint_state_publisher</test_depend>
+<test_depend condition="$ROS_VERSION == 1">robot_state_publisher</test_depend>
+<test_depend condition="$ROS_VERSION == 1">jsk_data</test_depend>
+<test_depend condition="$ROS_VERSION == 1">jsk_tools</test_depend>
+<test_depend condition="$ROS_VERSION == 1">openni2_launch</test_depend>
+<test_depend condition="$ROS_VERSION == 1">image_transport</test_depend>
+<test_depend condition="$ROS_VERSION == 1">face_detector</test_depend>
+<test_depend condition="$ROS_VERSION == 2">launch_testing</test_depend>
+<test_depend condition="$ROS_VERSION == 2">launch_testing_ament_cmake</test_depend>
+<test_depend condition="$ROS_VERSION == 2">opengl</test_depend>
+<test_depend condition="$ROS_VERSION == 2">python3-pytest</test_depend>
+<test_depend condition="$ROS_VERSION == 2">xvfb</test_depend>
+<member_of_group condition="$ROS_VERSION == 2">rosidl_interface_packages</member_of_group>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<rviz plugin="${prefix}/plugin_description.xml"/>
 </export>
 </package>
 -----
@@ -31866,6 +32664,35 @@ jsk_topic_tools: <?xml version="1.0" ?>
 <export>
 <nodelet plugin="${prefix}/jsk_topic_tools_nodelet.xml"/>
 <nodelet plugin="${prefix}/jsk_topic_tools_test_nodelet.xml"/>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+</export>
+</package>
+-----
+jsk_visualization: <?xml version="1.0" ?>
+<package format="3">
+<name>jsk_visualization</name>
+<description>
+<p>Metapackage that contains visualization package for jsk-ros-pkg</p>
+</description>
+<maintainer email="ueda@jsk.t.u-tokyo.ac.jp">Ryohei Ueda</maintainer>
+<author email="ueda@jsk.t.u-tokyo.ac.jp">Ryohei Ueda</author>
+<author email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</author>
+<author email="youhei@jsk.imi.i.u-tokyo.ac.jp">Youhei Kakiuchi</author>
+<author email="obinata@jsk.imi.i.u-tokyo.ac.jp">Yoshiki Obinata</author>
+<license>BSD-3-Clause</license>
+<url type="website">http://ros.org/wiki/jsk_visualization</url>
+<url type="repository">https://github.com/jsk-ros-pkg/jsk_visualization</url>
+<url type="bugtracker">https://github.com/jsk-ros-pkg/jsk_visualization/issues</url>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<exec_depend>jsk_rqt_plugins</exec_depend>
+<exec_depend>jsk_interactive_marker</exec_depend>
+<exec_depend>jsk_rviz_plugins</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">jsk_interactive</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">jsk_interactive_test</exec_depend>
+<export>
 <build_type condition="$ROS_VERSION == 1">catkin</build_type>
 <build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
 </export>
@@ -40645,6 +41472,7 @@ and LiDAR to vehicle.</description>
 <depend>sensor_msgs</depend>
 <depend>geometry_msgs</depend>
 <depend>visualization_msgs</depend>
+<test_depend>ament_cmake_gtest</test_depend>
 <test_depend>ament_lint_auto</test_depend>
 <test_depend>ament_lint_common</test_depend>
 <export>
@@ -42484,6 +43312,36 @@ etc) to bridge ROS2 messages</description>
 </export>
 </package>
 -----
+nfc_ros: <?xml version="1.0" ?>
+<package format="3">
+<name>nfc_ros</name>
+<description>The nfc_ros package</description>
+<maintainer email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</maintainer>
+<maintainer email="shinjo@jsk.imi.i.u-tokyo.ac.jp">Koki Shinjo</maintainer>
+<author email="shinjo@jsk.imi.i.u-tokyo.ac.jp">Koki Shinjo</author>
+<license>BSD-3-Clause</license>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake_python</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">rosidl_default_generators</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<build_depend condition="$ROS_VERSION == 1">catkin_virtualenv</build_depend>
+<build_export_depend condition="$ROS_VERSION == 1">message_generation</build_export_depend>
+<exec_depend condition="$ROS_VERSION == 1">message_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_default_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<test_depend condition="$ROS_VERSION == 1">rostest</test_depend>
+<member_of_group condition="$ROS_VERSION == 2">rosidl_interface_packages</member_of_group>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<pip_requirements>requirements.txt</pip_requirements>
+</export>
+</package>
+-----
 nlohmann_json_schema_validator_vendor: <?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format2.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="2">
@@ -43626,6 +44484,10 @@ and Kinetic distros).</li>
 <build_depend>sensor_msgs</build_depend>
 <build_depend>std_msgs</build_depend>
 <build_depend>std_srvs</build_depend>
+<build_depend>nav_msgs</build_depend>
+<build_depend>tf2_ros</build_depend>
+<build_depend>vision_msgs</build_depend>
+<build_depend>visualization_msgs</build_depend>
 <build_depend>class_loader</build_depend>
 <build_export_depend condition="$ROS_VERSION==1">dynamic_reconfigure</build_export_depend>
 <build_export_depend condition="$ROS_VERSION==1">message_runtime</build_export_depend>
@@ -43650,6 +44512,10 @@ and Kinetic distros).</li>
 <exec_depend>sensor_msgs</exec_depend>
 <exec_depend>std_msgs</exec_depend>
 <exec_depend>std_srvs</exec_depend>
+<exec_depend>nav_msgs</exec_depend>
+<exec_depend>tf2_ros</exec_depend>
+<exec_depend>vision_msgs</exec_depend>
+<exec_depend>visualization_msgs</exec_depend>
 <exec_depend>class_loader</exec_depend>
 <test_depend condition="$ROS_VERSION==1">roslaunch</test_depend>
 <test_depend condition="$ROS_VERSION==1">rostest</test_depend>
@@ -43663,6 +44529,7 @@ and Kinetic distros).</li>
 <test_depend condition="$ROS_VERSION==2">python3-numpy</test_depend>
 <test_depend condition="$ROS_VERSION==2">python3-opencv</test_depend>
 <test_depend condition="$ROS_VERSION==2">rosidl_runtime_py</test_depend>
+<test_depend condition="$ROS_VERSION==2">tf2_msgs</test_depend>
 <test_depend>image_proc</test_depend>
 <test_depend>topic_tools</test_depend>
 <test_depend>compressed_image_transport</test_depend>
@@ -48242,6 +49109,48 @@ but it can be used for any type of data. The resource retriever is based on the 
 </export>
 </package>
 -----
+respeaker_ros: <?xml version="1.0" ?>
+<package format="3">
+<name>respeaker_ros</name>
+<description>The respeaker_ros package</description>
+<maintainer email="furushchev@jsk.imi.i.u-tokyo.ac.jp">Yuki Furuta</maintainer>
+<license>Apache-2.0</license>
+<license>GPL-2.0-only</license>
+<author email="furushchev@jsk.imi.i.u-tokyo.ac.jp">Yuki Furuta</author>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake_python</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">catkin_virtualenv</build_depend>
+<build_depend condition="$ROS_VERSION == 1">dynamic_reconfigure</build_depend>
+<exec_depend>angles</exec_depend>
+<exec_depend>audio_common_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">dynamic_reconfigure</exec_depend>
+<exec_depend>flac</exec_depend>
+<exec_depend>geometry_msgs</exec_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend>speech_recognition_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">tf</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">tf_transformations</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">tf2_ros</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">action_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">sound_play_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-numpy</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 3">python3-numpy</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-pyaudio</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 3">python3-pyaudio</exec_depend>
+<test_depend condition="$ROS_VERSION == 1">rostest</test_depend>
+<test_depend condition="$ROS_VERSION == 1">jsk_tools</test_depend>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<pip_requirements>requirements.txt</pip_requirements>
+</export>
+</package>
+-----
 rig_reconfigure: <?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
@@ -52364,6 +53273,53 @@ ros_snapd_interfaces: <?xml version="1.0" ?>
 </export>
 </package>
 -----
+ros_speech_recognition: <?xml version="1.0" ?>
+<package format="3">
+<name>ros_speech_recognition</name>
+<description>ROS wrapper for Python SpeechRecognition library</description>
+<url type="website">https://pypi.python.org/pypi/SpeechRecognition/</url>
+<maintainer email="furushchev@jsk.imi.i.u-tokyo.ac.jp">Yuki Furuta</maintainer>
+<license>BSD-3-Clause</license>
+<license>Apache-2.0</license>
+<author email="furushchev@jsk.imi.i.u-tokyo.ac.jp">Yuki Furuta</author>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake_python</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">catkin_virtualenv</build_depend>
+<build_depend condition="$ROS_VERSION == 1">dynamic_reconfigure</build_depend>
+<build_depend>jsk_data</build_depend>
+<build_depend>speech_recognition_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 1">g++-static</build_depend>
+<exec_depend>audio_capture</exec_depend>
+<exec_depend>audio_common_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">dynamic_reconfigure</exec_depend>
+<exec_depend>flac</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 2">python-numpy</exec_depend>
+<exec_depend condition="$ROS_PYTHON_VERSION == 3">python3-numpy</exec_depend>
+<exec_depend>jsk_data</exec_depend>
+<exec_depend>sound_play</exec_depend>
+<exec_depend>sound-theme-freedesktop</exec_depend>
+<exec_depend>speech_recognition_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">python3-pycryptodome</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">python3-gnupg</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">action_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">ament_index_python</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">sound_play_msgs</exec_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">std_srvs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<test_depend condition="$ROS_VERSION == 1">rostest</test_depend>
+<test_depend condition="$ROS_VERSION == 1">roslaunch</test_depend>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<pip_requirements>requirements.txt</pip_requirements>
+</export>
+</package>
+-----
 ros_testing: <?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format2.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="2">
@@ -54417,6 +55373,68 @@ rosidlcpp_typesupport_introspection_cpp: <?xml version="1.0" ?>
 <member_of_group>rosidl_generator_packages</member_of_group>
 <export>
 <build_type>ament_cmake</build_type>
+</export>
+</package>
+-----
+rospatlite: <?xml version="1.0" ?>
+<package format="3">
+<name>rospatlite</name>
+<description>rospatlite</description>
+<author email="nakaokat@gmail.com">Takuya Nakaoka</author>
+<maintainer email="nakaokat@gmail.com">Takuya Nakaoka</maintainer>
+<maintainer email="garaemon@gmail.com">Ryohei Ueda</maintainer>
+<license>BSD-3-Clause</license>
+<url>http://ros.org/wiki/rospatlite</url>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<build_depend>std_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 1">rospy</build_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">rospy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+</export>
+</package>
+-----
+rosping: <?xml version="1.0" ?>
+<package format="3">
+<name>rosping</name>
+<description>rosping is the tool to send ICMP ECHO_REQUEST to network hosts where roscore is running,
+and send back to you as rostopic message.<br/>For echoing ROS node,
+use<a href="http://wiki.ros.org/rosnode">rosnode</a>.</description>
+<maintainer email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</maintainer>
+<license>BSL-1.0</license>
+<url type="website">http://ros.org/wiki/rosping</url>
+<author email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</author>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">mk</build_depend>
+<build_depend condition="$ROS_VERSION == 1">rosbuild</build_depend>
+<build_depend condition="$ROS_VERSION == 1">roscpp</build_depend>
+<build_depend>std_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 1">rostest</build_depend>
+<build_depend condition="$ROS_VERSION == 1">rosboost_cfg</build_depend>
+<build_depend condition="$ROS_VERSION == 2">rclcpp</build_depend>
+<build_depend condition="$ROS_VERSION == 2">boost</build_depend>
+<exec_depend condition="$ROS_VERSION == 1">roscpp</exec_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclcpp</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">boost</exec_depend>
+<test_depend condition="$ROS_VERSION == 2">ament_index_python</test_depend>
+<test_depend condition="$ROS_VERSION == 2">launch</test_depend>
+<test_depend condition="$ROS_VERSION == 2">launch_ros</test_depend>
+<test_depend condition="$ROS_VERSION == 2">launch_testing</test_depend>
+<test_depend condition="$ROS_VERSION == 2">launch_testing_ament_cmake</test_depend>
+<test_depend condition="$ROS_VERSION == 2">rclpy</test_depend>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
 </export>
 </package>
 -----
@@ -56876,11 +57894,11 @@ sdformat_vendor: '<?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
 <name>sdformat_vendor</name>
-<description>Vendor package for: sdformat15 15.4.0 SDFormat is an XML file format that describes environments,
+<description>Vendor package for: sdformat15 15.5.0 SDFormat is an XML file format that describes environments,
 objects,
 and robots in a manner suitable for robotic applications</description>
 <maintainer email="addisuzt@intrinsic.ai">Addisu Z. Taddese</maintainer>
-<license>Apache License 2.0</license>
+<license>Apache-2.0</license>
 <url type="website">https://github.com/gazebosim/sdformat</url>
 <buildtool_depend>ament_cmake_core</buildtool_depend>
 <buildtool_depend>ament_cmake_test</buildtool_depend>
@@ -57114,6 +58132,38 @@ service_msgs: <?xml version="1.0" ?>
 <member_of_group>rosidl_interface_packages</member_of_group>
 <export>
 <build_type>ament_cmake</build_type>
+</export>
+</package>
+-----
+sesame_ros: <?xml version="1.0" ?>
+<package format="3">
+<name>sesame_ros</name>
+<description>ROS API for Sesame smart lock</description>
+<maintainer email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</maintainer>
+<maintainer email="uchimi@jsk.imi.i.u-tokyo.ac.jp">Yuto Uchimi</maintainer>
+<author email="uchimi@jsk.imi.i.u-tokyo.ac.jp">Yuto Uchimi</author>
+<license>BSD-3-Clause</license>
+<url type="website">http://ros.org/wiki/sesame_ros</url>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">rosidl_default_generators</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">catkin_virtualenv</build_depend>
+<build_depend condition="$ROS_VERSION == 1">libffi-dev</build_depend>
+<build_depend condition="$ROS_VERSION == 1">libssl-dev</build_depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<exec_depend condition="$ROS_VERSION == 1">message_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_default_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">python3-requests</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<test_depend condition="$ROS_VERSION == 1">rostest</test_depend>
+<member_of_group>rosidl_interface_packages</member_of_group>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<pip_requirements>requirements.txt</pip_requirements>
 </export>
 </package>
 -----
@@ -58482,6 +59532,43 @@ stomp: <?xml version="1.0" ?>
 <export>
 <build_type>cmake</build_type>
 <rosdoc config="rosdoc.yaml"/>
+</export>
+</package>
+-----
+switchbot_ros: <?xml version="1.0" ?>
+<package format="3">
+<name>switchbot_ros</name>
+<description>use switchbot with ros</description>
+<author email="obinata@jsk.imi.i.u-tokyo.ac.jp">Yoshiki Obinata</author>
+<maintainer email="k-okada@jsk.t.u-tokyo.ac.jp">Kei Okada</maintainer>
+<maintainer email="obinata@jsk.imi.i.u-tokyo.ac.jp">Yoshiki Obinata</maintainer>
+<license>BSD-3-Clause</license>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 1">python3-setuptools</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake_python</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">rosidl_default_generators</buildtool_depend>
+<build_depend condition="$ROS_VERSION == 1">actionlib</build_depend>
+<build_depend condition="$ROS_VERSION == 1">actionlib_msgs</build_depend>
+<build_depend condition="$ROS_VERSION == 1">catkin_virtualenv</build_depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<depend condition="$ROS_VERSION == 2">std_msgs</depend>
+<depend condition="$ROS_VERSION == 2">action_msgs</depend>
+<exec_depend>python3-requests</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">actionlib</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">actionlib_msgs</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">message_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">rospy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_default_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclpy</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</exec_depend>
+<buildtool_depend condition="$ROS_VERSION == 2" version_gte="3.0.2">jsk_ros1_ros2_compat</buildtool_depend>
+<build_export_depend condition="$ROS_VERSION == 1">actionlib_msgs</build_export_depend>
+<member_of_group>rosidl_interface_packages</member_of_group>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
 </export>
 </package>
 -----
@@ -60405,6 +61492,31 @@ turtlebot3: <?xml version="1.0" ?>
 <build_type>ament_cmake</build_type>
 </export>
 </package>
+-----
+turtlebot3_applications_msgs: '<?xml version="1.0" ?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+<name>turtlebot3_applications_msgs</name>
+<description>Message and service types: custom messages and services for TurtleBot3 Applications packages</description>
+<maintainer email="pyo@robotis.com">Pyo</maintainer>
+<license>Apache 2.0</license>
+<url type="website">http://wiki.ros.org/turtlebot3_applications_msgs</url>
+<url type="repository">https://github.com/ROBOTIS-GIT/turtlebot3_applications_msgs</url>
+<url type="bugtracker">https://github.com/ROBOTIS-GIT/turtlebot3_applications_msgs/issues</url>
+<author email="pyo@robotis.com">Pyo</author>
+<author email="kkjong@robotis.com">Gilbert</author>
+<buildtool_depend>ament_cmake</buildtool_depend>
+<buildtool_depend>rosidl_default_generators</buildtool_depend>
+<depend>builtin_interfaces</depend>
+<depend>std_msgs</depend>
+<depend>sensor_msgs</depend>
+<exec_depend>rosidl_default_runtime</exec_depend>
+<test_depend>ament_lint_common</test_depend>
+<member_of_group>rosidl_interface_packages</member_of_group>
+<export>
+<build_type>ament_cmake</build_type>
+</export>
+</package>'
 -----
 turtlebot3_bringup: <?xml version="1.0" ?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
@@ -63473,6 +64585,66 @@ zbar_ros_interfaces: <?xml version="1.0" ?>
 <member_of_group>rosidl_interface_packages</member_of_group>
 <export>
 <build_type>ament_cmake</build_type>
+</export>
+</package>
+-----
+zdepth: <?xml version="1.0" ?>
+<package format="3">
+<name>zdepth</name>
+<description>The zdepth package</description>
+<maintainer email="shingogo.5511@gmail.com">Shingo Kitagawa</maintainer>
+<license>BSD-3-Clause</license>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">cmake</buildtool_depend>
+<build_depend>ros_environment</build_depend>
+<export>
+<build_type>cmake</build_type>
+</export>
+</package>
+-----
+zdepth_image_transport: <?xml version="1.0" ?>
+<package format="3">
+<name>zdepth_image_transport</name>
+<description>The zdepth_image_transport package</description>
+<maintainer email="shingogo.5511@gmail.com">Shingo Kitagawa</maintainer>
+<license>BSD-3-Clause</license>
+<buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ament_cmake</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">ros_environment</buildtool_depend>
+<buildtool_depend condition="$ROS_VERSION == 2">rosidl_default_generators</buildtool_depend>
+<build_depend>image_transport</build_depend>
+<build_depend condition="$ROS_VERSION == 1">message_generation</build_depend>
+<build_depend>pluginlib</build_depend>
+<build_depend condition="$ROS_VERSION == 1">roscpp</build_depend>
+<build_depend condition="$ROS_VERSION == 2">rclcpp</build_depend>
+<build_depend>sensor_msgs</build_depend>
+<build_depend>std_msgs</build_depend>
+<build_depend>zdepth</build_depend>
+<exec_depend>image_transport</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">message_runtime</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rosidl_default_runtime</exec_depend>
+<exec_depend>pluginlib</exec_depend>
+<exec_depend condition="$ROS_VERSION == 1">roscpp</exec_depend>
+<exec_depend condition="$ROS_VERSION == 2">rclcpp</exec_depend>
+<exec_depend>sensor_msgs</exec_depend>
+<exec_depend>std_msgs</exec_depend>
+<exec_depend>zdepth</exec_depend>
+<build_depend>pluginlib</build_depend>
+<build_depend condition="$ROS_VERSION == 1">roscpp</build_depend>
+<build_depend>sensor_msgs</build_depend>
+<build_depend>std_msgs</build_depend>
+<build_depend>zdepth</build_depend>
+<build_export_depend>std_msgs</build_export_depend>
+<build_export_depend>sensor_msgs</build_export_depend>
+<build_export_depend condition="$ROS_VERSION == 1">roscpp</build_export_depend>
+<build_export_depend condition="$ROS_VERSION == 2">rclcpp</build_export_depend>
+<build_export_depend>pluginlib</build_export_depend>
+<build_export_depend>image_transport</build_export_depend>
+<member_of_group condition="$ROS_VERSION == 2">rosidl_interface_packages</member_of_group>
+<export>
+<build_type condition="$ROS_VERSION == 1">catkin</build_type>
+<build_type condition="$ROS_VERSION == 2">ament_cmake</build_type>
+<image_transport plugin="${prefix}/zdepth_plugins.xml"/>
 </export>
 </package>
 -----
