@@ -7,6 +7,8 @@ SRC_URI = "git://github.com/gazebosim/gz-gui.git;protocol=https;branch=gz-gui9"
 
 SRCREV = "a42f21d26c098cde7a0412819c4fa9be564a6512"
 
+S = "${WORKDIR}/git"
+
 inherit cmake
 
 # CMake Error at src/plugins/CMakeLists.txt:26 (QT5_WRAP_CPP):
