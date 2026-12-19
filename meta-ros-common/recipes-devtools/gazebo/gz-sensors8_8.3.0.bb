@@ -6,6 +6,7 @@ SRC_URI = "git://github.com/gazebosim/gz-sensors.git;protocol=https;branch=gz-se
 
 SRCREV = "6d74c1fe96d7277c7dec96a54bbc79d5c752e63c"
 
+S = "${WORKDIR}/git"
 
 DEPENDS += " \
     cppcheck-native \

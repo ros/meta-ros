@@ -8,6 +8,8 @@ SRC_URI = "git://github.com/gazebosim/gz-rendering.git;protocol=https;branch=gz-
 
 SRCREV = "75563ff4c8c0bf4df4c61fcb5fea231fa1cd4bfa"
 
+S = "${WORKDIR}/git"
+
 DEPENDS = " \
     boost \
     freeglut \

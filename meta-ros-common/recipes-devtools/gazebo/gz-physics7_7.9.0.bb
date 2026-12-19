@@ -7,6 +7,8 @@ SRC_URI = "git://github.com/gazebosim/gz-physics.git;protocol=https;branch=gz-ph
 
 SRCREV = "9f5b0f5b51c5ad3e8bf9d5081411365a3f983943"
 
+S = "${WORKDIR}/git"
+
 DEPENDS += " \
     gz-cmake3 \
     gz-common5 \
