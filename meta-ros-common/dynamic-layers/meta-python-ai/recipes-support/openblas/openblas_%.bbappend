@@ -1,5 +1,6 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
-SRC_URI += "file://fix_c_check.patch"
+SRC_URI += "file://fix_c_check.patch \
+            file://fix_f_check.patch"
 
 PACKAGECONFIG = "lapack cblas affinity dynarch"
 
