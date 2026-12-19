@@ -8,6 +8,8 @@ SRC_URI = "git://github.com/gazebosim/gz-gui.git;protocol=https;branch=gz-gui10 
 
 SRCREV = "4d744441ca7c13632666103c3178654516d5d22e"
 
+S = "${WORKDIR}/git"
+
 inherit cmake
 
 # This resolves the following error:

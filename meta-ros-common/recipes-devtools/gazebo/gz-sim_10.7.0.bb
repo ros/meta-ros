@@ -10,6 +10,8 @@ SRC_URI = "git://github.com/gazebosim/gz-sim.git;protocol=https;branch=gz-sim10"
 
 SRCREV = "5f8d9735489a9288347354f2134010570817fd03"
 
+S = "${WORKDIR}/git"
+
 inherit cmake
 
 DEPENDS += " \
