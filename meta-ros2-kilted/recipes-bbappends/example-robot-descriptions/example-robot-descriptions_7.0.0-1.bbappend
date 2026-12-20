@@ -1,0 +1,1 @@
+LICENSE = "BSD-2-Clause AND Apache-2.0 AND BSD-3-Clause AND ISC AND MPL-2.0"
