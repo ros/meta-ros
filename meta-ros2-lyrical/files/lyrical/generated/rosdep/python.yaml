@@ -355,6 +355,7 @@ meson:
   fedora: [meson]
   gentoo: [dev-build/meson]
   nixos: [meson]
+  openembedded: [meson@openembedded-core]
   openeuler: [meson]
   opensuse: [meson]
   rhel: [meson]
@@ -6573,7 +6574,7 @@ python3-skimage:
   debian: [python3-skimage]
   fedora: [python3-scikit-image]
   gentoo: [sci-libs/scikits_image]
-  nixos: [python3Packages.scikitimage]
+  nixos: [python3Packages.scikit-image]
   osx:
     pip:
       packages: [scikit-image]
@@ -6582,7 +6583,7 @@ python3-sklearn:
   debian: [python3-sklearn]
   fedora: [python3-scikit-learn]
   gentoo: [sci-libs/scikits_learn]
-  nixos: [python3Packages.scikitlearn]
+  nixos: [python3Packages.scikit-learn]
   osx:
     pip:
       packages: [scikit-learn]
@@ -7884,6 +7885,44 @@ rpy2:
   gentoo: [=dev-python/rpy-2*]
   opensuse: [python3-rpy2]
   ubuntu: [python-rpy2]
+ruff:
+  alpine:
+    '*':
+      pip:
+        packages: [ruff]
+  arch: [ruff]
+  conda: [ruff]
+  debian:
+    '*': [ruff]
+    bookworm:
+      pip:
+        packages: [ruff]
+    trixie:
+      pip:
+        packages: [ruff]
+  fedora: [ruff]
+  gentoo: [dev-util/ruff]
+  nixos: [ruff]
+  openembedded: [python3-ruff@meta-python]
+  opensuse:
+    '*':
+      pip:
+        packages: [ruff]
+    tumbleweed: [python3-ruff]
+  osx:
+    homebrew:
+      packages: [ruff]
+  rhel:
+    '*': [ruff]
+    '8':
+      pip:
+        packages: [ruff]
+    '9':
+      pip:
+        packages: [ruff]
+  ubuntu:
+    pip:
+      packages: [ruff]
 sphinxcontrib-bibtex-pip:
   debian:
     pip:
@@ -7925,6 +7964,38 @@ urdf2webots-pip:
   ubuntu:
     pip:
       packages: [urdf2webots]
+uv:
+  alpine:
+    pip:
+      packages: [uv]
+  arch: [uv]
+  conda: [uv]
+  debian:
+    pip:
+      packages: [uv]
+  fedora: [uv]
+  nixos: [uv]
+  rhel:
+    '*': [uv]
+    '8': null
+    '9': null
+  ubuntu:
+    '*': [uv]
+    focal:
+      pip:
+        packages: [uv]
+    jammy:
+      pip:
+        packages: [uv]
+    noble:
+      pip:
+        packages: [uv]
+    questing:
+      pip:
+        packages: [uv]
+    resolute:
+      pip:
+        packages: [uv]
 virtualenv:
   debian: [virtualenv]
   fedora: [virtualenv]
