@@ -86,6 +86,14 @@ def dump(out):
                   open(out, 'w'))
 
 
+def compile_dynamic_pattern(pattern):
+    try:
+        return re.compile(pattern)
+    except re.error:
+        # Escape consecutive plus signs in package names
+        fixed = re.sub(r'(?<!\\)\+{2,}', lambda m: r'\+' * len(m.group()), pattern)
+        return re.compile(fixed)
+
 def resolve(dump_data):
     """Return (pn -> set of root causes, i.e. names nothing provides) for every unbuildable pn."""
     recipes = dump_data['recipes']
@@ -97,7 +105,10 @@ def resolve(dump_data):
         for p in r['packages'] + r['rprovides']:
             rproviders.setdefault(p, set()).add(fn)
     assume = set(dump_data.get('assume_provided', []))
-    dynamic = [re.compile(d) for d in dump_data.get('dynamic', [])]
+    dynamic = [
+        compile_dynamic_pattern(d)
+        for d in dump_data.get('dynamic', [])
+    ]
 
     def satisfied(dep, fns):
         # (list of providers, True if the dependency is provided by something outside the recipes)
