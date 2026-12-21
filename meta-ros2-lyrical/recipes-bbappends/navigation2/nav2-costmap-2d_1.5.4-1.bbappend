@@ -11,3 +11,6 @@ CXXFLAGS += "-Wno-error=non-virtual-dtor"
 
 # nav2-costmap-2d/1.4.2-1/recipe-sysroot/opt/ros/kilted/include/message_filters/message_filters/subscriber.hpp:104:16: error: 'void message_filters::SubscriberBase<NodeType>::subscribe(NodePtr, const std::string&, const rclcpp::QoS&) [with NodeType = rclcpp_lifecycle::LifecycleNode; NodePtr = std::shared_ptr<rclcpp_lifecycle::LifecycleNode>; std::string = std::__cxx11::basic_string<char>]' was hidden [-Werror=overloaded-virtual=]
 CXXFLAGS += "-Wno-error=overloaded-virtual"
+
+# nav2-costmap-2d/1.5.4-1/recipe-sysroot/usr/include/eigen3/Eigen/src/Core/arch/AVX/PacketMath.h:1289:13: error: unused variable 'r' [-Werror=unused-variable]
+CXXFLAGS += "-Wno-error=unused-variable"
