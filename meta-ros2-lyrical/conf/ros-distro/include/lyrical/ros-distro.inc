@@ -470,3 +470,7 @@ ROS_UNRESOLVED_DEP-python3-validators = "python3-validators"
 ROS_UNRESOLVED_DEP-rsyslog = "rsyslog"
 ROS_UNRESOLVED_DEP-zstd-vendor = "zstd"
 ROS_UNRESOLVED_DEP-libqt6statemachine6 = "qtscxml"
+
+ROS_UNRESOLVED_DEP-python3-antlr4 = "python3-antlr4-runtime"
+ROS_UNRESOLVED_DEP-python3-pyqt6 = "python3-pyqt6"
+ROS_UNRESOLVED_DEP-libceres = "ceres-solver"
