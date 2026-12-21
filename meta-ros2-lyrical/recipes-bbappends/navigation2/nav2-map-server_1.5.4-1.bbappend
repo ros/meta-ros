@@ -10,3 +10,6 @@ CXXFLAGS += "-Wno-error=shadow"
 
 # nav2-map-server/1.4.2-1/recipe-sysroot/opt/ros/kilted/include/class_loader/class_loader/meta_object.hpp:57:27: error: 'class class_loader::impl::AbstractMetaObjectBase' has virtual functions and accessible non-virtual destructor [-Werror=non-virtual-dtor]
 CXXFLAGS += "-Wno-error=non-virtual-dtor"
+
+# nav2-map-server/1.5.4-1/recipe-sysroot/usr/include/eigen3/Eigen/src/Core/arch/AVX/PacketMath.h:1289:13: error: unused variable 'r' [-Werror=unused-variable]
+CXXFLAGS += "-Wno-error=unused-variable"
