@@ -22,14 +22,6 @@ repos:
     layers:
       bitbake: "disabled"
 
-  meta-yocto:
-    url: "https://git.yoctoproject.org/meta-yocto"
-    commit: "43946d08974e61361f6313ae348c5d87c12be934"
-    path: "layers/meta-yocto"
-    layers:
-      meta-poky:
-      meta-yocto-bsp:
-
   meta-openembedded:
     url: "https://github.com/openembedded/meta-openembedded.git"
     commit: "bb956bf8ff7a32f31deaa83e96880d10ab564d14"
@@ -45,3 +37,17 @@ repos:
       meta-python:
       meta-webserver:
       meta-xfce:
+
+  meta-yocto:
+    url: "https://git.yoctoproject.org/meta-yocto"
+    commit: "43946d08974e61361f6313ae348c5d87c12be934"
+    path: "layers/meta-yocto"
+    layers:
+      meta-poky:
+      meta-yocto-bsp:
+
+bblayers_conf_header:
+  blacksail-compat: |
+    # meta-qt6 6.11 and meta-intel-realsense do not declare blacksail yet
+    LAYERSERIES_COMPAT_qt6-layer:append = " blacksail"
+    LAYERSERIES_COMPAT_intel-realsense:append = " blacksail"
