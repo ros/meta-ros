@@ -30,8 +30,8 @@ ROS_BUILD_DEPENDS = "\
 "
 
 ROS_BUILDTOOL_DEPENDS = "\
-    ${ROS_UNRESOLVED_DEP-meson-native} \
     git-native \
+    meson-native \
     pkgconfig-native \
 "
 
