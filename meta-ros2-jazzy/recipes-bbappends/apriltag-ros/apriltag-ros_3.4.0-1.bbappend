@@ -5,3 +5,6 @@ CXXFLAGS += "-Wno-error=pedantic"
 
 # apriltag-ros/3.1.1-3-r0/recipe-sysroot/usr/include/libstatistics_collector/libstatistics_collector/topic_statistics_collector/received_message_period.hpp:174:32: error: unused parameter 'message_info' [-Werror=unused-parameter]
 CXXFLAGS += "-Wno-error=unused-parameter"
+
+# apriltag-ros/3.4.0-1/recipe-sysroot/usr/include/eigen3/Eigen/src/Core/arch/AVX/PacketMath.h:1289:13: error: unused variable 'r' [-Werror=unused-variable]
+CXXFLAGS += "-Wno-error=unused-variable"
