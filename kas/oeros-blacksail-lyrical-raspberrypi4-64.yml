@@ -8,9 +8,9 @@ header:
     - kas/layer/qt6.yml
 
 repos:
-  zenoh:
-    branch: "master"
   python-ai:
     branch: "master"
   raspberrypi:
+    branch: "master"
+  zenoh:
     branch: "master"
