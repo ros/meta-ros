@@ -27,6 +27,7 @@ SRC_URI = "git://github.com/gazebosim/sdformat.git;protocol=https;branch=sdf15"
 
 SRCREV = "9cfe74491c2905fdea5a5166aa21413bc3cd665b"
 
+S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig python3targetconfig
 
