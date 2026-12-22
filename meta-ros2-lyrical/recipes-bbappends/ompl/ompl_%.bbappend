@@ -10,6 +10,8 @@ ROS_UNRESOLVED_DEP-opende = ""
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 SRC_URI += "file://disable_vamp_flags.patch"
 
+EXTRA_OECMAKE:append = " -DVAMP_PORTABLE_BUILD=ON"
+
 # ERROR: ompl-1.5.2-1-r0 do_package: QA Issue: ompl: Files/directories were installed but not shipped in any package:
 #   /usr/share/ament_index
 #   /usr/share/ament_index/resource_index
