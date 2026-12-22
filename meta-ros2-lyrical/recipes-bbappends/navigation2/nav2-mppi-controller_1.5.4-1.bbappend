@@ -11,3 +11,6 @@ CXXFLAGS += "-Wno-error=non-virtual-dtor"
 
 # nav2-mppi-controller/1.5.1-1/recipe-sysroot-native/usr/lib/aarch64-oe-linux/gcc/aarch64-oe-linux/16.2.0/include/arm_neon.h:12296:36: error: potential null pointer dereference [-Werror=null-dereference]
 CXXFLAGS += "-Wno-error=null-dereference"
+
+# nav2-mppi-controller/1.5.4-1/temp/log.do_compile.1282054:/ala-lpggp31/rwoolley/pr1922/build/build/tmp/work/x86-64-v3-poky-linux/nav2-mppi-controller/1.5.4-1/recipe-sysroot/usr/include/eigen3/Eigen/src/Core/arch/AVX/PacketMath.h:1289:13: error: unused variable 'r' [-Werror=unused-variable]
+CXXFLAGS += "-Wno-error=unused-variable"
