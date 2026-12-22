@@ -15,5 +15,5 @@ CXXFLAGS += "-Wno-error=null-dereference"
 # nav2-smoother/1.5.2-2/recipe-sysroot/usr/include/eigen3/Eigen/src/Core/products/TriangularMatrixVector.h:332:12: error: 'result' may be used uninitialized [-Werror=maybe-uninitialized]
 CXXFLAGS += "-Wno-error=maybe-uninitialized"
 
-# nav2-smoother/1.5.3-1/recipe-sysroot/usr/include/eigen3/Eigen/src/Core/arch/AVX/PacketMath.h:1289:13: error: unused variable 'r' [-Werror=unused-variable]
+# nav2-smoother/1.5.4-1/temp/log.do_compile.1285972:/ala-lpggp31/rwoolley/pr1922/build/build/tmp/work/x86-64-v3-poky-linux/nav2-smoother/1.5.4-1/recipe-sysroot/usr/include/eigen3/Eigen/src/Core/arch/AVX/PacketMath.h:1289:13: error: unused variable 'r' [-Werror=unused-variable]
 CXXFLAGS += "-Wno-error=unused-variable"
