@@ -73,6 +73,8 @@ cwiid:
 - ${ROS_UNRESOLVED_DEP-cwiid}
 cwiid-dev:
 - ${ROS_UNRESOLVED_DEP-cwiid-dev}
+cython3:
+- ${ROS_UNRESOLVED_DEP-cython3}
 dkms: []
 doxygen:
 - doxygen@meta-oe
@@ -90,10 +92,13 @@ ffmpeg-dev:
 - ffmpeg@openembedded-core
 file:
 - file@openembedded-core
+flac:
+- flac@openembedded-core
 flex:
 - flex@openembedded-core
 fmt:
 - fmt@openembedded-core
+g++-static: []
 gazebo_ros_pkgs:
 - ${ROS_UNRESOLVED_DEP-gazebo-ros-pkgs}
 geographiclib:
@@ -328,6 +333,8 @@ liblz4:
 - lz4@openembedded-core
 liblz4-dev:
 - lz4@openembedded-core
+liblzma-dev:
+- ${ROS_UNRESOLVED_DEP-liblzma-dev}
 libmodbus-dev:
 - libmodbus@meta-oe
 libnanoflann-dev:
@@ -398,8 +405,6 @@ libpcl-segmentation:
 - pcl@meta-ros-common
 libpcl-surface:
 - pcl@meta-ros-common
-libpng++-dev:
-- ${ROS_UNRESOLVED_DEP-libpng++-dev}
 libpng-dev:
 - libpng@openembedded-core
 libpoco-dev:
@@ -563,7 +568,7 @@ lz4:
 matio:
 - ${ROS_UNRESOLVED_DEP-matio}
 meson:
-- ${ROS_UNRESOLVED_DEP-meson}
+- meson@openembedded-core
 muparser:
 - muparser@meta-qt5-extra
 nanobind-dev:
@@ -722,6 +727,8 @@ python3-importlib-resources:
 - python3@openembedded-core
 python3-inflection:
 - ${ROS_UNRESOLVED_DEP-python3-inflection}
+python3-influxdb:
+- ${ROS_UNRESOLVED_DEP-python3-influxdb}
 python3-jinja2:
 - python3-jinja2@openembedded-core
 python3-jsonschema:
@@ -790,12 +797,16 @@ python3-protobuf:
 - python3-protobuf@meta-python
 python3-psutil:
 - python3-psutil@openembedded-core
+python3-pyaudio:
+- ${ROS_UNRESOLVED_DEP-python3-pyaudio}
 python3-pycodestyle:
 - python3-pycodestyle@meta-python
 python3-pydantic:
 - python3-pydantic@meta-python
 python3-pydot:
 - python3-pydot@meta-ros-common
+python3-pydub:
+- ${ROS_UNRESOLVED_DEP-python3-pydub}
 python3-pygments:
 - python3-pygments@openembedded-core
 python3-pygraphviz:
@@ -854,10 +865,16 @@ python3-sh:
 - ${ROS_UNRESOLVED_DEP-python3-sh}
 python3-shapely:
 - python3-shapely@meta-ros2
+python3-skimage:
+- ${ROS_UNRESOLVED_DEP-python3-skimage}
+python3-sklearn:
+- ${ROS_UNRESOLVED_DEP-python3-sklearn}
 python3-smbus:
 - python3-smbus@meta-python
 python3-smbus2:
 - python3-smbus2@meta-python
+python3-soundfile:
+- ${ROS_UNRESOLVED_DEP-python3-soundfile}
 python3-sphinx:
 - python3-sphinx@openembedded-core
 python3-tabulate:
@@ -880,8 +897,12 @@ python3-twisted:
 - python3-twisted@meta-python
 python3-typeguard:
 - python3-typeguard@meta-python
+python3-types-pyyaml:
+- python3-types-pyyaml@meta-ros-common
 python3-typing-extensions:
 - python3-typing-extensions@openembedded-core
+python3-tz:
+- ${ROS_UNRESOLVED_DEP-python3-tz}
 python3-ujson:
 - python3-ujson@meta-python
 python3-unidiff:
@@ -1014,6 +1035,8 @@ simde:
 - simde@meta-ros2
 socat:
 - socat@openembedded-core
+sound-theme-freedesktop:
+- sound-theme-freedesktop@meta-oe
 spacenavd:
 - ${ROS_UNRESOLVED_DEP-spacenavd}
 spdlog:
@@ -1047,6 +1070,8 @@ tmux:
 - tmux@meta-oe
 udev:
 - udev@openembedded-core
+uhubctl:
+- ${ROS_UNRESOLVED_DEP-uhubctl}
 uncrustify:
 - uncrustify@meta-ros-common
 unzip:
