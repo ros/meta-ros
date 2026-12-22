@@ -6,6 +6,8 @@ SRC_URI = "git://github.com/gazebosim/gz-fuel-tools;protocol=https;branch=gz-fue
 
 SRCREV = "e83bea300d3ac0043867e1371ae9052afaf436de"
 
+S = "${WORKDIR}/git"
+
 inherit cmake
 
 DEPENDS = "\
