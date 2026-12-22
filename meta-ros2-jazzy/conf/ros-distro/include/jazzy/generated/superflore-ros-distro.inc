@@ -200,6 +200,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     autoware-gnss-poser \
     autoware-ground-filter \
     autoware-gyro-odometer \
+    autoware-internal-control-msgs \
     autoware-internal-debug-msgs \
     autoware-internal-localization-msgs \
     autoware-internal-metric-msgs \
@@ -214,12 +215,15 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     autoware-lanelet2-utils \
     autoware-lint-common \
     autoware-localization-msgs \
+    autoware-localization-rviz-plugin \
     autoware-localization-util \
     autoware-map-height-fitter \
     autoware-map-loader \
     autoware-map-msgs \
     autoware-map-projection-loader \
     autoware-marker-utils \
+    autoware-minimap-overlay-rviz-plugin \
+    autoware-mission-details-overlay-rviz-plugin \
     autoware-mission-planner \
     autoware-motion-utils \
     autoware-motion-velocity-obstacle-stop-module \
@@ -231,14 +235,18 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     autoware-object-recognition-utils \
     autoware-objects-of-interest-marker-interface \
     autoware-osqp-interface \
+    autoware-overlay-rviz-plugin \
     autoware-path-generator \
     autoware-perception-msgs \
     autoware-perception-objects-converter \
+    autoware-perception-rviz-plugin \
     autoware-planning-factor-interface \
     autoware-planning-msgs \
+    autoware-planning-rviz-plugin \
     autoware-planning-test-manager \
     autoware-planning-topic-converter \
     autoware-point-types \
+    autoware-polar-grid \
     autoware-pose-initializer \
     autoware-pyplot \
     autoware-qos-utils \
@@ -251,16 +259,19 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     autoware-simple-pure-pursuit \
     autoware-simulation-msgs \
     autoware-stop-filter \
+    autoware-string-stamped-rviz-plugin \
     autoware-system-msgs \
     autoware-test-node \
     autoware-test-utils \
     autoware-testing \
+    autoware-topic-text-overlay-rviz-plugin \
     autoware-trajectory \
     autoware-twist2accel \
     autoware-utils \
     autoware-utils-debug \
     autoware-utils-diagnostics \
     autoware-utils-geometry \
+    autoware-utils-launch \
     autoware-utils-logging \
     autoware-utils-math \
     autoware-utils-pcl \
@@ -333,6 +344,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     canopen-ros2-controllers \
     canopen-tests \
     canopen-utils \
+    cartesian-limit-adapter \
     cartographer \
     cartographer-ros \
     cartographer-ros-msgs \
@@ -340,6 +352,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     cascade-lifecycle-msgs \
     catch-ros2 \
     chained-filter-controller \
+    chaplus-ros \
     cheese \
     cheese-interfaces \
     chomp-motion-planner \
@@ -418,6 +431,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     cras-cpp-common \
     cras-lint \
     cras-msgs \
+    cras-py-common \
     cras-topic-tools \
     crazyflie \
     crazyflie-description \
@@ -530,6 +544,9 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     dynamixel-workbench \
     dynamixel-workbench-msgs \
     dynamixel-workbench-toolbox \
+    dynmsg \
+    dynmsg-demo \
+    dynmsg-msgs \
     easynav \
     easynav-bonxai-maps-manager \
     easynav-common \
@@ -606,12 +623,24 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     ecl-type-traits \
     ecl-utilities \
     effort-controllers \
+    eidos \
+    eidos-msgs \
+    eidos-tools \
+    eidos-transform \
     eigen-stl-containers \
     eigen3-cmake-module \
     eigenpy \
     eiquadprog \
     elite-cs-series-sdk \
+    elite-robots \
+    elite-robots-calibration \
+    elite-robots-controllers \
+    elite-robots-dashboard-msgs \
     elite-robots-description \
+    elite-robots-driver \
+    elite-robots-moveit-config \
+    elite-robots-msgs \
+    emotion-analyzer \
     ess-imu-driver2 \
     etsi-its-cam-coding \
     etsi-its-cam-conversion \
@@ -644,6 +673,9 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     etsi-its-msgs \
     etsi-its-msgs-utils \
     etsi-its-primitives-conversion \
+    etsi-its-rtcmem-ts-coding \
+    etsi-its-rtcmem-ts-conversion \
+    etsi-its-rtcmem-ts-msgs \
     etsi-its-rviz-plugins \
     etsi-its-spatem-ts-coding \
     etsi-its-spatem-ts-conversion \
@@ -667,6 +699,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     ewellix-sim \
     ewellix-viz \
     example-interfaces \
+    example-robot-descriptions \
     examples-rclcpp-async-client \
     examples-rclcpp-cbg-executor \
     examples-rclcpp-minimal-action-client \
@@ -755,12 +788,14 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     fusioncore-gazebo \
     fusioncore-ros \
     fusioncore-ublox \
+    g1-description \
     game-controller-spl \
     game-controller-spl-interfaces \
     gazebo-msgs \
     gc-spl \
     gc-spl-2022 \
     gc-spl-interfaces \
+    gdrive-ros \
     generate-parameter-library \
     generate-parameter-library-py \
     geodesy \
@@ -772,6 +807,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     geometry2 \
     gmock-vendor \
     google-benchmark-vendor \
+    google-chat-ros \
     gpio-controllers \
     gps-msgs \
     gps-sensor-broadcaster \
@@ -810,6 +846,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     gz-cmake-vendor \
     gz-common-vendor \
     gz-dartsim-vendor \
+    gz-ecm-battery-plugin \
     gz-fuel-tools-vendor \
     gz-gui-vendor \
     gz-launch-vendor \
@@ -851,6 +888,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     iceoryx-introspection \
     iceoryx-posh \
     ifm3d-core \
+    igo-nav2-controller \
     image-common \
     image-geometry \
     image-pipeline \
@@ -869,6 +907,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     imu-sensor-broadcaster \
     imu-tools \
     imu-transformer \
+    influxdb-store \
     insight-gui \
     int2dds-ffi-vendor \
     interactive-marker-twist-server \
@@ -909,12 +948,20 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     jsk-footstep-msgs \
     jsk-gui-msgs \
     jsk-hark-msgs \
+    jsk-interactive-marker \
+    jsk-power-switching-tools \
+    jsk-recognition-msgs \
+    jsk-recognition-utils \
     jsk-ros1-ros2-compat \
     jsk-rosbag-tools \
+    jsk-rqt-plugins \
+    jsk-rviz-plugins \
     jsk-tools \
     jsk-topic-tools \
+    jsk-visualization \
     kairos \
     kartech-linear-actuator-msgs \
+    kddockwidgets-qt6-vendor \
     kdl-inverse-dynamics-solver \
     kdl-parser \
     key-teleop \
@@ -1021,6 +1068,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     libg2o \
     liblz4-vendor \
     libmavconn \
+    libmiti \
     libnabo \
     libphidget22 \
     libpointmatcher \
@@ -1076,6 +1124,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     mavros-examples \
     mavros-extras \
     mavros-msgs \
+    mavros-px4-events \
     mbf-abstract-core \
     mbf-abstract-nav \
     mbf-msgs \
@@ -1084,6 +1133,8 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     mbf-test-utility \
     mbf-utility \
     mcap-vendor \
+    mcp-cpp-sdk \
+    mcp-ros2 \
     mecanum-drive-controller \
     menge-vendor \
     message-filters \
@@ -1098,10 +1149,24 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     microstrain-inertial-msgs \
     microstrain-inertial-rqt \
     mimick-vendor \
+    miti-bridge \
     mobile-robot-simulator \
     mobileye-560-660-msgs \
     mocap-optitrack \
+    mocap4r2-control \
+    mocap4r2-gt-tools \
+    mocap4r2-gz-demos \
+    mocap4r2-gz-plugin \
+    mocap4r2-interfaces \
+    mocap4r2-marker-viz \
+    mocap4r2-motion-tools \
     mocap4r2-msgs \
+    mocap4r2-optitrack-driver \
+    mocap4r2-qualisys-driver \
+    mocap4r2-robot-gt \
+    mocap4r2-sim-driver \
+    mocap4r2-tools \
+    mocap4r2-vicon-driver \
     mola \
     mola-academic-datasets \
     mola-bridge-ros2 \
@@ -1125,6 +1190,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     mola-kernel \
     mola-launcher \
     mola-lidar-odometry \
+    mola-mapper \
     mola-metric-maps \
     mola-msgs \
     mola-pose-list \
@@ -1333,6 +1399,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     nav2-theta-star-planner \
     nav2-util \
     nav2-velocity-smoother \
+    nav2-virtual-layer \
     nav2-voxel-grid \
     nav2-waypoint-follower \
     navigation2 \
@@ -1357,6 +1424,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     nebula-hesai-decoders \
     nebula-hesai-hw-interfaces \
     nebula-msgs \
+    nebula-py \
     nebula-robosense \
     nebula-robosense-common \
     nebula-robosense-decoders \
@@ -1372,6 +1440,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     neo-nav2-bringup \
     neobotix-usboard-msgs \
     network-bridge \
+    nfc-ros \
     nicla-vision-ros2 \
     nlohmann-json-schema-validator-vendor \
     nmea-msgs \
@@ -1438,6 +1507,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     open-sound-control \
     open-sound-control-bridge \
     open-sound-control-msgs \
+    opencv-apps \
     openeb-vendor \
     opennav-docking \
     opennav-docking-bt \
@@ -1567,6 +1637,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     python-mrpt \
     python-orocos-kdl-vendor \
     python-qt-binding \
+    qerra-core \
     qml-ros2-plugin \
     qml6-ros2-plugin \
     qpoases-vendor \
@@ -1587,11 +1658,13 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     raph \
     raph-bringup \
     raph-description \
+    raph-desktop \
     raph-fw \
     raph-interfaces \
     raph-oak \
     raph-robot \
     raph-teleop \
+    raph-viz \
     raspimouse \
     raspimouse-description \
     raspimouse-fake \
@@ -1602,6 +1675,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     raspimouse-sim \
     raspimouse-slam \
     raspimouse-slam-navigation \
+    rawlog2rosbag \
     rc-common-msgs \
     rc-dynamics-api \
     rc-genicam-api \
@@ -1609,6 +1683,14 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     rc-reason-clients \
     rc-reason-msgs \
     rcdiscover \
+    rcf \
+    rcf-common \
+    rcf-fake-driver \
+    rcf-hardware-interface \
+    rcf-joint-limits-interface \
+    rcf-standard-driver-interface \
+    rcf-standard-hardware \
+    rcf-transmission-interface \
     rcgcd-spl-14 \
     rcgcd-spl-14-conversion \
     rcgcrd-spl-4 \
@@ -1655,6 +1737,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     reductstore-agent \
     replay-testing \
     resource-retriever \
+    respeaker-ros \
     rig-reconfigure \
     rko-lio \
     rko-slam \
@@ -1719,6 +1802,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     rmw-implementation-cmake \
     rmw-int2dds-cpp \
     rmw-stats-shim \
+    rmw-unix-socket-cpp \
     rmw-zenoh-cpp \
     roboplan \
     roboplan-cartesian-planning \
@@ -1743,6 +1827,12 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     robot-upstart \
     robotiq-controllers \
     robotiq-description \
+    robotiq-driver \
+    robotiq-grippers-sdk-vendor \
+    robotiq-msgs \
+    robotiq-tactile-sdk-vendor \
+    robotiq-test-support \
+    robotiq-tsf \
     robotis-interfaces \
     robotraconteur \
     robotraconteur-companion \
@@ -1765,6 +1855,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     ros-image-to-qimage \
     ros-industrial-cmake-boilerplate \
     ros-snapd-interfaces \
+    ros-speech-recognition \
     ros-testing \
     ros-workspace \
     ros2-control \
@@ -1778,6 +1869,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     ros2-medkit-beacon-common \
     ros2-medkit-cmake \
     ros2-medkit-diagnostic-bridge \
+    ros2-medkit-fault-detection \
     ros2-medkit-fault-manager \
     ros2-medkit-fault-reporter \
     ros2-medkit-gateway \
@@ -1908,6 +2000,8 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     rosidlcpp-typesupport-fastrtps-cpp \
     rosidlcpp-typesupport-introspection-c \
     rosidlcpp-typesupport-introspection-cpp \
+    rospatlite \
+    rosping \
     rosx-introspection \
     rot-conv \
     rplidar-driver \
@@ -1925,7 +2019,9 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     rqt-console \
     rqt-controller-manager \
     rqt-dotgraph \
+    rqt-execution-flow \
     rqt-gauges \
+    rqt-gnss-skyview \
     rqt-graph \
     rqt-gui \
     rqt-gui-cpp \
@@ -2021,6 +2117,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     septentrio-gnss-driver \
     serial-driver \
     service-msgs \
+    sesame-ros \
     shape-msgs \
     shared-queues-vendor \
     sick-safetyscanners-base \
@@ -2082,6 +2179,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     stereo-image-proc \
     stereo-msgs \
     stomp \
+    switchbot-ros \
     swri-cli-tools \
     swri-console \
     swri-console-util \
@@ -2111,6 +2209,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     tensorrt-cmake-module \
     test-apex-test-tools \
     test-interface-files \
+    test-mavros \
     test-msgs \
     tf-namespace-bridge \
     tf-transformations \
@@ -2131,6 +2230,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     tf2-web-republisher \
     tf2-web-republisher-interfaces \
     theora-image-transport \
+    tier4-datetime-rviz-plugin \
     tile-map \
     tinyspline-vendor \
     tinyxml-vendor \
@@ -2428,6 +2528,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     unbag \
     uncrustify-vendor \
     unique-identifier-msgs \
+    unitree-sdk2 \
     ur \
     ur-calibration \
     ur-client-library \
@@ -2509,6 +2610,8 @@ ROS_SUPERFLORE_GENERATED_RECIPES = "\
     yasmin-viewer \
     zbar-ros \
     zbar-ros-interfaces \
+    zdepth \
+    zdepth-image-transport \
     zed-description \
     zed-msgs \
     zenoh-bridge-dds \
@@ -2553,45 +2656,45 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                               ament-black/ament-black_0.2.6-1 \
                                ament-lint/ament-clang-format_0.17.5-1 \
                                ament-lint/ament-clang-tidy_0.17.5-1 \
-                              ament-cmake/ament-cmake_2.5.7-1 \
-                              ament-cmake/ament-cmake-auto_2.5.7-1 \
+                              ament-cmake/ament-cmake_2.5.8-1 \
+                              ament-cmake/ament-cmake-auto_2.5.8-1 \
                               ament-black/ament-cmake-black_0.2.6-1 \
                        ament-cmake-catch2/ament-cmake-catch2_1.4.1-1 \
                                ament-lint/ament-cmake-clang-format_0.17.5-1 \
                                ament-lint/ament-cmake-clang-tidy_0.17.5-1 \
                                ament-lint/ament-cmake-copyright_0.17.5-1 \
-                              ament-cmake/ament-cmake-core_2.5.7-1 \
+                              ament-cmake/ament-cmake-core_2.5.8-1 \
                                ament-lint/ament-cmake-cppcheck_0.17.5-1 \
                                ament-lint/ament-cmake-cpplint_0.17.5-1 \
-                              ament-cmake/ament-cmake-export-definitions_2.5.7-1 \
-                              ament-cmake/ament-cmake-export-dependencies_2.5.7-1 \
-                              ament-cmake/ament-cmake-export-include-directories_2.5.7-1 \
-                              ament-cmake/ament-cmake-export-interfaces_2.5.7-1 \
-                              ament-cmake/ament-cmake-export-libraries_2.5.7-1 \
-                              ament-cmake/ament-cmake-export-link-flags_2.5.7-1 \
-                              ament-cmake/ament-cmake-export-targets_2.5.7-1 \
+                              ament-cmake/ament-cmake-export-definitions_2.5.8-1 \
+                              ament-cmake/ament-cmake-export-dependencies_2.5.8-1 \
+                              ament-cmake/ament-cmake-export-include-directories_2.5.8-1 \
+                              ament-cmake/ament-cmake-export-interfaces_2.5.8-1 \
+                              ament-cmake/ament-cmake-export-libraries_2.5.8-1 \
+                              ament-cmake/ament-cmake-export-link-flags_2.5.8-1 \
+                              ament-cmake/ament-cmake-export-targets_2.5.8-1 \
                                ament-lint/ament-cmake-flake8_0.17.5-1 \
-                              ament-cmake/ament-cmake-gen-version-h_2.5.7-1 \
-                              ament-cmake/ament-cmake-gmock_2.5.7-1 \
-                              ament-cmake/ament-cmake-google-benchmark_2.5.7-1 \
-                              ament-cmake/ament-cmake-gtest_2.5.7-1 \
-                              ament-cmake/ament-cmake-include-directories_2.5.7-1 \
-                              ament-cmake/ament-cmake-libraries_2.5.7-1 \
+                              ament-cmake/ament-cmake-gen-version-h_2.5.8-1 \
+                              ament-cmake/ament-cmake-gmock_2.5.8-1 \
+                              ament-cmake/ament-cmake-google-benchmark_2.5.8-1 \
+                              ament-cmake/ament-cmake-gtest_2.5.8-1 \
+                              ament-cmake/ament-cmake-include-directories_2.5.8-1 \
+                              ament-cmake/ament-cmake-libraries_2.5.8-1 \
                                ament-lint/ament-cmake-lint-cmake_0.17.5-1 \
                                ament-lint/ament-cmake-mypy_0.17.5-1 \
                                ament-lint/ament-cmake-pclint_0.17.5-1 \
                                ament-lint/ament-cmake-pep257_0.17.5-1 \
                                ament-lint/ament-cmake-pycodestyle_0.17.5-1 \
                                ament-lint/ament-cmake-pyflakes_0.17.5-1 \
-                              ament-cmake/ament-cmake-pytest_2.5.7-1 \
-                              ament-cmake/ament-cmake-python_2.5.7-1 \
+                              ament-cmake/ament-cmake-pytest_2.5.8-1 \
+                              ament-cmake/ament-cmake-python_2.5.8-1 \
                           ament-cmake-ros/ament-cmake-ros_0.12.2-1 \
                           ament-cmake-ros/ament-cmake-ros-core_0.12.2-1 \
-                              ament-cmake/ament-cmake-target-dependencies_2.5.7-1 \
-                              ament-cmake/ament-cmake-test_2.5.7-1 \
+                              ament-cmake/ament-cmake-target-dependencies_2.5.8-1 \
+                              ament-cmake/ament-cmake-test_2.5.8-1 \
                                ament-lint/ament-cmake-uncrustify_0.17.5-1 \
-                              ament-cmake/ament-cmake-vendor-package_2.5.7-1 \
-                              ament-cmake/ament-cmake-version_2.5.7-1 \
+                              ament-cmake/ament-cmake-vendor-package_2.5.8-1 \
+                              ament-cmake/ament-cmake-version_2.5.8-1 \
                                ament-lint/ament-cmake-xmllint_0.17.5-1 \
                                ament-lint/ament-copyright_0.17.5-1 \
                                ament-lint/ament-cppcheck_0.17.5-1 \
@@ -2637,18 +2740,18 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                         transport-drivers/asio-cmake-module_1.2.0-4 \
                      async-web-server-cpp/async-web-server-cpp_2.0.1-1 \
                       at-sonde-ros-driver/at-sonde-ros-driver_1.0.0-1 \
-                             audio-common/audio-capture_0.4.1-1 \
-                             audio-common/audio-common_0.4.1-1 \
-                             audio-common/audio-common-msgs_0.4.1-1 \
-                             audio-common/audio-play_0.4.1-1 \
-                               jsk-common/audio-video-recorder_3.0.5-1 \
-                                 autoapms/auto-apms-behavior-tree_1.7.0-1 \
-                                 autoapms/auto-apms-behavior-tree-core_1.7.0-1 \
-                                 autoapms/auto-apms-examples_1.7.0-1 \
-                                 autoapms/auto-apms-interfaces_1.7.0-1 \
-                                 autoapms/auto-apms-mission_1.7.0-1 \
-                                 autoapms/auto-apms-ros2behavior_1.7.0-1 \
-                                 autoapms/auto-apms-util_1.7.0-1 \
+                             audio-common/audio-capture_0.4.2-1 \
+                             audio-common/audio-common_0.4.2-1 \
+                             audio-common/audio-common-msgs_0.4.2-1 \
+                             audio-common/audio-play_0.4.2-1 \
+                               jsk-common/audio-video-recorder_3.0.6-1 \
+                                 autoapms/auto-apms-behavior-tree_1.8.0-2 \
+                                 autoapms/auto-apms-behavior-tree-core_1.8.0-2 \
+                                 autoapms/auto-apms-examples_1.8.0-2 \
+                                 autoapms/auto-apms-interfaces_1.8.0-2 \
+                                 autoapms/auto-apms-mission_1.8.0-2 \
+                                 autoapms/auto-apms-ros2behavior_1.8.0-2 \
+                                 autoapms/auto-apms-util_1.8.0-2 \
                automatika-embodied-agents/automatika-embodied-agents_0.8.0-1 \
                      automatika-ros-sugar/automatika-ros-sugar_0.8.2-1 \
                  automotive-autonomy-msgs/automotive-autonomy-msgs_3.0.4-6 \
@@ -2664,7 +2767,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                             autoware-core/autoware-behavior-velocity-planner_1.9.0-1 \
                             autoware-core/autoware-behavior-velocity-planner-common_1.9.0-1 \
                             autoware-core/autoware-behavior-velocity-stop-line-module_1.9.0-1 \
-                           autoware-cmake/autoware-cmake_1.4.0-1 \
+                           autoware-cmake/autoware-cmake_1.5.0-1 \
                             autoware-core/autoware-command-gate_1.9.0-1 \
                             autoware-msgs/autoware-common-msgs_1.13.0-1 \
                             autoware-core/autoware-component-interface-specs_1.9.0-1 \
@@ -2688,26 +2791,30 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                             autoware-core/autoware-gnss-poser_1.9.0-1 \
                             autoware-core/autoware-ground-filter_1.9.0-1 \
                             autoware-core/autoware-gyro-odometer_1.9.0-1 \
-                   autoware-internal-msgs/autoware-internal-debug-msgs_1.16.0-1 \
-                   autoware-internal-msgs/autoware-internal-localization-msgs_1.16.0-1 \
-                   autoware-internal-msgs/autoware-internal-metric-msgs_1.16.0-1 \
-                   autoware-internal-msgs/autoware-internal-msgs_1.16.0-1 \
-                   autoware-internal-msgs/autoware-internal-perception-msgs_1.16.0-1 \
-                   autoware-internal-msgs/autoware-internal-planning-msgs_1.16.0-1 \
+                   autoware-internal-msgs/autoware-internal-control-msgs_1.17.0-1 \
+                   autoware-internal-msgs/autoware-internal-debug-msgs_1.17.0-1 \
+                   autoware-internal-msgs/autoware-internal-localization-msgs_1.17.0-1 \
+                   autoware-internal-msgs/autoware-internal-metric-msgs_1.17.0-1 \
+                   autoware-internal-msgs/autoware-internal-msgs_1.17.0-1 \
+                   autoware-internal-msgs/autoware-internal-perception-msgs_1.17.0-1 \
+                   autoware-internal-msgs/autoware-internal-planning-msgs_1.17.0-1 \
                             autoware-core/autoware-interpolation_1.9.0-1 \
                             autoware-core/autoware-kalman-filter_1.9.0-1 \
-              autoware-lanelet2-extension/autoware-lanelet2-extension_1.2.0-1 \
-              autoware-lanelet2-extension/autoware-lanelet2-extension-python_1.2.0-1 \
+              autoware-lanelet2-extension/autoware-lanelet2-extension_1.3.0-1 \
+              autoware-lanelet2-extension/autoware-lanelet2-extension-python_1.3.0-1 \
                             autoware-core/autoware-lanelet2-map-visualizer_1.9.0-1 \
                             autoware-core/autoware-lanelet2-utils_1.9.0-1 \
-                           autoware-cmake/autoware-lint-common_1.4.0-1 \
+                           autoware-cmake/autoware-lint-common_1.5.0-1 \
                             autoware-msgs/autoware-localization-msgs_1.13.0-1 \
+                    autoware-rviz-plugins/autoware-localization-rviz-plugin_0.7.0-1 \
                             autoware-core/autoware-localization-util_1.9.0-1 \
                             autoware-core/autoware-map-height-fitter_1.9.0-1 \
                             autoware-core/autoware-map-loader_1.9.0-1 \
                             autoware-msgs/autoware-map-msgs_1.13.0-1 \
                             autoware-core/autoware-map-projection-loader_1.9.0-1 \
                             autoware-core/autoware-marker-utils_1.9.0-1 \
+                    autoware-rviz-plugins/autoware-minimap-overlay-rviz-plugin_0.7.0-1 \
+                    autoware-rviz-plugins/autoware-mission-details-overlay-rviz-plugin_0.7.0-1 \
                             autoware-core/autoware-mission-planner_1.9.0-1 \
                             autoware-core/autoware-motion-utils_1.9.0-1 \
                             autoware-core/autoware-motion-velocity-obstacle-stop-module_1.9.0-1 \
@@ -2719,14 +2826,18 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                             autoware-core/autoware-object-recognition-utils_1.9.0-1 \
                             autoware-core/autoware-objects-of-interest-marker-interface_1.9.0-1 \
                             autoware-core/autoware-osqp-interface_1.9.0-1 \
+                    autoware-rviz-plugins/autoware-overlay-rviz-plugin_0.7.0-1 \
                             autoware-core/autoware-path-generator_1.9.0-1 \
                             autoware-msgs/autoware-perception-msgs_1.13.0-1 \
                             autoware-core/autoware-perception-objects-converter_1.9.0-1 \
+                    autoware-rviz-plugins/autoware-perception-rviz-plugin_0.7.0-1 \
                             autoware-core/autoware-planning-factor-interface_1.9.0-1 \
                             autoware-msgs/autoware-planning-msgs_1.13.0-1 \
+                    autoware-rviz-plugins/autoware-planning-rviz-plugin_0.7.0-1 \
                             autoware-core/autoware-planning-test-manager_1.9.0-1 \
                             autoware-core/autoware-planning-topic-converter_1.9.0-1 \
                             autoware-core/autoware-point-types_1.9.0-1 \
+                    autoware-rviz-plugins/autoware-polar-grid_0.7.0-1 \
                             autoware-core/autoware-pose-initializer_1.9.0-1 \
                             autoware-core/autoware-pyplot_1.9.0-1 \
                             autoware-core/autoware-qos-utils_1.9.0-1 \
@@ -2739,24 +2850,27 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                             autoware-core/autoware-simple-pure-pursuit_1.9.0-1 \
                             autoware-msgs/autoware-simulation-msgs_1.13.0-1 \
                             autoware-core/autoware-stop-filter_1.9.0-1 \
+                    autoware-rviz-plugins/autoware-string-stamped-rviz-plugin_0.7.0-1 \
                             autoware-msgs/autoware-system-msgs_1.13.0-1 \
                             autoware-core/autoware-test-node_1.9.0-1 \
                             autoware-core/autoware-test-utils_1.9.0-1 \
                             autoware-core/autoware-testing_1.9.0-1 \
+                    autoware-rviz-plugins/autoware-topic-text-overlay-rviz-plugin_0.7.0-1 \
                             autoware-core/autoware-trajectory_1.9.0-1 \
                             autoware-core/autoware-twist2accel_1.9.0-1 \
-                           autoware-utils/autoware-utils_1.9.0-1 \
-                           autoware-utils/autoware-utils-debug_1.9.0-1 \
-                           autoware-utils/autoware-utils-diagnostics_1.9.0-1 \
-                           autoware-utils/autoware-utils-geometry_1.9.0-1 \
-                           autoware-utils/autoware-utils-logging_1.9.0-1 \
-                           autoware-utils/autoware-utils-math_1.9.0-1 \
-                           autoware-utils/autoware-utils-pcl_1.9.0-1 \
-                           autoware-utils/autoware-utils-rclcpp_1.9.0-1 \
-                           autoware-utils/autoware-utils-system_1.9.0-1 \
-                           autoware-utils/autoware-utils-tf_1.9.0-1 \
-                           autoware-utils/autoware-utils-uuid_1.9.0-1 \
-                           autoware-utils/autoware-utils-visualization_1.9.0-1 \
+                           autoware-utils/autoware-utils_1.12.0-1 \
+                           autoware-utils/autoware-utils-debug_1.12.0-1 \
+                           autoware-utils/autoware-utils-diagnostics_1.12.0-1 \
+                           autoware-utils/autoware-utils-geometry_1.12.0-1 \
+                           autoware-utils/autoware-utils-launch_1.12.0-1 \
+                           autoware-utils/autoware-utils-logging_1.12.0-1 \
+                           autoware-utils/autoware-utils-math_1.12.0-1 \
+                           autoware-utils/autoware-utils-pcl_1.12.0-1 \
+                           autoware-utils/autoware-utils-rclcpp_1.12.0-1 \
+                           autoware-utils/autoware-utils-system_1.12.0-1 \
+                           autoware-utils/autoware-utils-tf_1.12.0-1 \
+                           autoware-utils/autoware-utils-uuid_1.12.0-1 \
+                           autoware-utils/autoware-utils-visualization_1.12.0-1 \
                             autoware-msgs/autoware-v2x-msgs_1.13.0-1 \
                             autoware-core/autoware-vehicle-info-utils_1.9.0-1 \
                             autoware-msgs/autoware-vehicle-msgs_1.13.0-1 \
@@ -2780,11 +2894,11 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                   bcr-bot/bcr-bot_2.0.0-2 \
                       beckhoff-ads-driver/beckhoff-ads-bringup_1.0.0-1 \
                       beckhoff-ads-driver/beckhoff-ads-hardware-interface_1.0.0-1 \
-                      behaviortree-cpp-v4/behaviortree-cpp_4.11.0-1 \
+                      behaviortree-cpp-v4/behaviortree-cpp_4.11.2-1 \
                       behaviortree-cpp-v3/behaviortree-cpp-v3_3.8.8-1 \
-                                   beluga/beluga_2.1.1-1 \
-                                   beluga/beluga-amcl_2.1.1-1 \
-                                   beluga/beluga-ros_2.1.1-1 \
+                                   beluga/beluga_2.2.0-1 \
+                                   beluga/beluga-amcl_2.2.0-1 \
+                                   beluga/beluga-ros_2.2.0-1 \
                          ros2-controllers/bicycle-steering-controller_4.43.1-1 \
                                    bno055/bno055_0.5.0-3 \
                                 bond-core/bond_4.2.0-1 \
@@ -2795,11 +2909,11 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                       boost-plugin-loader/boost-plugin-loader_0.4.5-1 \
                          boost-sml-vendor/boost-sml-vendor_1.1.13-1 \
                             rosbag2-broll/broll_0.1.0-1 \
-                                    btick/btick_1.0.0-1 \
+                                    btick/btick_1.0.1-1 \
                            rcl-interfaces/builtin-interfaces_2.0.4-1 \
                callback-isolated-executor/callback-isolated-executor_1.0.0-1 \
-                           camera-aravis2/camera-aravis2_1.2.0-1 \
-                           camera-aravis2/camera-aravis2-msgs_1.2.0-1 \
+                           camera-aravis2/camera-aravis2_1.3.0-1 \
+                           camera-aravis2/camera-aravis2-msgs_1.3.0-1 \
                            image-pipeline/camera-calibration_5.0.13-1 \
                              image-common/camera-calibration-parsers_5.1.8-1 \
                              image-common/camera-info-manager_5.1.8-1 \
@@ -2821,6 +2935,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                              ros2-canopen/canopen-ros2-controllers_0.3.4-1 \
                              ros2-canopen/canopen-tests_0.3.4-1 \
                              ros2-canopen/canopen-utils_0.3.4-1 \
+                  cartesian-limit-adapter/cartesian-limit-adapter_0.1.0-1 \
                              cartographer/cartographer_2.0.9004-1 \
                          cartographer-ros/cartographer-ros_2.0.9003-2 \
                          cartographer-ros/cartographer-ros-msgs_2.0.9003-2 \
@@ -2828,6 +2943,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                         cascade-lifecycle/cascade-lifecycle-msgs_2.0.7-1 \
                                catch-ros2/catch-ros2_0.2.2-1 \
                          ros2-controllers/chained-filter-controller_4.43.1-1 \
+                             jsk-3rdparty/chaplus-ros_3.0.2-2 \
                               ros2-cheese/cheese_0.1.1-1 \
                               ros2-cheese/cheese-interfaces_0.1.1-1 \
                                    moveit/chomp-motion-planner_2.12.4-1 \
@@ -2865,30 +2981,30 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                         clearpath-desktop/clearpath-viz_2.9.1-1 \
                           clips-executive/clips-executive_0.1.3-1 \
                              clips-vendor/clips-vendor_6.4.4-1 \
-                                 cloudini/cloudini-lib_1.4.0-1 \
-                                 cloudini/cloudini-ros_1.4.0-1 \
+                                 cloudini/cloudini-lib_1.5.0-1 \
+                                 cloudini/cloudini-ros_1.5.0-1 \
                              cm-executors/cm-executors_0.9.1-1 \
           topic-based-hardware-interfaces/cm-topic-hardware-component_1.2.0-1 \
                                      coal/coal_3.0.3-2 \
                                cob-common/cob-actions_2.8.12-1 \
                                cob-common/cob-msgs_2.8.12-1 \
                                cob-common/cob-srvs_2.8.12-1 \
-                           coin-d4-driver/coin-d4-driver_1.0.1-1 \
+                           coin-d4-driver/coin-d4-driver_1.0.2-1 \
                                     rclgd/colcon-rclgd_3.0.0-1 \
                               color-names/color-names_0.0.3-6 \
                                color-util/color-util_1.0.2-1 \
                         common-interfaces/common-interfaces_5.3.8-1 \
                                   compass/compass-conversions_4.0.1-1 \
                                   compass/compass-interfaces_4.0.1-1 \
-                               fusioncore/compass-msgs_0.5.0-1 \
+                               fusioncore/compass-msgs_0.5.1-1 \
                                     demos/composition_0.33.11-1 \
                            rcl-interfaces/composition-interfaces_2.0.4-1 \
                   image-transport-plugins/compressed-depth-image-transport_4.0.7-1 \
                   image-transport-plugins/compressed-image-transport_4.0.7-1 \
                      connection-inspector/connection-inspector_1.0.1-1 \
                     console-bridge-vendor/console-bridge-vendor_1.7.2-1 \
-                                   nebula/continental-msgs_1.3.1-1 \
-                                   nebula/continental-srvs_1.3.1-1 \
+                                   nebula/continental-msgs_1.6.0-1 \
+                                   nebula/continental-srvs_1.6.0-1 \
                           control-box-rst/control-box-rst_0.0.7-1 \
                              control-msgs/control-msgs_5.11.0-1 \
                           control-toolbox/control-toolbox_4.11.1-1 \
@@ -2902,11 +3018,12 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                crane-plus/crane-plus-examples_3.0.0-1 \
                                crane-plus/crane-plus-gazebo_3.0.0-1 \
                                crane-plus/crane-plus-moveit-config_3.0.0-1 \
-                           cras-ros-utils/cras-bag-tools_4.0.2-1 \
-                           cras-ros-utils/cras-cpp-common_4.0.2-1 \
-                           cras-ros-utils/cras-lint_4.0.2-1 \
+                           cras-ros-utils/cras-bag-tools_4.1.0-1 \
+                           cras-ros-utils/cras-cpp-common_4.1.0-1 \
+                           cras-ros-utils/cras-lint_4.1.0-1 \
                                 cras-msgs/cras-msgs_2.0.1-1 \
-                           cras-ros-utils/cras-topic-tools_4.0.2-1 \
+                           cras-ros-utils/cras-py-common_4.1.0-1 \
+                           cras-ros-utils/cras-topic-tools_4.1.0-1 \
                               crazyswarm2/crazyflie_1.0.7-1 \
                               crazyswarm2/crazyflie-description_1.0.7-1 \
                               crazyswarm2/crazyflie-examples_1.0.7-1 \
@@ -2961,20 +3078,20 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                 depth-obstacle-detect-ros/depth-obstacle-detect-ros-msgs_2.0.0-1 \
                                   depthai/depthai_2.33.0-1 \
                               depthai-ros/depthai-bridge_2.13.0-1 \
-                           depthai-ros-v3/depthai-bridge-v3_3.2.1-1 \
+                           depthai-ros-v3/depthai-bridge-v3_3.5.0-1 \
                               depthai-ros/depthai-descriptions_2.13.0-1 \
-                           depthai-ros-v3/depthai-descriptions-v3_3.2.1-1 \
+                           depthai-ros-v3/depthai-descriptions-v3_3.5.0-1 \
                               depthai-ros/depthai-examples_2.13.0-1 \
-                           depthai-ros-v3/depthai-examples-v3_3.2.1-1 \
+                           depthai-ros-v3/depthai-examples-v3_3.5.0-1 \
                               depthai-ros/depthai-filters_2.13.0-1 \
-                           depthai-ros-v3/depthai-filters-v3_3.2.1-1 \
+                           depthai-ros-v3/depthai-filters-v3_3.5.0-1 \
                               depthai-ros/depthai-ros_2.13.0-1 \
                               depthai-ros/depthai-ros-driver_2.13.0-1 \
-                           depthai-ros-v3/depthai-ros-driver-v3_3.2.1-1 \
+                           depthai-ros-v3/depthai-ros-driver-v3_3.5.0-1 \
                               depthai-ros/depthai-ros-msgs_2.13.0-1 \
-                           depthai-ros-v3/depthai-ros-msgs-v3_3.2.1-1 \
-                           depthai-ros-v3/depthai-ros-v3_3.2.1-1 \
-                               depthai-v3/depthai-v3_3.12.0-1 \
+                           depthai-ros-v3/depthai-ros-msgs-v3_3.5.0-1 \
+                           depthai-ros-v3/depthai-ros-v3_3.5.0-1 \
+                               depthai-v3/depthai-v3_3.13.0-1 \
                   depthimage-to-laserscan/depthimage-to-laserscan_2.5.1-3 \
                        astuff-sensor-msgs/derived-object-msgs_4.0.0-4 \
                                  variants/desktop_0.11.0-1 \
@@ -2994,10 +3111,10 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                             domain-bridge/domain-bridge_0.5.0-5 \
                           ament-cmake-ros/domain-coordinator_0.12.2-1 \
             point-cloud-transport-plugins/draco-point-cloud-transport_4.0.4-1 \
-                                  dbw-ros/ds-dbw_2.4.0-1 \
-                                  dbw-ros/ds-dbw-can_2.4.0-1 \
-                                  dbw-ros/ds-dbw-joystick-demo_2.4.0-1 \
-                                  dbw-ros/ds-dbw-msgs_2.4.0-1 \
+                                  dbw-ros/ds-dbw_2.4.4-1 \
+                                  dbw-ros/ds-dbw-can_2.4.4-1 \
+                                  dbw-ros/ds-dbw-joystick-demo_2.4.4-1 \
+                                  dbw-ros/ds-dbw-msgs_2.4.4-1 \
                          moveit-resources/dual-arm-panda-moveit-config_3.1.0-1 \
                         dual-laser-merger/dual-laser-merger_0.3.1-1 \
                                     demos/dummy-map-server_0.33.11-1 \
@@ -3008,9 +3125,9 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                               navigation2/dwb-msgs_1.3.14-1 \
                               navigation2/dwb-plugins_1.3.14-1 \
                                   octomap/dynamic-edt-3d_1.10.0-4 \
-                               jsk-common/dynamic-tf-publisher_3.0.5-1 \
+                               jsk-common/dynamic-tf-publisher_3.0.6-1 \
                        dynamixel-hardware/dynamixel-hardware_0.5.0-1 \
-             dynamixel-hardware-interface/dynamixel-hardware-interface_1.5.2-1 \
+             dynamixel-hardware-interface/dynamixel-hardware-interface_1.5.5-1 \
                      dynamixel-interfaces/dynamixel-interfaces_1.0.1-1 \
                             dynamixel-sdk/dynamixel-sdk_4.1.0-1 \
                             dynamixel-sdk/dynamixel-sdk-custom-interfaces_4.1.0-1 \
@@ -3018,20 +3135,23 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                       dynamixel-workbench/dynamixel-workbench_2.2.5-1 \
                  dynamixel-workbench-msgs/dynamixel-workbench-msgs_2.1.0-1 \
                       dynamixel-workbench/dynamixel-workbench-toolbox_2.2.5-1 \
-                                  easynav/easynav_0.5.1-1 \
+            dynamic-message-introspection/dynmsg_1.1.0-1 \
+            dynamic-message-introspection/dynmsg-demo_1.1.0-1 \
+            dynamic-message-introspection/dynmsg-msgs_1.1.0-1 \
+                                  easynav/easynav_0.5.2-1 \
                           easynav-plugins/easynav-bonxai-maps-manager_0.5.1-1 \
-                                  easynav/easynav-common_0.5.1-1 \
-                                  easynav/easynav-controller_0.5.1-1 \
-                                  easynav/easynav-core_0.5.1-1 \
+                                  easynav/easynav-common_0.5.2-1 \
+                                  easynav/easynav-controller_0.5.2-1 \
+                                  easynav/easynav-core_0.5.2-1 \
                           easynav-plugins/easynav-costmap-common_0.5.1-1 \
                           easynav-plugins/easynav-costmap-localizer_0.5.1-1 \
                           easynav-plugins/easynav-costmap-maps-manager_0.5.1-1 \
                           easynav-plugins/easynav-costmap-planner_0.5.1-1 \
                           easynav-plugins/easynav-diagnostic-recovery_0.5.1-1 \
                           easynav-plugins/easynav-fusion-localizer_0.5.1-1 \
-                                  easynav/easynav-interfaces_0.5.1-1 \
-                                  easynav/easynav-localizer_0.5.1-1 \
-                                  easynav/easynav-maps-manager_0.5.1-1 \
+                                  easynav/easynav-interfaces_0.5.2-1 \
+                                  easynav/easynav-localizer_0.5.2-1 \
+                                  easynav/easynav-maps-manager_0.5.2-1 \
                           easynav-plugins/easynav-mhamcl-localizer_0.5.1-1 \
                           easynav-plugins/easynav-mpc-controller_0.5.1-1 \
                           easynav-plugins/easynav-mppi-controller_0.5.1-1 \
@@ -3040,7 +3160,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                           easynav-plugins/easynav-navmap-maps-manager_0.5.1-1 \
                           easynav-plugins/easynav-navmap-planner_0.5.1-1 \
                           easynav-plugins/easynav-octomap-maps-manager_0.5.1-1 \
-                                  easynav/easynav-planner_0.5.1-1 \
+                                  easynav/easynav-planner_0.5.2-1 \
                       easynav-playgrounds/easynav-playground-kobuki_0.5.1-1 \
                       easynav-playgrounds/easynav-playground-kobuki-description_0.5.1-1 \
                       easynav-playgrounds/easynav-playground-kobuki-worlds_0.5.1-1 \
@@ -3053,10 +3173,10 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                       easynav-playgrounds/easynav-playground-tiago_0.5.1-1 \
                       easynav-playgrounds/easynav-playground-tiago-description_0.5.1-1 \
                       easynav-playgrounds/easynav-playground-tiago-worlds_0.5.1-1 \
-                                  easynav/easynav-recovery_0.5.1-1 \
+                                  easynav/easynav-recovery_0.5.2-1 \
                           easynav-plugins/easynav-regulated-pp-controller_0.5.1-1 \
                           easynav-plugins/easynav-routes-maps-manager_0.5.1-1 \
-                                  easynav/easynav-sensors_0.5.1-1 \
+                                  easynav/easynav-sensors_0.5.2-1 \
                           easynav-plugins/easynav-serest-controller_0.5.1-1 \
                           easynav-plugins/easynav-simple-common_0.5.1-1 \
                           easynav-plugins/easynav-simple-controller_0.5.1-1 \
@@ -3064,9 +3184,9 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                           easynav-plugins/easynav-simple-maps-manager_0.5.1-1 \
                           easynav-plugins/easynav-simple-planner_0.5.1-1 \
                           easynav-plugins/easynav-simple-recovery_0.5.1-1 \
-                                  easynav/easynav-support-py_0.5.1-1 \
-                                  easynav/easynav-system_0.5.1-1 \
-                                  easynav/easynav-tools_0.5.1-1 \
+                                  easynav/easynav-support-py_0.5.2-1 \
+                                  easynav/easynav-system_0.5.2-1 \
+                                  easynav/easynav-tools_0.5.2-1 \
                           easynav-plugins/easynav-vff-controller_0.5.1-1 \
                                 ecl-tools/ecl-build_1.0.3-5 \
                                  ecl-core/ecl-command-line_1.2.1-5 \
@@ -3094,60 +3214,75 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                  ecl-core/ecl-type-traits_1.2.1-5 \
                                  ecl-core/ecl-utilities_1.2.1-5 \
                          ros2-controllers/effort-controllers_4.43.1-1 \
+                            wato-monorepo/eidos_0.1.0-1 \
+                            wato-monorepo/eidos-msgs_0.1.0-1 \
+                            wato-monorepo/eidos-tools_0.1.0-1 \
+                            wato-monorepo/eidos-transform_0.1.0-1 \
                      eigen-stl-containers/eigen-stl-containers_1.1.0-1 \
                       eigen3-cmake-module/eigen3-cmake-module_0.3.1-1 \
                                   eigenpy/eigenpy_3.13.0-1 \
                                eiquadprog/eiquadprog_1.3.2-1 \
                       elite-cs-series-sdk/elite-cs-series-sdk_1.5.0-1 \
+                             elite-robots/elite-robots_1.2.0-1 \
+                             elite-robots/elite-robots-calibration_1.2.0-1 \
+                             elite-robots/elite-robots-controllers_1.2.0-1 \
+                             elite-robots/elite-robots-dashboard-msgs_1.2.0-1 \
                  elite-robots-description/elite-robots-description_1.1.0-1 \
+                             elite-robots/elite-robots-driver_1.2.0-1 \
+                             elite-robots/elite-robots-moveit-config_1.2.0-1 \
+                             elite-robots/elite-robots-msgs_1.2.0-1 \
+                             jsk-3rdparty/emotion-analyzer_3.0.2-2 \
                           ess-imu-driver2/ess-imu-driver2_2.0.4-1 \
-                        etsi-its-messages/etsi-its-cam-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-cam-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-cam-msgs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-cam-ts-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-cam-ts-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-cam-ts-msgs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-conversion-srvs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-cpm-ts-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-cpm-ts-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-cpm-ts-msgs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-denm-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-denm-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-denm-msgs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-denm-ts-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-denm-ts-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-denm-ts-msgs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-ivim-ts-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-ivim-ts-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-ivim-ts-msgs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-mapem-ts-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-mapem-ts-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-mapem-ts-msgs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-mcm-uulm-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-mcm-uulm-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-mcm-uulm-msgs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-messages_3.5.0-1 \
-                        etsi-its-messages/etsi-its-msgs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-msgs-utils_3.5.0-1 \
-                        etsi-its-messages/etsi-its-primitives-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-rviz-plugins_3.5.0-1 \
-                        etsi-its-messages/etsi-its-spatem-ts-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-spatem-ts-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-spatem-ts-msgs_3.5.0-1 \
-                        etsi-its-messages/etsi-its-vam-ts-coding_3.5.0-1 \
-                        etsi-its-messages/etsi-its-vam-ts-conversion_3.5.0-1 \
-                        etsi-its-messages/etsi-its-vam-ts-msgs_3.5.0-1 \
+                        etsi-its-messages/etsi-its-cam-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-cam-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-cam-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-cam-ts-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-cam-ts-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-cam-ts-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-conversion-srvs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-cpm-ts-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-cpm-ts-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-cpm-ts-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-denm-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-denm-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-denm-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-denm-ts-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-denm-ts-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-denm-ts-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-ivim-ts-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-ivim-ts-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-ivim-ts-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-mapem-ts-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-mapem-ts-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-mapem-ts-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-mcm-uulm-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-mcm-uulm-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-mcm-uulm-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-messages_3.6.0-1 \
+                        etsi-its-messages/etsi-its-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-msgs-utils_3.6.0-1 \
+                        etsi-its-messages/etsi-its-primitives-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-rtcmem-ts-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-rtcmem-ts-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-rtcmem-ts-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-rviz-plugins_3.6.0-1 \
+                        etsi-its-messages/etsi-its-spatem-ts-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-spatem-ts-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-spatem-ts-msgs_3.6.0-1 \
+                        etsi-its-messages/etsi-its-vam-ts-coding_3.6.0-1 \
+                        etsi-its-messages/etsi-its-vam-ts-conversion_3.6.0-1 \
+                        etsi-its-messages/etsi-its-vam-ts-msgs_3.6.0-1 \
                       event-camera-codecs/event-camera-codecs_3.0.0-1 \
-                        event-camera-msgs/event-camera-msgs_2.0.1-1 \
+                        event-camera-msgs/event-camera-msgs_2.0.2-1 \
                           event-camera-py/event-camera-py_3.0.0-1 \
-                    event-camera-renderer/event-camera-renderer_3.0.0-1 \
-                       event-camera-tools/event-camera-tools_3.1.4-1 \
+                    event-camera-renderer/event-camera-renderer_3.0.1-1 \
+                       event-camera-tools/event-camera-tools_3.1.6-1 \
          event-image-reconstruction-fibar/event-image-reconstruction-fibar_3.0.3-1 \
-                       ros2-eventdispatch/eventdispatch-python_0.2.32-1 \
-                       ros2-eventdispatch/eventdispatch-ros2_0.2.32-1 \
-                       ros2-eventdispatch/eventdispatch-ros2-interfaces_0.2.32-1 \
+                       ros2-eventdispatch/eventdispatch-python_0.3.2-1 \
+                       ros2-eventdispatch/eventdispatch-ros2_0.3.2-1 \
+                       ros2-eventdispatch/eventdispatch-ros2-interfaces_0.3.2-1 \
                       ewellix-lift-common/ewellix-description_0.2.1-2 \
                       ewellix-lift-common/ewellix-interfaces_0.2.1-2 \
                       ewellix-lift-common/ewellix-lift-common_0.2.1-2 \
@@ -3155,6 +3290,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                       ewellix-lift-common/ewellix-sim_0.2.1-2 \
                       ewellix-lift-common/ewellix-viz_0.2.1-2 \
                        example-interfaces/example-interfaces_0.12.1-1 \
+               example-robot-descriptions/example-robot-descriptions_7.0.0-1 \
                                  examples/examples-rclcpp-async-client_0.19.7-1 \
                                  examples/examples-rclcpp-cbg-executor_0.19.7-1 \
                                  examples/examples-rclcpp-minimal-action-client_0.19.7-1 \
@@ -3180,14 +3316,14 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                     smach/executive-smach_3.0.3-3 \
                             fadecandy-ros/fadecandy-driver_1.0.2-2 \
                             fadecandy-ros/fadecandy-msgs_1.0.2-2 \
-                                  fastcdr/fastcdr_2.2.8-1 \
-                                 fastrtps/fastrtps_2.14.7-1 \
+                                  fastcdr/fastcdr_2.2.9-1 \
+                                 fastrtps/fastrtps_2.14.8-1 \
               rosidl-typesupport-fastrtps/fastrtps-cmake-module_3.6.4-1 \
                       feetech-ros2-driver/feetech-ros2-driver_0.2.2-1 \
-                   ffmpeg-encoder-decoder/ffmpeg-encoder-decoder_3.0.1-1 \
-                   ffmpeg-image-transport/ffmpeg-image-transport_3.0.5-2 \
+                   ffmpeg-encoder-decoder/ffmpeg-encoder-decoder_3.0.2-1 \
+                   ffmpeg-image-transport/ffmpeg-image-transport_3.0.6-1 \
               ffmpeg-image-transport-msgs/ffmpeg-image-transport-msgs_1.3.0-1 \
-             ffmpeg-image-transport-tools/ffmpeg-image-transport-tools_3.0.1-1 \
+             ffmpeg-image-transport-tools/ffmpeg-image-transport-tools_3.0.2-1 \
                                 fibar-lib/fibar-lib_1.0.2-1 \
                              fields2cover/fields2cover_2.1.1-1 \
                                   filters/filters_2.2.2-1 \
@@ -3216,9 +3352,9 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                          ros2-controllers/force-torque-sensor-broadcaster_4.43.1-1 \
                          ros2-controllers/forward-command-controller_4.43.1-1 \
                  four-wheel-steering-msgs/four-wheel-steering-msgs_2.0.1-6 \
-                             foxglove-sdk/foxglove-bridge_3.6.3-1 \
-      foxglove-compressed-video-transport/foxglove-compressed-video-transport_3.0.3-1 \
-                             foxglove-sdk/foxglove-msgs_3.6.3-1 \
+                             foxglove-sdk/foxglove-bridge_3.7.1-1 \
+      foxglove-compressed-video-transport/foxglove-compressed-video-transport_3.0.4-1 \
+                             foxglove-sdk/foxglove-msgs_3.7.1-1 \
                       foxglove-sdk-vendor/foxglove-sdk-vendor_0.3.0-1 \
                              frame-editor/frame-editor_2.0.2-5 \
                   inverse-dynamics-solver/franka-inria-inverse-dynamics-solver_2.0.3-1 \
@@ -3238,19 +3374,21 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                      fuse/fuse-tutorials_1.1.6-1 \
                                      fuse/fuse-variables_1.1.6-1 \
                                      fuse/fuse-viz_1.1.6-1 \
-                               fusioncore/fusioncore-core_0.5.0-1 \
-                               fusioncore/fusioncore-datasets_0.5.0-1 \
-                               fusioncore/fusioncore-gazebo_0.5.0-1 \
-                               fusioncore/fusioncore-ros_0.5.0-1 \
-                               fusioncore/fusioncore-ublox_0.5.0-1 \
+                               fusioncore/fusioncore-core_0.5.1-1 \
+                               fusioncore/fusioncore-datasets_0.5.1-1 \
+                               fusioncore/fusioncore-gazebo_0.5.1-1 \
+                               fusioncore/fusioncore-ros_0.5.1-1 \
+                               fusioncore/fusioncore-ublox_0.5.1-1 \
+                              unitree-ros/g1-description_0.1.0-1 \
                       game-controller-spl/game-controller-spl_4.1.0-1 \
                       game-controller-spl/game-controller-spl-interfaces_4.1.0-1 \
                           gazebo-ros-pkgs/gazebo-msgs_3.8.0-1 \
                       game-controller-spl/gc-spl_4.1.0-1 \
                       game-controller-spl/gc-spl-2022_4.1.0-1 \
                       game-controller-spl/gc-spl-interfaces_4.1.0-1 \
-               generate-parameter-library/generate-parameter-library_0.7.7-1 \
-               generate-parameter-library/generate-parameter-library-py_0.7.7-1 \
+                             jsk-3rdparty/gdrive-ros_3.0.2-2 \
+               generate-parameter-library/generate-parameter-library_0.7.8-1 \
+               generate-parameter-library/generate-parameter-library-py_0.7.8-1 \
                           geographic-info/geodesy_1.0.6-2 \
                           geographic-info/geographic-info_1.0.6-2 \
                           geographic-info/geographic-msgs_1.0.6-2 \
@@ -3260,12 +3398,13 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                 geometry2/geometry2_0.36.23-1 \
                                googletest/gmock-vendor_1.14.9000-2 \
                   google-benchmark-vendor/google-benchmark-vendor_0.5.1-1 \
+                             jsk-3rdparty/google-chat-ros_3.0.2-2 \
                          ros2-controllers/gpio-controllers_4.43.1-1 \
-                                  gps-umd/gps-msgs_3.1.1-1 \
+                                  gps-umd/gps-msgs_4.1.0-1 \
                          ros2-controllers/gps-sensor-broadcaster_4.43.1-1 \
-                                  gps-umd/gps-tools_3.1.1-1 \
-                                  gps-umd/gps-umd_3.1.1-1 \
-                                  gps-umd/gpsd-client_3.1.1-1 \
+                                  gps-umd/gps-tools_4.1.0-1 \
+                                  gps-umd/gps-umd_4.1.0-1 \
+                                  gps-umd/gpsd-client_4.1.0-1 \
                                graph-msgs/graph-msgs_0.2.1-1 \
                     grasp-synergy-adapter/grasp-synergy-adapter_0.1.0-1 \
                             grasping-msgs/grasping-msgs_0.5.0-1 \
@@ -3295,11 +3434,12 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                     gtsam/gtsam_4.2.0-4 \
                         gtsam2mrpt-serial/gtsam2mrpt-serial_0.4.0-1 \
                              rmw-gurumdds/gurumdds-cmake-module_5.0.0-2 \
-                          gz-cmake-vendor/gz-cmake-vendor_0.0.12-1 \
+                          gz-cmake-vendor/gz-cmake-vendor_0.0.13-1 \
                          gz-common-vendor/gz-common-vendor_0.0.10-1 \
                         gz-dartsim-vendor/gz-dartsim-vendor_0.0.3-1 \
+                    gz-ecm-battery-plugin/gz-ecm-battery-plugin_1.4.0-1 \
                      gz-fuel-tools-vendor/gz-fuel-tools-vendor_0.0.6-1 \
-                            gz-gui-vendor/gz-gui-vendor_0.0.5-1 \
+                            gz-gui-vendor/gz-gui-vendor_0.0.6-1 \
                          gz-launch-vendor/gz-launch-vendor_0.0.6-1 \
                            gz-math-vendor/gz-math-vendor_0.0.11-1 \
                            gz-msgs-vendor/gz-msgs-vendor_0.0.8-1 \
@@ -3309,10 +3449,10 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                       gz-rendering-vendor/gz-rendering-vendor_0.0.8-1 \
                           gz-ros2-control/gz-ros2-control_1.2.20-1 \
                           gz-ros2-control/gz-ros2-control-demos_1.2.20-1 \
-                        gz-sensors-vendor/gz-sensors-vendor_0.0.7-1 \
-                            gz-sim-vendor/gz-sim-vendor_0.0.13-1 \
+                        gz-sensors-vendor/gz-sensors-vendor_0.0.8-1 \
+                            gz-sim-vendor/gz-sim-vendor_0.0.14-1 \
                           gz-tools-vendor/gz-tools-vendor_0.0.8-1 \
-                      gz-transport-vendor/gz-transport-vendor_0.0.9-1 \
+                      gz-transport-vendor/gz-transport-vendor_0.0.11-1 \
                           gz-utils-vendor/gz-utils-vendor_0.0.5-1 \
                              ros2-control/hardware-interface_4.50.0-1 \
                              ros2-control/hardware-interface-testing_4.50.0-1 \
@@ -3321,7 +3461,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                  heaphook/heaphook_0.1.1-3 \
                              hebi-cpp-api/hebi-cpp-api_3.16.0-1 \
           hitch-estimation-apriltag-array/hitch-estimation-apriltag-array_0.0.2-1 \
-                      hls-lfcd-lds-driver/hls-lfcd-lds-driver_2.1.1-1 \
+                      hls-lfcd-lds-driver/hls-lfcd-lds-driver_2.1.2-1 \
                                   hpp-fcl/hpp-fcl_2.4.5-1 \
                                       hri/hri_2.9.0-1 \
                          hri-actions-msgs/hri-actions-msgs_2.5.0-1 \
@@ -3339,6 +3479,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                   iceoryx/iceoryx-introspection_2.0.6-1 \
                                   iceoryx/iceoryx-posh_2.0.6-1 \
                                ifm3d-core/ifm3d-core_0.18.0-10 \
+                      igo-nav2-controller/igo-nav2-controller_0.1.0-1 \
                              image-common/image-common_5.1.8-1 \
                             vision-opencv/image-geometry_4.1.0-1 \
                            image-pipeline/image-pipeline_5.0.13-1 \
@@ -3349,7 +3490,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                              image-common/image-transport_5.1.8-1 \
                   image-transport-plugins/image-transport-plugins_4.0.7-1 \
                            image-pipeline/image-view_5.0.13-1 \
-                               jsk-common/image-view2_3.0.5-1 \
+                               jsk-common/image-view2_3.0.6-1 \
                                 imu-tools/imu-complementary-filter_2.1.6-1 \
                                 imu-tools/imu-filter-madgwick_2.1.6-1 \
                              imu-pipeline/imu-pipeline_0.5.2-1 \
@@ -3357,6 +3498,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                          ros2-controllers/imu-sensor-broadcaster_4.43.1-1 \
                                 imu-tools/imu-tools_2.1.6-1 \
                              imu-pipeline/imu-transformer_0.5.2-1 \
+                             jsk-3rdparty/influxdb-store_3.0.2-2 \
                               insight-gui/insight-gui_0.1.3-1 \
                               rmw-int2dds/int2dds-ffi-vendor_1.0.1-1 \
           interactive-marker-twist-server/interactive-marker-twist-server_2.1.1-1 \
@@ -3390,27 +3532,35 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                          joystick-drivers/joy-linux_3.3.0-3 \
                              teleop-tools/joy-teleop_2.1.0-1 \
                                joy-tester/joy-tester_0.0.2-4 \
-                         jrl-cmakemodules/jrl-cmakemodules_2.3.0-1 \
-                               jsk-common/jsk-common_3.0.5-1 \
+                         jrl-cmakemodules/jrl-cmakemodules_2.5.0-1 \
+                               jsk-common/jsk-common_3.0.6-1 \
                           jsk-common-msgs/jsk-common-msgs_5.0.2-1 \
-                               jsk-common/jsk-data_3.0.5-1 \
+                               jsk-common/jsk-data_3.0.6-1 \
                           jsk-common-msgs/jsk-footstep-msgs_5.0.2-1 \
                           jsk-common-msgs/jsk-gui-msgs_5.0.2-1 \
                           jsk-common-msgs/jsk-hark-msgs_5.0.2-1 \
-                               jsk-common/jsk-ros1-ros2-compat_3.0.5-1 \
-                               jsk-common/jsk-rosbag-tools_3.0.5-1 \
-                               jsk-common/jsk-tools_3.0.5-1 \
-                               jsk-common/jsk-topic-tools_3.0.5-1 \
+                        jsk-visualization/jsk-interactive-marker_3.0.2-1 \
+                             jsk-3rdparty/jsk-power-switching-tools_3.0.2-2 \
+                          jsk-recognition/jsk-recognition-msgs_2.0.1-1 \
+                          jsk-recognition/jsk-recognition-utils_2.0.1-1 \
+                               jsk-common/jsk-ros1-ros2-compat_3.0.6-1 \
+                               jsk-common/jsk-rosbag-tools_3.0.6-1 \
+                        jsk-visualization/jsk-rqt-plugins_3.0.2-1 \
+                        jsk-visualization/jsk-rviz-plugins_3.0.2-1 \
+                               jsk-common/jsk-tools_3.0.6-1 \
+                               jsk-common/jsk-topic-tools_3.0.6-1 \
+                        jsk-visualization/jsk-visualization_3.0.2-1 \
                                    kairos/kairos_1.0.6-1 \
                        astuff-sensor-msgs/kartech-linear-actuator-msgs_4.0.0-4 \
+                 kddockwidgets-qt6-vendor/kddockwidgets-qt6-vendor_2.5.1-1 \
                   inverse-dynamics-solver/kdl-inverse-dynamics-solver_2.0.3-1 \
                                kdl-parser/kdl-parser_2.11.0-3 \
                              teleop-tools/key-teleop_2.1.0-1 \
                          keyboard-handler/keyboard-handler_0.3.2-1 \
                       kinematic-pose-msgs/kinematic-pose-msgs_1.0.0-1 \
-                     kinematics-interface/kinematics-interface_1.7.2-2 \
-                     kinematics-interface/kinematics-interface-kdl_1.7.2-2 \
-                     kinematics-interface/kinematics-interface-pinocchio_1.7.2-2 \
+                     kinematics-interface/kinematics-interface_1.7.3-1 \
+                     kinematics-interface/kinematics-interface-kdl_1.7.3-1 \
+                     kinematics-interface/kinematics-interface-pinocchio_1.7.3-1 \
                               ros2-kortex/kinova-gen3-6dof-robotiq-2f-85-moveit-config_0.2.6-1 \
                               ros2-kortex/kinova-gen3-7dof-robotiq-2f-85-moveit-config_0.2.6-1 \
                               ros2-kortex/kinova-gen3-lite-moveit-config_0.2.6-1 \
@@ -3479,7 +3629,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                launch-ros/launch-testing-ros_0.26.13-1 \
                                    launch/launch-xml_3.4.13-1 \
                                    launch/launch-yaml_3.4.13-1 \
-                              ld08-driver/ld08-driver_1.1.4-1 \
+                              ld08-driver/ld08-driver_1.1.5-1 \
                              ros2-canopen/lely-core-libraries_0.3.4-1 \
                                leo-common/leo_3.2.0-1 \
                                 leo-robot/leo-bringup_2.6.1-1 \
@@ -3502,17 +3652,18 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                     lgdxrobot2-rplidar-c1/lgdx-rplidar-c1_1.0.0-1 \
                                lgsvl-msgs/lgsvl-msgs_0.0.4-5 \
                           libbno055-linux/libbno055-linux_1.9.0-1 \
-                           libcaer-driver/libcaer-driver_1.5.6-1 \
+                           libcaer-driver/libcaer-driver_1.5.7-1 \
                            libcaer-vendor/libcaer-vendor_2.0.0-1 \
                                 libcamera/libcamera_0.8.0-1 \
                        resource-retriever/libcurl-vendor_3.4.4-1 \
                                    libg2o/libg2o_2020.5.29-6 \
                                   rosbag2/liblz4-vendor_0.26.11-1 \
-                                   mavros/libmavconn_2.16.0-1 \
+                                   mavros/libmavconn_2.18.0-1 \
+                                 miti-sdk/libmiti_0.1.4-1 \
                                   libnabo/libnabo_1.1.1-2 \
                          phidgets-drivers/libphidget22_2.4.0-1 \
                           libpointmatcher/libpointmatcher_1.4.2-1 \
-                            librealsense2/librealsense2_2.59.1-1 \
+                            librealsense2/librealsense2_2.59.2-1 \
                   libstatistics-collector/libstatistics-collector_1.7.4-1 \
                            libyaml-vendor/libyaml-vendor_1.6.4-2 \
                                     demos/lifecycle_0.33.11-1 \
@@ -3529,10 +3680,10 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                  log-view/log-view_0.4.0-1 \
                                     demos/logging-demo_0.33.11-1 \
                      husarion-controllers/low-pass-filter_0.1.0-1 \
-                             ros2-tracing/lttngpy_8.2.6-1 \
+                             ros2-tracing/lttngpy_8.2.7-1 \
                                      lusb/lusb_2.0.3-1 \
                                      lvr2/lvr2_26.0.0-1 \
-                               magic-enum/magic-enum_0.9.8-1 \
+                               magic-enum/magic-enum_0.9.8-2 \
                                   compass/magnetic-model_4.0.1-1 \
                          ros2-controllers/magnetometer-broadcaster_4.43.1-1 \
                                   compass/magnetometer-compass_4.0.1-1 \
@@ -3544,9 +3695,9 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                     mapoi/mapoi-server_0.6.0-1 \
                                     mapoi/mapoi-turtlebot3-example_0.6.0-1 \
                                     mapoi/mapoi-webui_0.6.0-1 \
-                                   mapviz/mapviz_4.2.0-2 \
-                                   mapviz/mapviz-interfaces_4.2.0-2 \
-                                   mapviz/mapviz-plugins_4.2.0-2 \
+                                   mapviz/mapviz_4.3.0-1 \
+                                   mapviz/mapviz-interfaces_4.3.0-1 \
+                                   mapviz/mapviz-plugins_4.3.0-1 \
                               marine-msgs/marine-acoustic-msgs_2.1.0-2 \
                               marine-msgs/marine-sensor-msgs_2.1.0-2 \
                               marker-msgs/marker-msgs_0.0.8-1 \
@@ -3559,11 +3710,12 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                            marti-messages/marti-sensor-msgs_1.6.1-1 \
                            marti-messages/marti-status-msgs_1.6.1-1 \
                            marti-messages/marti-visualization-msgs_1.6.1-1 \
-                                  mavlink/mavlink_2026.9.9-1 \
-                                   mavros/mavros_2.16.0-1 \
-                                   mavros/mavros-examples_2.16.0-1 \
-                                   mavros/mavros-extras_2.16.0-1 \
-                                   mavros/mavros-msgs_2.16.0-1 \
+                                  mavlink/mavlink_2026.12.12-1 \
+                                   mavros/mavros_2.18.0-1 \
+                                   mavros/mavros-examples_2.18.0-1 \
+                                   mavros/mavros-extras_2.18.0-1 \
+                                   mavros/mavros-msgs_2.18.0-1 \
+                                   mavros/mavros-px4-events_2.18.0-1 \
                            move-base-flex/mbf-abstract-core_1.2.1-1 \
                            move-base-flex/mbf-abstract-nav_1.2.1-1 \
                            move-base-flex/mbf-msgs_1.2.1-1 \
@@ -3572,6 +3724,8 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                            move-base-flex/mbf-test-utility_1.2.1-1 \
                            move-base-flex/mbf-utility_1.2.1-1 \
                                   rosbag2/mcap-vendor_0.26.11-1 \
+                              mcp-cpp-sdk/mcp-cpp-sdk_0.5.0-1 \
+                                 mcp-ros2/mcp-ros2_0.1.1-1 \
                          ros2-controllers/mecanum-drive-controller_4.43.1-1 \
                              menge-vendor/menge-vendor_1.2.1-1 \
                           message-filters/message-filters_4.11.18-1 \
@@ -3580,52 +3734,67 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                     micro-ros-diagnostics/micro-ros-diagnostic-bridge_0.3.0-6 \
                     micro-ros-diagnostics/micro-ros-diagnostic-msgs_0.3.0-6 \
                            micro-ros-msgs/micro-ros-msgs_1.0.0-5 \
-                     microstrain-inertial/microstrain-inertial-description_4.10.0-2 \
-                     microstrain-inertial/microstrain-inertial-driver_4.10.0-2 \
-                     microstrain-inertial/microstrain-inertial-examples_4.10.0-2 \
-                     microstrain-inertial/microstrain-inertial-msgs_4.10.0-2 \
-                     microstrain-inertial/microstrain-inertial-rqt_4.10.0-2 \
+                     microstrain-inertial/microstrain-inertial-description_4.10.1-1 \
+                     microstrain-inertial/microstrain-inertial-driver_4.10.1-1 \
+                     microstrain-inertial/microstrain-inertial-examples_4.10.1-1 \
+                     microstrain-inertial/microstrain-inertial-msgs_4.10.1-1 \
+                     microstrain-inertial/microstrain-inertial-rqt_4.10.1-1 \
                             mimick-vendor/mimick-vendor_0.6.3-1 \
+                                 miti-sdk/miti-bridge_0.1.4-1 \
                    mobile-robot-simulator/mobile-robot-simulator_2.0.1-1 \
                        astuff-sensor-msgs/mobileye-560-660-msgs_4.0.0-4 \
                           mocap-optitrack/mocap-optitrack_1.0.1-1 \
+                                 mocap4r2/mocap4r2-control_2.0.0-1 \
+                                 mocap4r2/mocap4r2-gt-tools_2.0.0-1 \
+                        mocap4ros2-gazebo/mocap4r2-gz-demos_2.0.1-1 \
+                        mocap4ros2-gazebo/mocap4r2-gz-plugin_2.0.1-1 \
+                      mocap4r2-interfaces/mocap4r2-interfaces_2.0.0-1 \
+                                 mocap4r2/mocap4r2-marker-viz_2.0.0-1 \
+                                 mocap4r2/mocap4r2-motion-tools_2.0.0-1 \
                             mocap4r2-msgs/mocap4r2-msgs_0.1.0-1 \
-                                     mola/mola_3.4.0-1 \
+                     mocap4ros2-optitrack/mocap4r2-optitrack-driver_2.0.0-1 \
+                      mocap4ros2-qualisys/mocap4r2-qualisys-driver_2.0.0-1 \
+                                 mocap4r2/mocap4r2-robot-gt_2.0.0-1 \
+                                 mocap4r2/mocap4r2-sim-driver_2.0.0-1 \
+                                 mocap4r2/mocap4r2-tools_2.0.0-1 \
+                         mocap4ros2-vicon/mocap4r2-vicon-driver_2.0.0-1 \
+                                     mola/mola_3.8.0-1 \
                    mola-academic-datasets/mola-academic-datasets_3.1.1-1 \
-                                     mola/mola-bridge-ros2_3.4.0-1 \
-                              mola-common/mola-common_0.6.1-1 \
-                                     mola/mola-demos_3.4.0-1 \
-                    mola-state-estimation/mola-georeferencing_3.2.0-1 \
+                                     mola/mola-bridge-ros2_3.8.0-1 \
+                              mola-common/mola-common_0.7.1-1 \
+                                     mola/mola-demos_3.8.0-1 \
+                    mola-state-estimation/mola-georeferencing_3.6.0-1 \
                      mola-gnss-to-markers/mola-gnss-to-markers_0.2.0-1 \
-                    mola-state-estimation/mola-gtsam-factors_3.2.0-1 \
-                  mola-imu-preintegration/mola-imu-preintegration_3.0.1-1 \
+                    mola-state-estimation/mola-gtsam-factors_3.6.0-1 \
+                  mola-imu-preintegration/mola-imu-preintegration_3.1.0-1 \
                    mola-academic-datasets/mola-input-euroc-dataset_3.1.1-1 \
                    mola-academic-datasets/mola-input-kitti-dataset_3.1.1-1 \
                    mola-academic-datasets/mola-input-kitti360-dataset_3.1.1-1 \
-                                     mola/mola-input-lidar-bin-dataset_3.4.0-1 \
+                                     mola/mola-input-lidar-bin-dataset_3.8.0-1 \
                    mola-academic-datasets/mola-input-mulran-dataset_3.1.1-1 \
-                        mola-input-ouster/mola-input-ouster_0.2.0-1 \
+                        mola-input-ouster/mola-input-ouster_0.2.1-1 \
                    mola-academic-datasets/mola-input-paris-luco-dataset_3.1.1-1 \
-                                     mola/mola-input-rawlog_3.4.0-1 \
-                       mola-input-rosbag1/mola-input-rosbag1_0.5.1-1 \
-                                     mola/mola-input-rosbag2_3.4.0-1 \
-                                     mola/mola-input-video_3.4.0-1 \
-                                     mola/mola-kernel_3.4.0-1 \
-                                     mola/mola-launcher_3.4.0-1 \
-                      mola-lidar-odometry/mola-lidar-odometry_3.4.0-1 \
-                                     mola/mola-metric-maps_3.4.0-1 \
-                                     mola/mola-msgs_3.4.0-1 \
-                                     mola/mola-pose-list_3.4.0-1 \
-                                     mola/mola-relocalization_3.4.0-1 \
-                     mola-sm-loop-closure/mola-sm-loop-closure_1.3.1-1 \
-                    mola-state-estimation/mola-state-estimation_3.2.0-1 \
-                    mola-state-estimation/mola-state-estimation-simple_3.2.0-1 \
-                    mola-state-estimation/mola-state-estimation-smoother_3.2.0-1 \
-                       mola-test-datasets/mola-test-datasets_0.6.0-1 \
-                                     mola/mola-traj-tools_3.4.0-1 \
-                                     mola/mola-viz_3.4.0-1 \
-                                     mola/mola-viz-imgui_3.4.0-1 \
-                                     mola/mola-yaml_3.4.0-1 \
+                                     mola/mola-input-rawlog_3.8.0-1 \
+                       mola-input-rosbag1/mola-input-rosbag1_0.7.0-1 \
+                                     mola/mola-input-rosbag2_3.8.0-1 \
+                                     mola/mola-input-video_3.8.0-1 \
+                                     mola/mola-kernel_3.8.0-1 \
+                                     mola/mola-launcher_3.8.0-1 \
+                      mola-lidar-odometry/mola-lidar-odometry_3.8.0-1 \
+                              mola-mapper/mola-mapper_0.3.0-1 \
+                                     mola/mola-metric-maps_3.8.0-1 \
+                                     mola/mola-msgs_3.8.0-1 \
+                                     mola/mola-pose-list_3.8.0-1 \
+                                     mola/mola-relocalization_3.8.0-1 \
+                     mola-sm-loop-closure/mola-sm-loop-closure_1.5.2-1 \
+                    mola-state-estimation/mola-state-estimation_3.6.0-1 \
+                    mola-state-estimation/mola-state-estimation-simple_3.6.0-1 \
+                    mola-state-estimation/mola-state-estimation-smoother_3.6.0-1 \
+                       mola-test-datasets/mola-test-datasets_0.7.0-1 \
+                                     mola/mola-traj-tools_3.8.0-1 \
+                                     mola/mola-viz_3.8.0-1 \
+                                     mola/mola-viz-imgui_3.8.0-1 \
+                                     mola/mola-yaml_3.8.0-1 \
                   motion-capture-tracking/motion-capture-tracking_1.0.9-1 \
                   motion-capture-tracking/motion-capture-tracking-interfaces_1.0.9-1 \
                          ros2-controllers/motion-primitives-controllers_4.43.1-1 \
@@ -3683,36 +3852,36 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                   moveit-task-constructor/moveit-task-constructor-visualization_0.1.8-1 \
                       moveit-visual-tools/moveit-visual-tools_4.2.0-1 \
                           mp-units-vendor/mp-units-vendor_2.5.0-2 \
-                                 mp2p-icp/mp2p-icp_3.1.0-1 \
-                                 mp2p-icp/mp2p-icp-core_3.1.0-1 \
-                                 mp2p-icp/mp2p-icp-viz_3.1.0-1 \
+                                 mp2p-icp/mp2p-icp_3.4.0-1 \
+                                 mp2p-icp/mp2p-icp-core_3.4.0-1 \
+                                 mp2p-icp/mp2p-icp-viz_3.4.0-1 \
                               mqtt-client/mqtt-client_2.5.2-1 \
                               mqtt-client/mqtt-client-interfaces_2.5.2-1 \
                                  mrpt-ros/mrpt-apps_2.15.21-1 \
-                                    mrpt3/mrpt-apps-cli_3.6.2-1 \
-                                    mrpt3/mrpt-apps-gui_3.6.2-1 \
-                                    mrpt3/mrpt-bayes_3.6.2-1 \
-                                    mrpt3/mrpt-common_3.6.2-1 \
-                                    mrpt3/mrpt-comms_3.6.2-1 \
-                                    mrpt3/mrpt-config_3.6.2-1 \
-                                    mrpt3/mrpt-containers_3.6.2-1 \
-                                    mrpt3/mrpt-core_3.6.2-1 \
-                                    mrpt3/mrpt-data_3.6.2-1 \
-                                    mrpt3/mrpt-examples-cpp_3.6.2-1 \
-                                    mrpt3/mrpt-expr_3.6.2-1 \
-                             mrpt-sensors/mrpt-generic-sensor_0.4.1-1 \
-                                    mrpt3/mrpt-graphs_3.6.2-1 \
-                                    mrpt3/mrpt-graphslam_3.6.2-1 \
-                                    mrpt3/mrpt-gui_3.6.2-1 \
-                                    mrpt3/mrpt-hwdrivers_3.6.2-1 \
-                                    mrpt3/mrpt-img_3.6.2-1 \
-                                    mrpt3/mrpt-imgui_3.6.2-1 \
-                                    mrpt3/mrpt-imgui-vendor_3.6.2-1 \
-                                    mrpt3/mrpt-io_3.6.2-1 \
-                                    mrpt3/mrpt-kinematics_3.6.2-1 \
+                                    mrpt3/mrpt-apps-cli_3.8.1-1 \
+                                    mrpt3/mrpt-apps-gui_3.8.1-1 \
+                                    mrpt3/mrpt-bayes_3.8.1-1 \
+                                    mrpt3/mrpt-common_3.8.1-1 \
+                                    mrpt3/mrpt-comms_3.8.1-1 \
+                                    mrpt3/mrpt-config_3.8.1-1 \
+                                    mrpt3/mrpt-containers_3.8.1-1 \
+                                    mrpt3/mrpt-core_3.8.1-1 \
+                                    mrpt3/mrpt-data_3.8.1-1 \
+                                    mrpt3/mrpt-examples-cpp_3.8.1-1 \
+                                    mrpt3/mrpt-expr_3.8.1-1 \
+                             mrpt-sensors/mrpt-generic-sensor_0.5.0-1 \
+                                    mrpt3/mrpt-graphs_3.8.1-1 \
+                                    mrpt3/mrpt-graphslam_3.8.1-1 \
+                                    mrpt3/mrpt-gui_3.8.1-1 \
+                                    mrpt3/mrpt-hwdrivers_3.8.1-1 \
+                                    mrpt3/mrpt-img_3.8.1-1 \
+                                    mrpt3/mrpt-imgui_3.8.1-1 \
+                                    mrpt3/mrpt-imgui-vendor_3.8.1-1 \
+                                    mrpt3/mrpt-io_3.8.1-1 \
+                                    mrpt3/mrpt-kinematics_3.8.1-1 \
                                  mrpt-ros/mrpt-libapps_2.15.21-1 \
-                                    mrpt3/mrpt-libapps-cli_3.6.2-1 \
-                                    mrpt3/mrpt-libapps-gui_3.6.2-1 \
+                                    mrpt3/mrpt-libapps-cli_3.8.1-1 \
+                                    mrpt3/mrpt-libapps-gui_3.8.1-1 \
                                  mrpt-ros/mrpt-libbase_2.15.21-1 \
                                  mrpt-ros/mrpt-libgui_2.15.21-1 \
                                  mrpt-ros/mrpt-libhwdrivers_2.15.21-1 \
@@ -3722,57 +3891,57 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                  mrpt-ros/mrpt-libobs_2.15.21-1 \
                                  mrpt-ros/mrpt-libopengl_2.15.21-1 \
                                  mrpt-ros/mrpt-libposes_2.15.21-1 \
-                          mrpt-ros-bridge/mrpt-libros-bridge_4.1.0-1 \
+                          mrpt-ros-bridge/mrpt-libros-bridge_4.3.0-1 \
                                  mrpt-ros/mrpt-libslam_2.15.21-1 \
                                  mrpt-ros/mrpt-libtclap_2.15.21-1 \
-                          mrpt-navigation/mrpt-map-server_2.8.0-1 \
-                                    mrpt3/mrpt-maps_3.6.2-1 \
-                                    mrpt3/mrpt-math_3.6.2-1 \
+                          mrpt-navigation/mrpt-map-server_2.10.0-1 \
+                                    mrpt3/mrpt-maps_3.8.1-1 \
+                                    mrpt3/mrpt-math_3.8.1-1 \
                                 mrpt-msgs/mrpt-msgs_0.6.0-1 \
-                          mrpt-navigation/mrpt-msgs-bridge_2.8.0-1 \
-                                    mrpt3/mrpt-nav_3.6.2-1 \
-                          mrpt-navigation/mrpt-nav-interfaces_2.8.0-1 \
-                          mrpt-navigation/mrpt-navigation_2.8.0-1 \
-                                    mrpt3/mrpt-obs_3.6.2-1 \
-                                    mrpt3/mrpt-opengl_3.6.2-1 \
+                          mrpt-navigation/mrpt-msgs-bridge_2.10.0-1 \
+                                    mrpt3/mrpt-nav_3.8.1-1 \
+                          mrpt-navigation/mrpt-nav-interfaces_2.10.0-1 \
+                          mrpt-navigation/mrpt-navigation_2.10.0-1 \
+                                    mrpt3/mrpt-obs_3.8.1-1 \
+                                    mrpt3/mrpt-opengl_3.8.1-1 \
                        mrpt-path-planning/mrpt-path-planning_2.1.0-1 \
                        mrpt-path-planning/mrpt-path-planning-apps_2.1.0-1 \
                        mrpt-path-planning/mrpt-path-planning-core_2.1.0-1 \
-                          mrpt-navigation/mrpt-pf-localization_2.8.0-1 \
-                          mrpt-navigation/mrpt-pointcloud-pipeline_2.8.0-1 \
-                                    mrpt3/mrpt-poses_3.6.2-1 \
-                                    mrpt3/mrpt-random_3.6.2-1 \
-                          mrpt-navigation/mrpt-reactivenav2d_2.8.0-1 \
-                                    mrpt3/mrpt-rtti_3.6.2-1 \
-                             mrpt-sensors/mrpt-sensor-bumblebee-stereo_0.4.1-1 \
-                             mrpt-sensors/mrpt-sensor-gnss-nmea_0.4.1-1 \
-                             mrpt-sensors/mrpt-sensor-gnss-novatel_0.4.1-1 \
-                             mrpt-sensors/mrpt-sensor-imu-taobotics_0.4.1-1 \
-                             mrpt-sensors/mrpt-sensorlib_0.4.1-1 \
-                             mrpt-sensors/mrpt-sensors_0.4.1-1 \
-                                    mrpt3/mrpt-serialization_3.6.2-1 \
-                                    mrpt3/mrpt-slam_3.6.2-1 \
-                                    mrpt3/mrpt-system_3.6.2-1 \
-                                    mrpt3/mrpt-tfest_3.6.2-1 \
-                                    mrpt3/mrpt-topography_3.6.2-1 \
-                          mrpt-navigation/mrpt-tps-astar-planner_2.8.0-1 \
-                          mrpt-navigation/mrpt-trajectory-follower_2.8.0-1 \
-                          mrpt-navigation/mrpt-tutorials_2.8.0-1 \
-                                    mrpt3/mrpt-typemeta_3.6.2-1 \
-                                    mrpt3/mrpt-viz_3.6.2-1 \
+                          mrpt-navigation/mrpt-pf-localization_2.10.0-1 \
+                          mrpt-navigation/mrpt-pointcloud-pipeline_2.10.0-1 \
+                                    mrpt3/mrpt-poses_3.8.1-1 \
+                                    mrpt3/mrpt-random_3.8.1-1 \
+                          mrpt-navigation/mrpt-reactivenav2d_2.10.0-1 \
+                                    mrpt3/mrpt-rtti_3.8.1-1 \
+                             mrpt-sensors/mrpt-sensor-bumblebee-stereo_0.5.0-1 \
+                             mrpt-sensors/mrpt-sensor-gnss-nmea_0.5.0-1 \
+                             mrpt-sensors/mrpt-sensor-gnss-novatel_0.5.0-1 \
+                             mrpt-sensors/mrpt-sensor-imu-taobotics_0.5.0-1 \
+                             mrpt-sensors/mrpt-sensorlib_0.5.0-1 \
+                             mrpt-sensors/mrpt-sensors_0.5.0-1 \
+                                    mrpt3/mrpt-serialization_3.8.1-1 \
+                                    mrpt3/mrpt-slam_3.8.1-1 \
+                                    mrpt3/mrpt-system_3.8.1-1 \
+                                    mrpt3/mrpt-tfest_3.8.1-1 \
+                                    mrpt3/mrpt-topography_3.8.1-1 \
+                          mrpt-navigation/mrpt-tps-astar-planner_2.10.0-1 \
+                          mrpt-navigation/mrpt-trajectory-follower_2.10.0-1 \
+                          mrpt-navigation/mrpt-tutorials_2.10.0-1 \
+                                    mrpt3/mrpt-typemeta_3.8.1-1 \
+                                    mrpt3/mrpt-viz_3.8.1-1 \
                         mrt-cmake-modules/mrt-cmake-modules_1.0.11-2 \
-                      mujoco-ros2-control/mujoco-3d-lidar_0.1.4-1 \
-                      mujoco-ros2-control/mujoco-ros2-control_0.1.4-1 \
-                      mujoco-ros2-control/mujoco-ros2-control-demos_0.1.4-1 \
-                      mujoco-ros2-control/mujoco-ros2-control-msgs_0.1.4-1 \
-                      mujoco-ros2-control/mujoco-ros2-control-plugins_0.1.4-1 \
+                      mujoco-ros2-control/mujoco-3d-lidar_0.1.5-1 \
+                      mujoco-ros2-control/mujoco-ros2-control_0.1.5-1 \
+                      mujoco-ros2-control/mujoco-ros2-control-demos_0.1.5-1 \
+                      mujoco-ros2-control/mujoco-ros2-control-msgs_0.1.5-1 \
+                      mujoco-ros2-control/mujoco-ros2-control-plugins_0.1.5-1 \
                             mujoco-vendor/mujoco-vendor_0.1.2-1 \
-                                   mapviz/multires-image_4.2.0-2 \
+                                   mapviz/multires-image_4.3.0-1 \
                   multisensor-calibration/multisensor-calibration_2.1.0-1 \
                   multisensor-calibration/multisensor-calibration-interface_2.1.0-1 \
-                                    mvsim/mvsim_2.0.0-1 \
+                                    mvsim/mvsim_2.3.2-1 \
                               nanoeigenpy/nanoeigenpy_0.5.0-1 \
-                         nanoflann-vendor/nanoflann-vendor_2.0.1-1 \
+                         nanoflann-vendor/nanoflann-vendor_2.1.1-1 \
                            nao-button-sim/nao-button-sim_1.0.1-1 \
                            nao-interfaces/nao-command-msgs_1.0.0-3 \
                                  nao-lola/nao-lola_1.3.0-2 \
@@ -3821,6 +3990,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                               navigation2/nav2-theta-star-planner_1.3.14-1 \
                               navigation2/nav2-util_1.3.14-1 \
                               navigation2/nav2-velocity-smoother_1.3.14-1 \
+                       nav2-virtual-layer/nav2-virtual-layer_0.0.2-1 \
                               navigation2/nav2-voxel-grid_1.3.14-1 \
                               navigation2/nav2-waypoint-follower_1.3.14-1 \
                               navigation2/navigation2_1.3.14-1 \
@@ -3831,35 +4001,37 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                    navmap/navmap-rviz-plugin_0.7.0-1 \
                                    navmap/navmap-tools_0.7.0-1 \
                                  ndcurves/ndcurves_2.3.0-1 \
-                                   nebula/nebula_1.3.1-1 \
-                                   nebula/nebula-continental_1.3.1-1 \
-                                   nebula/nebula-continental-common_1.3.1-1 \
-                                   nebula/nebula-continental-decoders_1.3.1-1 \
-                                   nebula/nebula-continental-hw-interfaces_1.3.1-1 \
-                                   nebula/nebula-core-common_1.3.1-1 \
-                                   nebula/nebula-core-decoders_1.3.1-1 \
-                                   nebula/nebula-core-hw-interfaces_1.3.1-1 \
-                                   nebula/nebula-core-ros_1.3.1-1 \
-                                   nebula/nebula-hesai_1.3.1-1 \
-                                   nebula/nebula-hesai-common_1.3.1-1 \
-                                   nebula/nebula-hesai-decoders_1.3.1-1 \
-                                   nebula/nebula-hesai-hw-interfaces_1.3.1-1 \
-                                   nebula/nebula-msgs_1.3.1-1 \
-                                   nebula/nebula-robosense_1.3.1-1 \
-                                   nebula/nebula-robosense-common_1.3.1-1 \
-                                   nebula/nebula-robosense-decoders_1.3.1-1 \
-                                   nebula/nebula-robosense-hw-interfaces_1.3.1-1 \
-                                   nebula/nebula-sample_1.3.1-1 \
-                                   nebula/nebula-sample-common_1.3.1-1 \
-                                   nebula/nebula-sample-decoders_1.3.1-1 \
-                                   nebula/nebula-sample-hw-interfaces_1.3.1-1 \
-                                   nebula/nebula-velodyne_1.3.1-1 \
-                                   nebula/nebula-velodyne-common_1.3.1-1 \
-                                   nebula/nebula-velodyne-decoders_1.3.1-1 \
-                                   nebula/nebula-velodyne-hw-interfaces_1.3.1-1 \
+                                   nebula/nebula_1.6.0-1 \
+                                   nebula/nebula-continental_1.6.0-1 \
+                                   nebula/nebula-continental-common_1.6.0-1 \
+                                   nebula/nebula-continental-decoders_1.6.0-1 \
+                                   nebula/nebula-continental-hw-interfaces_1.6.0-1 \
+                                   nebula/nebula-core-common_1.6.0-1 \
+                                   nebula/nebula-core-decoders_1.6.0-1 \
+                                   nebula/nebula-core-hw-interfaces_1.6.0-1 \
+                                   nebula/nebula-core-ros_1.6.0-1 \
+                                   nebula/nebula-hesai_1.6.0-1 \
+                                   nebula/nebula-hesai-common_1.6.0-1 \
+                                   nebula/nebula-hesai-decoders_1.6.0-1 \
+                                   nebula/nebula-hesai-hw-interfaces_1.6.0-1 \
+                                   nebula/nebula-msgs_1.6.0-1 \
+                                   nebula/nebula-py_1.6.0-1 \
+                                   nebula/nebula-robosense_1.6.0-1 \
+                                   nebula/nebula-robosense-common_1.6.0-1 \
+                                   nebula/nebula-robosense-decoders_1.6.0-1 \
+                                   nebula/nebula-robosense-hw-interfaces_1.6.0-1 \
+                                   nebula/nebula-sample_1.6.0-1 \
+                                   nebula/nebula-sample-common_1.6.0-1 \
+                                   nebula/nebula-sample-decoders_1.6.0-1 \
+                                   nebula/nebula-sample-hw-interfaces_1.6.0-1 \
+                                   nebula/nebula-velodyne_1.6.0-1 \
+                                   nebula/nebula-velodyne-common_1.6.0-1 \
+                                   nebula/nebula-velodyne-decoders_1.6.0-1 \
+                                   nebula/nebula-velodyne-hw-interfaces_1.6.0-1 \
                          neo-nav2-bringup/neo-nav2-bringup_1.3.2-1 \
                        astuff-sensor-msgs/neobotix-usboard-msgs_4.0.0-4 \
                            network-bridge/network-bridge_3.1.0-1 \
+                             jsk-3rdparty/nfc-ros_3.0.2-2 \
                         nicla-vision-ros2/nicla-vision-ros2_1.1.1-1 \
     nlohmann-json-schema-validator-vendor/nlohmann-json-schema-validator-vendor_0.4.1-1 \
                                 nmea-msgs/nmea-msgs_2.1.0-3 \
@@ -3876,7 +4048,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                 nonpersistent-voxel-layer/nonpersistent-voxel-layer_2.5.0-1 \
                        novatel-gps-driver/novatel-gps-driver_5.1.0-1 \
                        novatel-gps-driver/novatel-gps-msgs_5.1.0-1 \
-                             mrpt-sensors/novatel-oem6-msgs_0.4.1-1 \
+                             mrpt-sensors/novatel-oem6-msgs_0.5.0-1 \
                       novatel-oem7-driver/novatel-oem7-driver_24.2.1-1 \
                       novatel-oem7-driver/novatel-oem7-msgs_24.2.1-1 \
                               ntpd-driver/ntpd-driver_2.2.0-4 \
@@ -3890,7 +4062,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                      octomap-rviz-plugins/octomap-rviz-plugins_2.1.0-1 \
                           octomap-mapping/octomap-server_2.3.1-1 \
                                   octomap/octovis_1.10.0-4 \
-                          odom-to-tf-ros2/odom-to-tf-ros2_1.1.1-1 \
+                          odom-to-tf-ros2/odom-to-tf-ros2_1.1.2-1 \
                         odri-master-board/odri-master-board-sdk_1.0.7-1 \
                off-highway-sensor-drivers/off-highway-can_1.4.0-1 \
                off-highway-sensor-drivers/off-highway-general-purpose-radar_1.4.0-1 \
@@ -3926,6 +4098,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                    open-sound-control-ros/open-sound-control_0.0.2-1 \
                    open-sound-control-ros/open-sound-control-bridge_0.0.2-1 \
                    open-sound-control-ros/open-sound-control-msgs_0.0.2-1 \
+                              opencv-apps/opencv-apps_3.1.0-1 \
                             openeb-vendor/openeb-vendor_2.0.3-1 \
                               navigation2/opennav-docking_1.3.14-1 \
                               navigation2/opennav-docking-bt_1.3.14-1 \
@@ -3947,19 +4120,19 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                               ouxt-common/ouxt-lint-common_0.0.8-5 \
                            pal-statistics/pal-statistics_2.8.2-1 \
                            pal-statistics/pal-statistics-msgs_2.8.2-1 \
-                                   nebula/pandar-msgs_1.3.1-1 \
+                                   nebula/pandar-msgs_1.6.0-1 \
                                  pangolin/pangolin_0.9.6-1 \
                          ros2-controllers/parallel-gripper-controller_4.43.1-1 \
                      parameter-expression/parameter-expression_0.0.2-1 \
-               generate-parameter-library/parameter-traits_0.7.7-1 \
-                           perception-pcl/pcl-conversions_2.6.5-1 \
+               generate-parameter-library/parameter-traits_0.7.8-1 \
+                           perception-pcl/pcl-conversions_2.6.6-1 \
                                  pcl-msgs/pcl-msgs_1.0.0-9 \
-                           perception-pcl/pcl-ros_2.6.5-1 \
+                           perception-pcl/pcl-ros_2.6.6-1 \
                                     demos/pendulum-control_0.33.11-1 \
                                     demos/pendulum-msgs_0.33.11-1 \
                             pepper-meshes/pepper-meshes_3.0.0-1 \
                                  variants/perception_0.11.0-1 \
-                           perception-pcl/perception-pcl_2.6.5-1 \
+                           perception-pcl/perception-pcl_2.6.6-1 \
                          performance-test/performance-test_2.3.0-1 \
                  performance-test-fixture/performance-test-fixture_0.2.2-1 \
                  persist-parameter-server/persist-parameter-server_2.0.0-1 \
@@ -4038,7 +4211,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                  prox-mpc/prox-mpc-core_2.0.0-1 \
                                  prox-mpc/prox-mpc-msgs_2.0.0-1 \
                                  prox-mpc/prox-mpc-test-models_2.0.0-1 \
-                                proxsuite/proxsuite_0.8.2-1 \
+                                proxsuite/proxsuite_0.8.3-1 \
                         ptz-action-server/ptz-action-server-msgs_2.0.4-1 \
                          py-binding-tools/py-binding-tools_2.1.4-1 \
                                  py-trees/py-trees_2.6.0-1 \
@@ -4055,8 +4228,9 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                           python-mrpt-ros/python-mrpt_2.15.3-1 \
                         orocos-kdl-vendor/python-orocos-kdl-vendor_0.5.2-1 \
                         python-qt-binding/python-qt-binding_2.2.2-1 \
-                          qml-ros2-plugin/qml-ros2-plugin_2.26.30-1 \
-                         qml6-ros2-plugin/qml6-ros2-plugin_1.26.41-1 \
+                               qerra-core/qerra-core_2.6.0-1 \
+                          qml-ros2-plugin/qml-ros2-plugin_2.26.120-1 \
+                         qml6-ros2-plugin/qml6-ros2-plugin_1.26.120-1 \
                            qpoases-vendor/qpoases-vendor_3.2.3-5 \
                               qt-gui-core/qt-dotgraph_2.7.6-1 \
                               qt-gui-core/qt-gui_2.7.6-1 \
@@ -4072,14 +4246,16 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                            rai-interfaces/rai-interfaces_0.3.0-1 \
                            random-numbers/random-numbers_2.0.5-1 \
                          ros2-controllers/range-sensor-broadcaster_4.43.1-1 \
-                              raph-common/raph_1.1.0-1 \
-                               raph-robot/raph-bringup_1.1.2-1 \
-                              raph-common/raph-description_1.1.0-1 \
-                               raph-robot/raph-fw_1.1.2-1 \
-                              raph-common/raph-interfaces_1.1.0-1 \
-                               raph-robot/raph-oak_1.1.2-1 \
-                               raph-robot/raph-robot_1.1.2-1 \
-                              raph-common/raph-teleop_1.1.0-1 \
+                              raph-common/raph_1.2.0-1 \
+                               raph-robot/raph-bringup_1.2.2-1 \
+                              raph-common/raph-description_1.2.0-1 \
+                             raph-desktop/raph-desktop_1.0.0-1 \
+                               raph-robot/raph-fw_1.2.2-1 \
+                              raph-common/raph-interfaces_1.2.0-1 \
+                               raph-robot/raph-oak_1.2.2-1 \
+                               raph-robot/raph-robot_1.2.2-1 \
+                              raph-common/raph-teleop_1.2.0-1 \
+                             raph-desktop/raph-viz_1.0.0-1 \
                               raspimouse2/raspimouse_2.0.0-1 \
                    raspimouse-description/raspimouse-description_2.0.0-1 \
                            raspimouse-sim/raspimouse-fake_3.0.1-1 \
@@ -4090,6 +4266,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                            raspimouse-sim/raspimouse-sim_3.0.1-1 \
           raspimouse-slam-navigation-ros2/raspimouse-slam_3.0.0-1 \
           raspimouse-slam-navigation-ros2/raspimouse-slam-navigation_3.0.0-1 \
+                          mrpt-ros-bridge/rawlog2rosbag_4.3.0-1 \
                            rc-common-msgs/rc-common-msgs_0.5.3-6 \
                           rc-dynamics-api/rc-dynamics-api_0.10.5-2 \
                            rc-genicam-api/rc-genicam-api_2.8.1-1 \
@@ -4097,27 +4274,35 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                         rc-reason-clients/rc-reason-clients_0.6.1-1 \
                         rc-reason-clients/rc-reason-msgs_0.6.1-1 \
                                rcdiscover/rcdiscover_2.1.2-1 \
+                                 rcf-ros2/rcf_0.0.3-1 \
+                                 rcf-ros2/rcf-common_0.0.3-1 \
+                                 rcf-ros2/rcf-fake-driver_0.0.3-1 \
+                                 rcf-ros2/rcf-hardware-interface_0.0.3-1 \
+                                 rcf-ros2/rcf-joint-limits-interface_0.0.3-1 \
+                                 rcf-ros2/rcf-standard-driver-interface_0.0.3-1 \
+                                 rcf-ros2/rcf-standard-hardware_0.0.3-1 \
+                                 rcf-ros2/rcf-transmission-interface_0.0.3-1 \
                       game-controller-spl/rcgcd-spl-14_4.1.0-1 \
                       game-controller-spl/rcgcd-spl-14-conversion_4.1.0-1 \
                       game-controller-spl/rcgcrd-spl-4_4.1.0-1 \
                       game-controller-spl/rcgcrd-spl-4-conversion_4.1.0-1 \
-                                      rcl/rcl_9.2.11-1 \
-                                      rcl/rcl-action_9.2.11-1 \
+                                      rcl/rcl_9.2.12-1 \
+                                      rcl/rcl-action_9.2.12-1 \
                            rcl-interfaces/rcl-interfaces_2.0.4-1 \
-                                      rcl/rcl-lifecycle_9.2.11-1 \
+                                      rcl/rcl-lifecycle_9.2.12-1 \
                               rcl-logging/rcl-logging-interface_3.1.1-1 \
                               rcl-logging/rcl-logging-noop_3.1.1-1 \
                               rcl-logging/rcl-logging-spdlog_3.1.1-1 \
-                                      rcl/rcl-yaml-param-parser_9.2.11-1 \
+                                      rcl/rcl-yaml-param-parser_9.2.12-1 \
                                      rclc/rclc_6.1.2-1 \
                                      rclc/rclc-examples_6.1.2-1 \
                                      rclc/rclc-lifecycle_6.1.2-1 \
                                      rclc/rclc-parameter_6.1.2-1 \
-                                   rclcpp/rclcpp_28.1.23-1 \
-                                   rclcpp/rclcpp-action_28.1.23-1 \
+                                   rclcpp/rclcpp_28.1.24-1 \
+                                   rclcpp/rclcpp-action_28.1.24-1 \
                         cascade-lifecycle/rclcpp-cascade-lifecycle_2.0.7-1 \
-                                   rclcpp/rclcpp-components_28.1.23-1 \
-                                   rclcpp/rclcpp-lifecycle_28.1.23-1 \
+                                   rclcpp/rclcpp-components_28.1.24-1 \
+                                   rclcpp/rclcpp-lifecycle_28.1.24-1 \
                                     rclgd/rclgd_3.0.0-1 \
                                     rclgd/rclgd-cli_3.0.0-1 \
                                     rclpy/rclpy_7.1.13-1 \
@@ -4135,52 +4320,53 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                       rdl/rdl-benchmark_6.0.0-1 \
                                       rdl/rdl-dynamics_6.0.0-1 \
                                       rdl/rdl-urdfreader_6.0.0-1 \
-                        realsense2-camera/realsense2-camera_4.59.1-1 \
-                        realsense2-camera/realsense2-camera-msgs_4.59.1-1 \
-                        realsense2-camera/realsense2-description_4.59.1-1 \
-                           realtime-tools/realtime-tools_3.14.1-1 \
+                        realsense2-camera/realsense2-camera_4.59.2-1 \
+                        realsense2-camera/realsense2-camera-msgs_4.59.2-1 \
+                        realsense2-camera/realsense2-description_4.59.2-1 \
+                           realtime-tools/realtime-tools_3.15.0-1 \
                             reduct-bridge/reduct-bridge_0.5.6-1 \
                         reductstore-agent/reductstore-agent_0.2.0-1 \
                            replay-testing/replay-testing_0.0.4-1 \
                        resource-retriever/resource-retriever_3.4.4-1 \
+                             jsk-3rdparty/respeaker-ros_3.0.2-2 \
                           rig-reconfigure/rig-reconfigure_1.6.1-1 \
                                   rko-lio/rko-lio_0.4.2-1 \
                                  rko-slam/rko-slam_0.0.7-1 \
                              rmf-api-msgs/rmf-api-msgs_0.3.1-1 \
                               rmf-battery/rmf-battery_0.3.1-1 \
                     rmf-building-map-msgs/rmf-building-map-msgs_1.4.1-1 \
-                       rmf-traffic-editor/rmf-building-map-tools_1.9.2-1 \
-                           rmf-simulation/rmf-building-sim-gz-plugins_2.3.3-1 \
+                       rmf-traffic-editor/rmf-building-map-tools_1.9.4-1 \
+                           rmf-simulation/rmf-building-sim-gz-plugins_2.3.4-1 \
                         rmf-internal-msgs/rmf-charger-msgs_3.3.1-1 \
-                                 rmf-ros2/rmf-charging-schedule_2.7.2-1 \
-                                rmf-demos/rmf-demos-assets_2.3.0-1 \
-                                rmf-demos/rmf-demos-bridges_2.3.0-1 \
-                                rmf-demos/rmf-demos-fleet-adapter_2.3.0-1 \
-                                rmf-demos/rmf-demos-tasks_2.3.0-1 \
+                                 rmf-ros2/rmf-charging-schedule_2.7.3-1 \
+                                rmf-demos/rmf-demos-assets_2.4.1-1 \
+                                rmf-demos/rmf-demos-bridges_2.4.1-1 \
+                                rmf-demos/rmf-demos-fleet-adapter_2.4.1-1 \
+                                rmf-demos/rmf-demos-tasks_2.4.1-1 \
                         rmf-internal-msgs/rmf-dispenser-msgs_3.3.1-1 \
                         rmf-internal-msgs/rmf-door-msgs_3.3.1-1 \
-                                 rmf-ros2/rmf-fleet-adapter_2.7.2-1 \
-                                 rmf-ros2/rmf-fleet-adapter-python_2.7.2-1 \
+                                 rmf-ros2/rmf-fleet-adapter_2.7.3-1 \
+                                 rmf-ros2/rmf-fleet-adapter-python_2.7.3-1 \
                         rmf-internal-msgs/rmf-fleet-msgs_3.3.1-1 \
                         rmf-internal-msgs/rmf-ingestor-msgs_3.3.1-1 \
                         rmf-internal-msgs/rmf-lift-msgs_3.3.1-1 \
                         rmf-internal-msgs/rmf-obstacle-msgs_3.3.1-1 \
-                           rmf-simulation/rmf-robot-sim-common_2.3.3-1 \
-                           rmf-simulation/rmf-robot-sim-gz-plugins_2.3.3-1 \
+                           rmf-simulation/rmf-robot-sim-common_2.3.4-1 \
+                           rmf-simulation/rmf-robot-sim-gz-plugins_2.3.4-1 \
                              rmf-variants/rmf-rosdev_0.1.0-1 \
                         rmf-internal-msgs/rmf-scheduler-msgs_3.3.1-1 \
                         rmf-internal-msgs/rmf-site-map-msgs_3.3.1-1 \
-                                 rmf-task/rmf-task_2.5.1-1 \
+                                 rmf-task/rmf-task_2.5.2-1 \
                         rmf-internal-msgs/rmf-task-msgs_3.3.1-1 \
-                                 rmf-ros2/rmf-task-ros2_2.7.2-1 \
-                                 rmf-task/rmf-task-sequence_2.5.1-1 \
+                                 rmf-ros2/rmf-task-ros2_2.7.3-1 \
+                                 rmf-task/rmf-task-sequence_2.5.2-1 \
                               rmf-traffic/rmf-traffic_3.3.3-1 \
-                       rmf-traffic-editor/rmf-traffic-editor_1.9.2-1 \
-                       rmf-traffic-editor/rmf-traffic-editor-assets_1.9.2-1 \
-                       rmf-traffic-editor/rmf-traffic-editor-test-maps_1.9.2-1 \
+                       rmf-traffic-editor/rmf-traffic-editor_1.9.4-1 \
+                       rmf-traffic-editor/rmf-traffic-editor-assets_1.9.4-1 \
+                       rmf-traffic-editor/rmf-traffic-editor-test-maps_1.9.4-1 \
                               rmf-traffic/rmf-traffic-examples_3.3.3-1 \
                         rmf-internal-msgs/rmf-traffic-msgs_3.3.1-1 \
-                                 rmf-ros2/rmf-traffic-ros2_2.7.2-1 \
+                                 rmf-ros2/rmf-traffic-ros2_2.7.3-1 \
                                 rmf-utils/rmf-utils_1.6.2-1 \
                         rmf-visualization/rmf-visualization_2.3.2-1 \
                         rmf-visualization/rmf-visualization-building-systems_2.3.2-1 \
@@ -4191,7 +4377,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                         rmf-visualization/rmf-visualization-obstacles_2.3.2-1 \
                         rmf-visualization/rmf-visualization-rviz2-plugins_2.3.2-1 \
                         rmf-visualization/rmf-visualization-schedule_2.3.2-1 \
-                                 rmf-ros2/rmf-websocket_2.7.2-1 \
+                                 rmf-ros2/rmf-websocket_2.7.3-1 \
                         rmf-internal-msgs/rmf-workcell-msgs_3.3.1-1 \
                                       rmw/rmw_7.3.4-1 \
                            rmw-connextdds/rmw-connextdds_0.22.4-1 \
@@ -4199,48 +4385,55 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                            rmw-cyclonedds/rmw-cyclonedds-cpp_2.2.4-1 \
                            rmw-dds-common/rmw-dds-common_3.1.1-1 \
                                rmw-desert/rmw-desert_2.0.4-1 \
-                             rmw-fastrtps/rmw-fastrtps-cpp_8.4.5-1 \
-                             rmw-fastrtps/rmw-fastrtps-dynamic-cpp_8.4.5-1 \
-                             rmw-fastrtps/rmw-fastrtps-shared-cpp_8.4.5-1 \
+                             rmw-fastrtps/rmw-fastrtps-cpp_8.4.6-1 \
+                             rmw-fastrtps/rmw-fastrtps-dynamic-cpp_8.4.6-1 \
+                             rmw-fastrtps/rmw-fastrtps-shared-cpp_8.4.6-1 \
                              rmw-gurumdds/rmw-gurumdds-cpp_5.0.0-2 \
-                       rmw-implementation/rmw-implementation_2.15.7-1 \
+                       rmw-implementation/rmw-implementation_2.15.8-1 \
                                       rmw/rmw-implementation-cmake_7.3.4-1 \
                               rmw-int2dds/rmw-int2dds-cpp_1.0.1-1 \
                             graph-monitor/rmw-stats-shim_0.2.3-1 \
+                      rmw-unix-socket-cpp/rmw-unix-socket-cpp_0.7.0-1 \
                                 rmw-zenoh/rmw-zenoh-cpp_0.2.13-1 \
-                                 roboplan/roboplan_0.8.0-1 \
-                                 roboplan/roboplan-cartesian-planning_0.8.0-1 \
-                                 roboplan/roboplan-common_0.8.0-1 \
-                                 roboplan/roboplan-core_0.8.0-1 \
-                                 roboplan/roboplan-example-models_0.8.0-1 \
-                                 roboplan/roboplan-examples_0.8.0-1 \
-                                 roboplan/roboplan-oink_0.8.0-1 \
-                             roboplan-ros/roboplan-ros-cpp_0.8.0-1 \
-                             roboplan-ros/roboplan-ros-examples_0.8.0-1 \
-                             roboplan-ros/roboplan-ros-franka_0.8.0-1 \
-                             roboplan-ros/roboplan-ros-py_0.8.0-1 \
-                             roboplan-ros/roboplan-ros-visualization_0.8.0-1 \
-                                 roboplan/roboplan-rrt_0.8.0-1 \
-                                 roboplan/roboplan-simple-ik_0.8.0-1 \
-                                 roboplan/roboplan-toppra_0.8.0-1 \
-                                   nebula/robosense-msgs_1.3.1-1 \
+                                 roboplan/roboplan_0.9.0-1 \
+                                 roboplan/roboplan-cartesian-planning_0.9.0-1 \
+                                 roboplan/roboplan-common_0.9.0-1 \
+                                 roboplan/roboplan-core_0.9.0-1 \
+                                 roboplan/roboplan-example-models_0.9.0-1 \
+                                 roboplan/roboplan-examples_0.9.0-1 \
+                                 roboplan/roboplan-oink_0.9.0-1 \
+                             roboplan-ros/roboplan-ros-cpp_0.9.0-1 \
+                             roboplan-ros/roboplan-ros-examples_0.9.0-1 \
+                             roboplan-ros/roboplan-ros-franka_0.9.0-1 \
+                             roboplan-ros/roboplan-ros-py_0.9.0-1 \
+                             roboplan-ros/roboplan-ros-visualization_0.9.0-1 \
+                                 roboplan/roboplan-rrt_0.9.0-1 \
+                                 roboplan/roboplan-simple-ik_0.9.0-1 \
+                                 roboplan/roboplan-toppra_0.9.0-1 \
+                                   nebula/robosense-msgs_1.6.0-1 \
                         robot-calibration/robot-calibration_0.10.0-1 \
                         robot-calibration/robot-calibration-msgs_0.10.0-1 \
                        robot-localization/robot-localization_3.8.4-1 \
                     robot-state-publisher/robot-state-publisher_3.3.4-1 \
                             robot-upstart/robot-upstart_1.0.4-1 \
-                     ros2-robotiq-gripper/robotiq-controllers_0.0.1-3 \
-                     ros2-robotiq-gripper/robotiq-description_0.0.1-3 \
-                       robotis-interfaces/robotis-interfaces_1.3.0-1 \
-                           robotraconteur/robotraconteur_1.2.9-1 \
-                 robotraconteur-companion/robotraconteur-companion_0.4.3-2 \
+                              robotiq-ros/robotiq-controllers_1.4.1-1 \
+                              robotiq-ros/robotiq-description_1.4.1-1 \
+                              robotiq-ros/robotiq-driver_1.4.1-1 \
+                              robotiq-ros/robotiq-grippers-sdk-vendor_1.4.1-1 \
+                              robotiq-ros/robotiq-msgs_1.4.1-1 \
+                              robotiq-ros/robotiq-tactile-sdk-vendor_1.4.1-1 \
+                              robotiq-ros/robotiq-test-support_1.4.1-1 \
+                              robotiq-ros/robotiq-tsf_1.4.1-1 \
+                       robotis-interfaces/robotis-interfaces_1.3.2-1 \
+                           robotraconteur/robotraconteur_1.3.2-1 \
+                 robotraconteur-companion/robotraconteur-companion_0.4.4-1 \
                            robstride-ros2/robstride-driver_0.3.0-1 \
                            robstride-ros2/robstride-examples_0.3.0-1 \
                            robstride-ros2/robstride-ros2_0.3.0-1 \
                            robstride-ros2/robstride-ros2-control_0.3.0-1 \
-                           ros-babel-fish/ros-babel-fish_2.26.40-1 \
-                           ros-babel-fish/ros-babel-fish-test-msgs_2.26.40-1 \
-                           ros-babel-fish/ros-babel-fish-tools_2.26.40-1 \
+                           ros-babel-fish/ros-babel-fish_2.26.110-1 \
+                           ros-babel-fish/ros-babel-fish-test-msgs_2.26.110-1 \
+                           ros-babel-fish/ros-babel-fish-tools_2.26.110-1 \
                                  variants/ros-base_0.11.0-1 \
                                  variants/ros-core_0.11.0-1 \
                           ros-environment/ros-environment_4.2.1-1 \
@@ -4253,6 +4446,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                       ros-image-to-qimage/ros-image-to-qimage_0.4.1-4 \
          ros-industrial-cmake-boilerplate/ros-industrial-cmake-boilerplate_0.7.5-1 \
                      ros-snapd-interfaces/ros-snapd-interfaces_0.0.1-1 \
+                             jsk-3rdparty/ros-speech-recognition_3.0.2-2 \
                               ros-testing/ros-testing_0.6.1-1 \
                             ros-workspace/ros-workspace_1.0.3-7 \
                              ros2-control/ros2-control_4.50.0-1 \
@@ -4262,23 +4456,24 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                          ros2-controllers/ros2-controllers-test-nodes_4.43.1-1 \
                           ros2-fmt-logger/ros2-fmt-logger_1.1.0-1 \
                               ros2-helper/ros2-helper_0.1.3-1 \
-                              ros2-medkit/ros2-medkit-action-status-bridge_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-beacon-common_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-cmake_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-diagnostic-bridge_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-fault-manager_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-fault-reporter_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-gateway_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-graph-provider_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-integration-tests_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-linux-introspection_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-log-bridge_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-msgs_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-param-beacon_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-serialization_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-sovd-service-interface_0.6.0-1 \
-                              ros2-medkit/ros2-medkit-topic-beacon_0.6.0-1 \
-                               ros2-pulse/ros2-pulse_0.7.0-1 \
+                              ros2-medkit/ros2-medkit-action-status-bridge_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-beacon-common_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-cmake_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-diagnostic-bridge_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-fault-detection_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-fault-manager_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-fault-reporter_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-gateway_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-graph-provider_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-integration-tests_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-linux-introspection_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-log-bridge_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-msgs_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-param-beacon_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-serialization_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-sovd-service-interface_0.7.2-1 \
+                              ros2-medkit/ros2-medkit-topic-beacon_0.7.2-1 \
+                               ros2-pulse/ros2-pulse_0.10.0-1 \
                               ros2-shadow/ros2-shadow_0.1.0-1 \
                               ros2-shadow/ros2-shadow-demos_0.1.0-1 \
                             ros2-snapshot/ros2-snapshot_0.0.7-1 \
@@ -4287,7 +4482,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                          ros2acceleration/ros2acceleration_0.5.1-4 \
                                   ros2cli/ros2action_0.32.14-1 \
                                  agnocast/ros2agnocast_2.3.4-1 \
-                                   ros2ai/ros2ai_0.1.3-4 \
+                                   ros2ai/ros2ai_1.0.0-1 \
                                   rosbag2/ros2bag_0.26.11-1 \
                                   ros2cli/ros2cli_0.32.14-1 \
                 ros2cli-common-extensions/ros2cli-common-extensions_0.3.1-1 \
@@ -4311,11 +4506,11 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                   ros2cli/ros2service_0.32.14-1 \
                               ros-testing/ros2test_0.6.1-1 \
                                   ros2cli/ros2topic_0.32.14-1 \
-                             ros2-tracing/ros2trace_8.2.6-1 \
+                             ros2-tracing/ros2trace_8.2.7-1 \
                       tracetools-analysis/ros2trace-analysis_3.0.0-6 \
-                          rosbridge-suite/rosapi_2.7.1-1 \
-                          rosbridge-suite/rosapi-msgs_2.7.1-1 \
-                  rosbag-timing-inspector/rosbag-timing-inspector_1.0.1-1 \
+                          rosbridge-suite/rosapi_2.8.0-1 \
+                          rosbridge-suite/rosapi-msgs_2.8.0-1 \
+                  rosbag-timing-inspector/rosbag-timing-inspector_1.1.0-1 \
                                   rosbag2/rosbag2_0.26.11-1 \
                                   rosbag2/rosbag2-compression_0.26.11-1 \
                                   rosbag2/rosbag2-compression-zstd_0.26.11-1 \
@@ -4336,7 +4531,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                   rosbag2/rosbag2-tests_0.26.11-1 \
                          rosbag2-to-video/rosbag2-to-video_1.0.1-1 \
                                   rosbag2/rosbag2-transport_0.26.11-1 \
-                          mrpt-ros-bridge/rosbag2rawlog_4.1.0-1 \
+                          mrpt-ros-bridge/rosbag2rawlog_4.3.0-1 \
                                rosbot-ros/rosbot_1.1.1-1 \
                                rosbot-ros/rosbot-bringup_1.1.1-1 \
                                rosbot-ros/rosbot-controller_1.1.1-1 \
@@ -4348,41 +4543,41 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                     rosbot-mavlink-bridge/rosbot-mavlink-bridge_2.0.4-1 \
                                rosbot-ros/rosbot-moveit_1.1.1-1 \
                                rosbot-ros/rosbot-utils_1.1.1-1 \
-                          rosbridge-suite/rosbridge-library_2.7.1-1 \
-                          rosbridge-suite/rosbridge-msgs_2.7.1-1 \
-                          rosbridge-suite/rosbridge-server_2.7.1-1 \
-                          rosbridge-suite/rosbridge-suite_2.7.1-1 \
-                          rosbridge-suite/rosbridge-test-msgs_2.7.1-1 \
+                          rosbridge-suite/rosbridge-library_2.8.0-1 \
+                          rosbridge-suite/rosbridge-msgs_2.8.0-1 \
+                          rosbridge-suite/rosbridge-server_2.8.0-1 \
+                          rosbridge-suite/rosbridge-suite_2.8.0-1 \
+                          rosbridge-suite/rosbridge-test-msgs_2.8.0-1 \
                             graph-monitor/rosgraph-monitor_0.2.3-1 \
                             graph-monitor/rosgraph-monitor-msgs_0.2.3-1 \
                            rcl-interfaces/rosgraph-msgs_2.0.4-1 \
-                                   rosidl/rosidl-adapter_4.6.10-1 \
-                                   rosidl/rosidl-cli_4.6.10-1 \
-                                   rosidl/rosidl-cmake_4.6.10-1 \
+                                   rosidl/rosidl-adapter_4.6.11-1 \
+                                   rosidl/rosidl-cli_4.6.11-1 \
+                                   rosidl/rosidl-cmake_4.6.11-1 \
                               rosidl-core/rosidl-core-generators_0.2.1-1 \
                               rosidl-core/rosidl-core-runtime_0.2.1-1 \
                           rosidl-defaults/rosidl-default-generators_1.6.1-1 \
                           rosidl-defaults/rosidl-default-runtime_1.6.1-1 \
                rosidl-dynamic-typesupport/rosidl-dynamic-typesupport_0.1.2-3 \
       rosidl-dynamic-typesupport-fastrtps/rosidl-dynamic-typesupport-fastrtps_0.1.0-3 \
-                                   rosidl/rosidl-generator-c_4.6.10-1 \
-                                   rosidl/rosidl-generator-cpp_4.6.10-1 \
+                                   rosidl/rosidl-generator-c_4.6.11-1 \
+                                   rosidl/rosidl-generator-cpp_4.6.11-1 \
                                rosidl-dds/rosidl-generator-dds-idl_0.11.1-3 \
                             rosidl-python/rosidl-generator-py_0.22.2-1 \
                               rosidl-rust/rosidl-generator-rs_0.5.0-1 \
-                                   rosidl/rosidl-generator-type-description_4.6.10-1 \
-                                   rosidl/rosidl-parser_4.6.10-1 \
-                                   rosidl/rosidl-pycommon_4.6.10-1 \
-                                   rosidl/rosidl-runtime-c_4.6.10-1 \
-                                   rosidl/rosidl-runtime-cpp_4.6.10-1 \
+                                   rosidl/rosidl-generator-type-description_4.6.11-1 \
+                                   rosidl/rosidl-parser_4.6.11-1 \
+                                   rosidl/rosidl-pycommon_4.6.11-1 \
+                                   rosidl/rosidl-runtime-c_4.6.11-1 \
+                                   rosidl/rosidl-runtime-cpp_4.6.11-1 \
                         rosidl-runtime-py/rosidl-runtime-py_0.13.3-1 \
                        rosidl-typesupport/rosidl-typesupport-c_3.2.3-1 \
                        rosidl-typesupport/rosidl-typesupport-cpp_3.2.3-1 \
               rosidl-typesupport-fastrtps/rosidl-typesupport-fastrtps-c_3.6.4-1 \
               rosidl-typesupport-fastrtps/rosidl-typesupport-fastrtps-cpp_3.6.4-1 \
-                                   rosidl/rosidl-typesupport-interface_4.6.10-1 \
-                                   rosidl/rosidl-typesupport-introspection-c_4.6.10-1 \
-                                   rosidl/rosidl-typesupport-introspection-cpp_4.6.10-1 \
+                                   rosidl/rosidl-typesupport-interface_4.6.11-1 \
+                                   rosidl/rosidl-typesupport-introspection-c_4.6.11-1 \
+                                   rosidl/rosidl-typesupport-introspection-cpp_4.6.11-1 \
                                 rosidlcpp/rosidlcpp_0.5.0-1 \
                                 rosidlcpp/rosidlcpp-generator-c_0.5.0-1 \
                                 rosidlcpp/rosidlcpp-generator-core_0.5.0-1 \
@@ -4396,6 +4591,8 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                 rosidlcpp/rosidlcpp-typesupport-fastrtps-cpp_0.5.0-1 \
                                 rosidlcpp/rosidlcpp-typesupport-introspection-c_0.5.0-1 \
                                 rosidlcpp/rosidlcpp-typesupport-introspection-cpp_0.5.0-1 \
+                             jsk-3rdparty/rospatlite_3.0.2-2 \
+                             jsk-3rdparty/rosping_3.0.2-2 \
                        rosx-introspection/rosx-introspection_2.3.0-1 \
                              rot-conv-lib/rot-conv_1.1.0-4 \
                            rplidar-driver/rplidar-driver_1.4.2-1 \
@@ -4413,7 +4610,9 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                               rqt-console/rqt-console_2.2.2-1 \
                              ros2-control/rqt-controller-manager_4.50.0-1 \
                              rqt-dotgraph/rqt-dotgraph_0.0.5-1 \
+                       rqt-execution-flow/rqt-execution-flow_0.2.0-1 \
                                rqt-gauges/rqt-gauges_0.0.3-2 \
+                                  gps-umd/rqt-gnss-skyview_4.1.0-1 \
                                 rqt-graph/rqt-graph_1.5.6-1 \
                                       rqt/rqt-gui_1.6.4-1 \
                                       rqt/rqt-gui-cpp_1.6.4-1 \
@@ -4468,37 +4667,37 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                      rtsp-image-transport/rtsp-image-transport_2.0.2-1 \
                          realtime-support/rttest_0.17.1-3 \
                                    ruckig/ruckig_0.9.2-5 \
-                  rviz-2d-overlay-plugins/rviz-2d-overlay-msgs_1.4.2-1 \
-                  rviz-2d-overlay-plugins/rviz-2d-overlay-plugins_1.4.2-1 \
-                                     rviz/rviz-assimp-vendor_14.1.24-1 \
-                                     rviz/rviz-common_14.1.24-1 \
-                                     rviz/rviz-default-plugins_14.1.24-1 \
+                  rviz-2d-overlay-plugins/rviz-2d-overlay-msgs_1.4.3-1 \
+                  rviz-2d-overlay-plugins/rviz-2d-overlay-plugins_1.4.3-1 \
+                                     rviz/rviz-assimp-vendor_14.1.25-1 \
+                                     rviz/rviz-common_14.1.25-1 \
+                                     rviz/rviz-default-plugins_14.1.25-1 \
                                 imu-tools/rviz-imu-plugin_2.1.6-1 \
                   moveit-task-constructor/rviz-marker-tools_0.1.8-1 \
                            move-base-flex/rviz-mbf-plugins_1.2.1-1 \
-                                     rviz/rviz-ogre-vendor_14.1.24-1 \
-                                     rviz/rviz-rendering_14.1.24-1 \
-                                     rviz/rviz-rendering-tests_14.1.24-1 \
-                           rviz-satellite/rviz-satellite_4.4.0-1 \
-                                     rviz/rviz-visual-testing-framework_14.1.24-1 \
+                                     rviz/rviz-ogre-vendor_14.1.25-1 \
+                                     rviz/rviz-rendering_14.1.25-1 \
+                                     rviz/rviz-rendering-tests_14.1.25-1 \
+                           rviz-satellite/rviz-satellite_4.4.1-1 \
+                                     rviz/rviz-visual-testing-framework_14.1.25-1 \
                         rviz-visual-tools/rviz-visual-tools_4.2.0-1 \
-                                     rviz/rviz2_14.1.24-1 \
+                                     rviz/rviz2_14.1.25-1 \
                                sbg-driver/sbg-driver_3.4.0-1 \
                            scan-2d-merger/scan-2d-merger_2.1.0-1 \
                     scan-detection-fusion/scan-detection-fusion_0.1.0-2 \
-                       scenario-execution/scenario-execution_1.7.0-1 \
-                       scenario-execution/scenario-execution-control_1.7.0-1 \
-                       scenario-execution/scenario-execution-coverage_1.7.0-1 \
-                       scenario-execution/scenario-execution-dataops_1.7.0-1 \
-                       scenario-execution/scenario-execution-gazebo_1.7.0-1 \
-                       scenario-execution/scenario-execution-interfaces_1.7.0-1 \
-                       scenario-execution/scenario-execution-nav2_1.7.0-1 \
-                       scenario-execution/scenario-execution-network_1.7.0-1 \
-                       scenario-execution/scenario-execution-os_1.7.0-1 \
-                       scenario-execution/scenario-execution-ros_1.7.0-1 \
-                       scenario-execution/scenario-execution-rviz_1.7.0-1 \
-                       scenario-execution/scenario-execution-sim_1.7.0-1 \
-                       scenario-execution/scenario-execution-x11_1.7.0-1 \
+                       scenario-execution/scenario-execution_1.10.0-1 \
+                       scenario-execution/scenario-execution-control_1.10.0-1 \
+                       scenario-execution/scenario-execution-coverage_1.10.0-1 \
+                       scenario-execution/scenario-execution-dataops_1.10.0-1 \
+                       scenario-execution/scenario-execution-gazebo_1.10.0-1 \
+                       scenario-execution/scenario-execution-interfaces_1.10.0-1 \
+                       scenario-execution/scenario-execution-nav2_1.10.0-1 \
+                       scenario-execution/scenario-execution-network_1.10.0-1 \
+                       scenario-execution/scenario-execution-os_1.10.0-1 \
+                       scenario-execution/scenario-execution-ros_1.10.0-1 \
+                       scenario-execution/scenario-execution-rviz_1.10.0-1 \
+                       scenario-execution/scenario-execution-sim_1.10.0-1 \
+                       scenario-execution/scenario-execution-x11_1.10.0-1 \
                             sdformat-urdf/sdformat-test-files_1.0.2-1 \
                             sdformat-urdf/sdformat-urdf_1.0.2-1 \
                           sdformat-vendor/sdformat-vendor_0.0.14-1 \
@@ -4506,15 +4705,16 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                               diagnostics/self-test_4.2.7-1 \
                         common-interfaces/sensor-msgs_5.3.8-1 \
                         common-interfaces/sensor-msgs-py_5.3.8-1 \
-                   septentrio-gnss-driver/septentrio-gnss-driver_1.5.0-1 \
+                   septentrio-gnss-driver/septentrio-gnss-driver_1.5.1-1 \
                         transport-drivers/serial-driver_1.2.0-4 \
                            rcl-interfaces/service-msgs_2.0.4-1 \
+                             jsk-3rdparty/sesame-ros_3.0.2-2 \
                         common-interfaces/shape-msgs_5.3.8-1 \
                                   rosbag2/shared-queues-vendor_0.26.11-1 \
                  sick-safetyscanners-base/sick-safetyscanners-base_1.0.5-1 \
                      sick-safetyscanners2/sick-safetyscanners2_1.0.5-1 \
           sick-safetyscanners2-interfaces/sick-safetyscanners2-interfaces_1.0.1-1 \
-                  sick-safevisionary-base/sick-safevisionary-base_1.0.1-3 \
+                  sick-safevisionary-base/sick-safevisionary-base_1.0.2-1 \
                   sick-safevisionary-ros2/sick-safevisionary-driver_1.0.5-1 \
                   sick-safevisionary-ros2/sick-safevisionary-interfaces_1.0.5-1 \
                   sick-safevisionary-ros2/sick-safevisionary-tests_1.0.5-1 \
@@ -4547,8 +4747,8 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                         soccer-interfaces/soccer-vision-attribute-msgs_1.0.0-2 \
                                sol-vendor/sol-vendor_0.0.3-5 \
                                    sophus/sophus_1.22.9102-2 \
-                             audio-common/sound-play_0.4.1-1 \
-                             audio-common/sound-play-msgs_0.4.1-1 \
+                             audio-common/sound-play_0.4.2-1 \
+                             audio-common/sound-play-msgs_0.4.2-1 \
                          joystick-drivers/spacenav_3.3.0-3 \
               spatio-temporal-voxel-layer/spatio-temporal-voxel-layer_2.5.5-1 \
                             spdlog-vendor/spdlog-vendor_1.6.2-1 \
@@ -4570,6 +4770,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                            image-pipeline/stereo-image-proc_5.0.13-1 \
                         common-interfaces/stereo-msgs_5.3.8-1 \
                                     stomp/stomp_0.1.2-4 \
+                             jsk-3rdparty/switchbot-ros_3.0.2-2 \
                              marti-common/swri-cli-tools_3.12.0-1 \
                              swri-console/swri-console_2.4.0-1 \
                              marti-common/swri-console-util_3.12.0-1 \
@@ -4599,6 +4800,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                     tensorrt-cmake-module/tensorrt-cmake-module_0.0.5-1 \
                           apex-test-tools/test-apex-test-tools_0.0.2-9 \
                      test-interface-files/test-interface-files_0.11.1-1 \
+                                   mavros/test-mavros_2.18.0-1 \
                            rcl-interfaces/test-msgs_2.0.4-1 \
                       tf-namespace-bridge/tf-namespace-bridge_0.1.0-1 \
                        tf-transformations/tf-transformations_1.1.1-1 \
@@ -4619,185 +4821,186 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                       tf2-web-republisher/tf2-web-republisher_1.0.0-1 \
                       tf2-web-republisher/tf2-web-republisher-interfaces_1.0.0-1 \
                   image-transport-plugins/theora-image-transport_4.0.7-1 \
-                                   mapviz/tile-map_4.2.0-2 \
+                    autoware-rviz-plugins/tier4-datetime-rviz-plugin_0.7.0-1 \
+                                   mapviz/tile-map_4.3.0-1 \
                         tinyspline-vendor/tinyspline-vendor_0.6.1-1 \
                            tinyxml-vendor/tinyxml-vendor_0.10.0-3 \
                           tinyxml2-vendor/tinyxml2-vendor_0.9.2-1 \
                             cpp-polyfills/tl-expected_1.3.2-1 \
                                      tlsf/tlsf_0.9.1-2 \
                          realtime-support/tlsf-cpp_0.17.1-3 \
-                                    tobas/tobas_2.16.9-1 \
-                                    tobas/tobas-actuator-test_2.16.9-1 \
-                                    tobas/tobas-algorithm_2.16.9-1 \
-                                    tobas/tobas-bootmedia-config_2.16.9-1 \
-                                    tobas/tobas-camera_2.16.9-1 \
-                                    tobas/tobas-camera-msgs_2.16.9-1 \
-                                    tobas/tobas-camera-ros-interface_2.16.9-1 \
-                                    tobas/tobas-code-style_2.16.9-1 \
-                                    tobas/tobas-colcon-cpp_2.16.9-1 \
-                                    tobas/tobas-command-msgs_2.16.9-1 \
-                                    tobas/tobas-command-msgs-adapter_2.16.9-1 \
-                                    tobas/tobas-common_2.16.9-1 \
-                                    tobas/tobas-components-rt_2.16.9-1 \
-                                    tobas/tobas-config-servers_2.16.9-1 \
-                                    tobas/tobas-connection-monitor_2.16.9-1 \
-                                    tobas/tobas-constants_2.16.9-1 \
-                                    tobas/tobas-control_2.16.9-1 \
-                                    tobas/tobas-control-system_2.16.9-1 \
-                                    tobas/tobas-controllers_2.16.9-1 \
-                                    tobas/tobas-core_2.16.9-1 \
-                                    tobas/tobas-cpp-code-style-example_2.16.9-1 \
-                                    tobas/tobas-crypt_2.16.9-1 \
-                                    tobas/tobas-cui_2.16.9-1 \
-                                    tobas/tobas-cyclonedds-config_2.16.9-1 \
-                                    tobas/tobas-debug-msgs_2.16.9-1 \
-                                    tobas/tobas-debug-msgs-adapter_2.16.9-1 \
-                                    tobas/tobas-debug-tools_2.16.9-1 \
-                                    tobas/tobas-description_2.16.9-1 \
-                                    tobas/tobas-disturbance-observer_2.16.9-1 \
-                                    tobas/tobas-dparam_2.16.9-1 \
-                                    tobas/tobas-dparam-client_2.16.9-1 \
-                                    tobas/tobas-dparam-common_2.16.9-1 \
-                                    tobas/tobas-dparam-msgs_2.16.9-1 \
-                                    tobas/tobas-dparam-server_2.16.9-1 \
-                                    tobas/tobas-drone_2.16.9-1 \
-                                    tobas/tobas-drone-core_2.16.9-1 \
-                                    tobas/tobas-drone-msgs_2.16.9-1 \
-                                    tobas/tobas-drone-msgs-adapter_2.16.9-1 \
-                                    tobas/tobas-drone-server_2.16.9-1 \
-                                    tobas/tobas-drone-tools_2.16.9-1 \
-                                    tobas/tobas-dsp_2.16.9-1 \
-                                    tobas/tobas-dummy-pkg_2.16.9-1 \
-                                    tobas/tobas-dynamixel_2.16.9-1 \
-                                    tobas/tobas-dynamixel-handler_2.16.9-1 \
-                                    tobas/tobas-dynamixel-msgs_2.16.9-1 \
-                                    tobas/tobas-dynamixel-ros-interface_2.16.9-1 \
-                                    tobas/tobas-eigen-conversions_2.16.9-1 \
-                                    tobas/tobas-eigen-msgs_2.16.9-1 \
-                                    tobas/tobas-eigen-msgs-adapter_2.16.9-1 \
-                                    tobas/tobas-eigen-tools_2.16.9-1 \
-                                    tobas/tobas-eskf_2.16.9-1 \
-                                    tobas/tobas-examples_2.16.9-1 \
-                                    tobas/tobas-examples-cpp_2.16.9-1 \
-                                    tobas/tobas-examples-py_2.16.9-1 \
-                                    tobas/tobas-external_2.16.9-1 \
-                                    tobas/tobas-failsafe_2.16.9-1 \
-                                    tobas/tobas-fake-publishers_2.16.9-1 \
-                                    tobas/tobas-fc1xx_2.16.9-1 \
-                                    tobas/tobas-fc1xx-core_2.16.9-1 \
-                                    tobas/tobas-fc1xx-ros_2.16.9-1 \
-                                    tobas/tobas-fc1xx-test_2.16.9-1 \
-                                    tobas/tobas-fc2xx_2.16.9-1 \
-                                    tobas/tobas-fc2xx-core_2.16.9-1 \
-                                    tobas/tobas-fc2xx-ros_2.16.9-1 \
-                                    tobas/tobas-fc2xx-test_2.16.9-1 \
-                                    tobas/tobas-fixed-wing-controller_2.16.9-1 \
-                                    tobas/tobas-flight-log-gui_2.16.9-1 \
-                                    tobas/tobas-gamepad_2.16.9-1 \
-                                    tobas/tobas-gamepad-core_2.16.9-1 \
-                                    tobas/tobas-gamepad-ros_2.16.9-1 \
-                                    tobas/tobas-gazebo_2.16.9-1 \
-                                    tobas/tobas-gazebo-common_2.16.9-1 \
-                                    tobas/tobas-gazebo-conversions_2.16.9-1 \
-                                    tobas/tobas-gazebo-gui-plugins_2.16.9-1 \
-                                    tobas/tobas-gazebo-msgs_2.16.9-1 \
-                                    tobas/tobas-gazebo-ros_2.16.9-1 \
-                                    tobas/tobas-gazebo-sim_2.16.9-1 \
-                                    tobas/tobas-gazebo-system-plugins_2.16.9-1 \
-                                    tobas/tobas-gazebo-tools_2.16.9-1 \
-                                    tobas/tobas-gcs_2.16.9-1 \
-                                    tobas/tobas-geographic_2.16.9-1 \
-                                    tobas/tobas-git_2.16.9-1 \
-                                    tobas/tobas-gui_2.16.9-1 \
-                                    tobas/tobas-gui-common_2.16.9-1 \
-                                    tobas/tobas-hardware_2.16.9-1 \
-                                    tobas/tobas-hardware-common_2.16.9-1 \
-                                    tobas/tobas-ic-drivers_2.16.9-1 \
-                                    tobas/tobas-ic-drivers-ros_2.16.9-1 \
-                                    tobas/tobas-image-processing_2.16.9-1 \
-                                    tobas/tobas-inja-vendor_2.16.9-1 \
-                                    tobas/tobas-joint-states-bridge_2.16.9-1 \
-                                    tobas/tobas-kdl_2.16.9-1 \
-                                    tobas/tobas-kdl-conversions_2.16.9-1 \
-                                    tobas/tobas-kdl-msgs_2.16.9-1 \
-                                    tobas/tobas-kdl-msgs-adapter_2.16.9-1 \
-                                    tobas/tobas-kdl-parser_2.16.9-1 \
-                                    tobas/tobas-keyboard_2.16.9-1 \
-                                    tobas/tobas-keyboard-teleop_2.16.9-1 \
-                                    tobas/tobas-landing-detection_2.16.9-1 \
-                                    tobas/tobas-linux_2.16.9-1 \
-                                    tobas/tobas-manipulation_2.16.9-1 \
-                                    tobas/tobas-math_2.16.9-1 \
-                                    tobas/tobas-mission_2.16.9-1 \
-                                    tobas/tobas-mission-execution-mc_2.16.9-1 \
-                                    tobas/tobas-mission-items_2.16.9-1 \
-                                    tobas/tobas-mission-msgs_2.16.9-1 \
-                                    tobas/tobas-mission-msgs-adapter_2.16.9-1 \
-                                    tobas/tobas-msgs_2.16.9-1 \
-                                    tobas/tobas-msgs-adapter_2.16.9-1 \
-                                    tobas/tobas-nlp_2.16.9-1 \
-                                    tobas/tobas-node_2.16.9-1 \
-                                    tobas/tobas-nonplanar-multi-controller_2.16.9-1 \
-                                    tobas/tobas-parameter-tuning_2.16.9-1 \
-                                    tobas/tobas-path-tools_2.16.9-1 \
-                                    tobas/tobas-planar-multi-controller_2.16.9-1 \
-                                    tobas/tobas-pose-pid_2.16.9-1 \
-                                    tobas/tobas-property_2.16.9-1 \
-                                    tobas/tobas-property-client_2.16.9-1 \
-                                    tobas/tobas-property-common_2.16.9-1 \
-                                    tobas/tobas-property-msgs_2.16.9-1 \
-                                    tobas/tobas-property-server_2.16.9-1 \
-                                    tobas/tobas-property-tree_2.16.9-1 \
-                                    tobas/tobas-qt-tools_2.16.9-1 \
-                                    tobas/tobas-quadprog_2.16.9-1 \
-                                    tobas/tobas-qwt-wrapper_2.16.9-1 \
-                                    tobas/tobas-random-axis-tilt-multi-controller_2.16.9-1 \
-                                    tobas/tobas-rapidcsv-vendor_2.16.9-1 \
-                                    tobas/tobas-rc-teleop_2.16.9-1 \
-                                    tobas/tobas-real_2.16.9-1 \
-                                    tobas/tobas-real-common_2.16.9-1 \
-                                    tobas/tobas-real-msgs_2.16.9-1 \
-                                    tobas/tobas-real-ros_2.16.9-1 \
-                                    tobas/tobas-ros-interface_2.16.9-1 \
-                                    tobas/tobas-ros2-tools_2.16.9-1 \
-                                    tobas/tobas-rosbag-recorder_2.16.9-1 \
-                                    tobas/tobas-rotor-anomaly-detection_2.16.9-1 \
-                                    tobas/tobas-rotor-controller_2.16.9-1 \
-                                    tobas/tobas-rqt-bridge_2.16.9-1 \
-                                    tobas/tobas-rviz-plugin_2.16.9-1 \
-                                    tobas/tobas-rviz-wrapper_2.16.9-1 \
-                                    tobas/tobas-sbus-driver_2.16.9-1 \
-                                    tobas/tobas-sensor-calibration_2.16.9-1 \
-                                    tobas/tobas-setup-assistant_2.16.9-1 \
-                                    tobas/tobas-simulation-gui_2.16.9-1 \
-                                    tobas/tobas-ssh_2.16.9-1 \
-                                    tobas/tobas-ssh-authkey_2.16.9-1 \
-                                    tobas/tobas-ssh-client_2.16.9-1 \
-                                    tobas/tobas-ssh-msgs_2.16.9-1 \
-                                    tobas/tobas-ssh-server_2.16.9-1 \
-                                    tobas/tobas-std-msgs_2.16.9-1 \
-                                    tobas/tobas-std-msgs-adapter_2.16.9-1 \
-                                    tobas/tobas-std-tools_2.16.9-1 \
-                                    tobas/tobas-string-tools_2.16.9-1 \
-                                    tobas/tobas-tile-proxy_2.16.9-1 \
-                                    tobas/tobas-time-tools_2.16.9-1 \
-                                    tobas/tobas-tools_2.16.9-1 \
-                                    tobas/tobas-topic-throttle_2.16.9-1 \
-                                    tobas/tobas-trajectory-generation_2.16.9-1 \
-                                    tobas/tobas-tree-server_2.16.9-1 \
-                                    tobas/tobas-uadf_2.16.9-1 \
-                                    tobas/tobas-udev_2.16.9-1 \
-                                    tobas/tobas-urdf_2.16.9-1 \
-                                    tobas/tobas-urdf-builder_2.16.9-1 \
-                                    tobas/tobas-urdf-builder-plugin_2.16.9-1 \
-                                    tobas/tobas-version_2.16.9-1 \
-                                    tobas/tobas-vibration-filter_2.16.9-1 \
-                                    tobas/tobas-visualization-msgs_2.16.9-1 \
-                                    tobas/tobas-wind-model_2.16.9-1 \
-                                    tobas/tobas-wpa-supplicant_2.16.9-1 \
-                                    tobas/tobas-xml-tools_2.16.9-1 \
-                                    tobas/tobas-y-axis-tilt-multi-controller_2.16.9-1 \
-                                    tobas/tobas-yaml-tools_2.16.9-1 \
+                                    tobas/tobas_2.16.11-1 \
+                                    tobas/tobas-actuator-test_2.16.11-1 \
+                                    tobas/tobas-algorithm_2.16.11-1 \
+                                    tobas/tobas-bootmedia-config_2.16.11-1 \
+                                    tobas/tobas-camera_2.16.11-1 \
+                                    tobas/tobas-camera-msgs_2.16.11-1 \
+                                    tobas/tobas-camera-ros-interface_2.16.11-1 \
+                                    tobas/tobas-code-style_2.16.11-1 \
+                                    tobas/tobas-colcon-cpp_2.16.11-1 \
+                                    tobas/tobas-command-msgs_2.16.11-1 \
+                                    tobas/tobas-command-msgs-adapter_2.16.11-1 \
+                                    tobas/tobas-common_2.16.11-1 \
+                                    tobas/tobas-components-rt_2.16.11-1 \
+                                    tobas/tobas-config-servers_2.16.11-1 \
+                                    tobas/tobas-connection-monitor_2.16.11-1 \
+                                    tobas/tobas-constants_2.16.11-1 \
+                                    tobas/tobas-control_2.16.11-1 \
+                                    tobas/tobas-control-system_2.16.11-1 \
+                                    tobas/tobas-controllers_2.16.11-1 \
+                                    tobas/tobas-core_2.16.11-1 \
+                                    tobas/tobas-cpp-code-style-example_2.16.11-1 \
+                                    tobas/tobas-crypt_2.16.11-1 \
+                                    tobas/tobas-cui_2.16.11-1 \
+                                    tobas/tobas-cyclonedds-config_2.16.11-1 \
+                                    tobas/tobas-debug-msgs_2.16.11-1 \
+                                    tobas/tobas-debug-msgs-adapter_2.16.11-1 \
+                                    tobas/tobas-debug-tools_2.16.11-1 \
+                                    tobas/tobas-description_2.16.11-1 \
+                                    tobas/tobas-disturbance-observer_2.16.11-1 \
+                                    tobas/tobas-dparam_2.16.11-1 \
+                                    tobas/tobas-dparam-client_2.16.11-1 \
+                                    tobas/tobas-dparam-common_2.16.11-1 \
+                                    tobas/tobas-dparam-msgs_2.16.11-1 \
+                                    tobas/tobas-dparam-server_2.16.11-1 \
+                                    tobas/tobas-drone_2.16.11-1 \
+                                    tobas/tobas-drone-core_2.16.11-1 \
+                                    tobas/tobas-drone-msgs_2.16.11-1 \
+                                    tobas/tobas-drone-msgs-adapter_2.16.11-1 \
+                                    tobas/tobas-drone-server_2.16.11-1 \
+                                    tobas/tobas-drone-tools_2.16.11-1 \
+                                    tobas/tobas-dsp_2.16.11-1 \
+                                    tobas/tobas-dummy-pkg_2.16.11-1 \
+                                    tobas/tobas-dynamixel_2.16.11-1 \
+                                    tobas/tobas-dynamixel-handler_2.16.11-1 \
+                                    tobas/tobas-dynamixel-msgs_2.16.11-1 \
+                                    tobas/tobas-dynamixel-ros-interface_2.16.11-1 \
+                                    tobas/tobas-eigen-conversions_2.16.11-1 \
+                                    tobas/tobas-eigen-msgs_2.16.11-1 \
+                                    tobas/tobas-eigen-msgs-adapter_2.16.11-1 \
+                                    tobas/tobas-eigen-tools_2.16.11-1 \
+                                    tobas/tobas-eskf_2.16.11-1 \
+                                    tobas/tobas-examples_2.16.11-1 \
+                                    tobas/tobas-examples-cpp_2.16.11-1 \
+                                    tobas/tobas-examples-py_2.16.11-1 \
+                                    tobas/tobas-external_2.16.11-1 \
+                                    tobas/tobas-failsafe_2.16.11-1 \
+                                    tobas/tobas-fake-publishers_2.16.11-1 \
+                                    tobas/tobas-fc1xx_2.16.11-1 \
+                                    tobas/tobas-fc1xx-core_2.16.11-1 \
+                                    tobas/tobas-fc1xx-ros_2.16.11-1 \
+                                    tobas/tobas-fc1xx-test_2.16.11-1 \
+                                    tobas/tobas-fc2xx_2.16.11-1 \
+                                    tobas/tobas-fc2xx-core_2.16.11-1 \
+                                    tobas/tobas-fc2xx-ros_2.16.11-1 \
+                                    tobas/tobas-fc2xx-test_2.16.11-1 \
+                                    tobas/tobas-fixed-wing-controller_2.16.11-1 \
+                                    tobas/tobas-flight-log-gui_2.16.11-1 \
+                                    tobas/tobas-gamepad_2.16.11-1 \
+                                    tobas/tobas-gamepad-core_2.16.11-1 \
+                                    tobas/tobas-gamepad-ros_2.16.11-1 \
+                                    tobas/tobas-gazebo_2.16.11-1 \
+                                    tobas/tobas-gazebo-common_2.16.11-1 \
+                                    tobas/tobas-gazebo-conversions_2.16.11-1 \
+                                    tobas/tobas-gazebo-gui-plugins_2.16.11-1 \
+                                    tobas/tobas-gazebo-msgs_2.16.11-1 \
+                                    tobas/tobas-gazebo-ros_2.16.11-1 \
+                                    tobas/tobas-gazebo-sim_2.16.11-1 \
+                                    tobas/tobas-gazebo-system-plugins_2.16.11-1 \
+                                    tobas/tobas-gazebo-tools_2.16.11-1 \
+                                    tobas/tobas-gcs_2.16.11-1 \
+                                    tobas/tobas-geographic_2.16.11-1 \
+                                    tobas/tobas-git_2.16.11-1 \
+                                    tobas/tobas-gui_2.16.11-1 \
+                                    tobas/tobas-gui-common_2.16.11-1 \
+                                    tobas/tobas-hardware_2.16.11-1 \
+                                    tobas/tobas-hardware-common_2.16.11-1 \
+                                    tobas/tobas-ic-drivers_2.16.11-1 \
+                                    tobas/tobas-ic-drivers-ros_2.16.11-1 \
+                                    tobas/tobas-image-processing_2.16.11-1 \
+                                    tobas/tobas-inja-vendor_2.16.11-1 \
+                                    tobas/tobas-joint-states-bridge_2.16.11-1 \
+                                    tobas/tobas-kdl_2.16.11-1 \
+                                    tobas/tobas-kdl-conversions_2.16.11-1 \
+                                    tobas/tobas-kdl-msgs_2.16.11-1 \
+                                    tobas/tobas-kdl-msgs-adapter_2.16.11-1 \
+                                    tobas/tobas-kdl-parser_2.16.11-1 \
+                                    tobas/tobas-keyboard_2.16.11-1 \
+                                    tobas/tobas-keyboard-teleop_2.16.11-1 \
+                                    tobas/tobas-landing-detection_2.16.11-1 \
+                                    tobas/tobas-linux_2.16.11-1 \
+                                    tobas/tobas-manipulation_2.16.11-1 \
+                                    tobas/tobas-math_2.16.11-1 \
+                                    tobas/tobas-mission_2.16.11-1 \
+                                    tobas/tobas-mission-execution-mc_2.16.11-1 \
+                                    tobas/tobas-mission-items_2.16.11-1 \
+                                    tobas/tobas-mission-msgs_2.16.11-1 \
+                                    tobas/tobas-mission-msgs-adapter_2.16.11-1 \
+                                    tobas/tobas-msgs_2.16.11-1 \
+                                    tobas/tobas-msgs-adapter_2.16.11-1 \
+                                    tobas/tobas-nlp_2.16.11-1 \
+                                    tobas/tobas-node_2.16.11-1 \
+                                    tobas/tobas-nonplanar-multi-controller_2.16.11-1 \
+                                    tobas/tobas-parameter-tuning_2.16.11-1 \
+                                    tobas/tobas-path-tools_2.16.11-1 \
+                                    tobas/tobas-planar-multi-controller_2.16.11-1 \
+                                    tobas/tobas-pose-pid_2.16.11-1 \
+                                    tobas/tobas-property_2.16.11-1 \
+                                    tobas/tobas-property-client_2.16.11-1 \
+                                    tobas/tobas-property-common_2.16.11-1 \
+                                    tobas/tobas-property-msgs_2.16.11-1 \
+                                    tobas/tobas-property-server_2.16.11-1 \
+                                    tobas/tobas-property-tree_2.16.11-1 \
+                                    tobas/tobas-qt-tools_2.16.11-1 \
+                                    tobas/tobas-quadprog_2.16.11-1 \
+                                    tobas/tobas-qwt-wrapper_2.16.11-1 \
+                                    tobas/tobas-random-axis-tilt-multi-controller_2.16.11-1 \
+                                    tobas/tobas-rapidcsv-vendor_2.16.11-1 \
+                                    tobas/tobas-rc-teleop_2.16.11-1 \
+                                    tobas/tobas-real_2.16.11-1 \
+                                    tobas/tobas-real-common_2.16.11-1 \
+                                    tobas/tobas-real-msgs_2.16.11-1 \
+                                    tobas/tobas-real-ros_2.16.11-1 \
+                                    tobas/tobas-ros-interface_2.16.11-1 \
+                                    tobas/tobas-ros2-tools_2.16.11-1 \
+                                    tobas/tobas-rosbag-recorder_2.16.11-1 \
+                                    tobas/tobas-rotor-anomaly-detection_2.16.11-1 \
+                                    tobas/tobas-rotor-controller_2.16.11-1 \
+                                    tobas/tobas-rqt-bridge_2.16.11-1 \
+                                    tobas/tobas-rviz-plugin_2.16.11-1 \
+                                    tobas/tobas-rviz-wrapper_2.16.11-1 \
+                                    tobas/tobas-sbus-driver_2.16.11-1 \
+                                    tobas/tobas-sensor-calibration_2.16.11-1 \
+                                    tobas/tobas-setup-assistant_2.16.11-1 \
+                                    tobas/tobas-simulation-gui_2.16.11-1 \
+                                    tobas/tobas-ssh_2.16.11-1 \
+                                    tobas/tobas-ssh-authkey_2.16.11-1 \
+                                    tobas/tobas-ssh-client_2.16.11-1 \
+                                    tobas/tobas-ssh-msgs_2.16.11-1 \
+                                    tobas/tobas-ssh-server_2.16.11-1 \
+                                    tobas/tobas-std-msgs_2.16.11-1 \
+                                    tobas/tobas-std-msgs-adapter_2.16.11-1 \
+                                    tobas/tobas-std-tools_2.16.11-1 \
+                                    tobas/tobas-string-tools_2.16.11-1 \
+                                    tobas/tobas-tile-proxy_2.16.11-1 \
+                                    tobas/tobas-time-tools_2.16.11-1 \
+                                    tobas/tobas-tools_2.16.11-1 \
+                                    tobas/tobas-topic-throttle_2.16.11-1 \
+                                    tobas/tobas-trajectory-generation_2.16.11-1 \
+                                    tobas/tobas-tree-server_2.16.11-1 \
+                                    tobas/tobas-uadf_2.16.11-1 \
+                                    tobas/tobas-udev_2.16.11-1 \
+                                    tobas/tobas-urdf_2.16.11-1 \
+                                    tobas/tobas-urdf-builder_2.16.11-1 \
+                                    tobas/tobas-urdf-builder-plugin_2.16.11-1 \
+                                    tobas/tobas-version_2.16.11-1 \
+                                    tobas/tobas-vibration-filter_2.16.11-1 \
+                                    tobas/tobas-visualization-msgs_2.16.11-1 \
+                                    tobas/tobas-wind-model_2.16.11-1 \
+                                    tobas/tobas-wpa-supplicant_2.16.11-1 \
+                                    tobas/tobas-xml-tools_2.16.11-1 \
+                                    tobas/tobas-y-axis-tilt-multi-controller_2.16.11-1 \
+                                    tobas/tobas-yaml-tools_2.16.11-1 \
                                     demos/topic-monitor_0.33.11-1 \
                                     demos/topic-statistics-demo_0.33.11-1 \
                               topic-tools/topic-tools_1.3.4-1 \
@@ -4806,14 +5009,14 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                   trac-ik/trac-ik_2.0.2-1 \
                                   trac-ik/trac-ik-kinematics-plugin_2.0.2-1 \
                                   trac-ik/trac-ik-lib_2.0.2-1 \
-                             ros2-tracing/tracetools_8.2.6-1 \
+                             ros2-tracing/tracetools_8.2.7-1 \
                   tracetools-acceleration/tracetools-acceleration_0.4.1-4 \
                       tracetools-analysis/tracetools-analysis_3.0.0-6 \
                            image-pipeline/tracetools-image-pipeline_5.0.13-1 \
-                             ros2-tracing/tracetools-launch_8.2.6-1 \
-                             ros2-tracing/tracetools-read_8.2.6-1 \
-                             ros2-tracing/tracetools-test_8.2.6-1 \
-                             ros2-tracing/tracetools-trace_8.2.6-1 \
+                             ros2-tracing/tracetools-launch_8.2.7-1 \
+                             ros2-tracing/tracetools-read_8.2.7-1 \
+                             ros2-tracing/tracetools-test_8.2.7-1 \
+                             ros2-tracing/tracetools-trace_8.2.7-1 \
                       trackdlo-perception/trackdlo-bringup_2.0.0-1 \
                       trackdlo-perception/trackdlo-core_2.0.0-1 \
                       trackdlo-perception/trackdlo-msgs_2.0.0-1 \
@@ -4831,7 +5034,7 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                               turtle-nest/turtle-nest_1.2.1-1 \
                        geometry-tutorials/turtle-tf2-cpp_0.5.0-1 \
                        geometry-tutorials/turtle-tf2-py_0.5.0-1 \
-                               turtlebot3/turtlebot3_2.3.7-1 \
+                               turtlebot3/turtlebot3_2.4.1-1 \
                   turtlebot3-applications/turtlebot3-applications_1.3.3-1 \
              turtlebot3-applications-msgs/turtlebot3-applications-msgs_1.0.1-1 \
                   turtlebot3-applications/turtlebot3-aruco-tracker_1.3.3-1 \
@@ -4841,10 +5044,10 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                       turtlebot3-autorace/turtlebot3-autorace-camera_1.2.2-1 \
                       turtlebot3-autorace/turtlebot3-autorace-detect_1.2.2-1 \
                       turtlebot3-autorace/turtlebot3-autorace-mission_1.2.2-1 \
-                               turtlebot3/turtlebot3-bringup_2.3.7-1 \
-                               turtlebot3/turtlebot3-cartographer_2.3.7-1 \
-                               turtlebot3/turtlebot3-description_2.3.7-1 \
-                               turtlebot3/turtlebot3-example_2.3.7-1 \
+                               turtlebot3/turtlebot3-bringup_2.4.1-1 \
+                               turtlebot3/turtlebot3-cartographer_2.4.1-1 \
+                               turtlebot3/turtlebot3-description_2.4.1-1 \
+                               turtlebot3/turtlebot3-example_2.4.1-1 \
                    turtlebot3-simulations/turtlebot3-fake-node_2.3.7-1 \
                   turtlebot3-applications/turtlebot3-follower_1.3.3-1 \
                    turtlebot3-simulations/turtlebot3-gazebo_2.3.7-1 \
@@ -4862,11 +5065,11 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                   turtlebot3-manipulation/turtlebot3-manipulation-navigation2_2.2.1-1 \
                   turtlebot3-manipulation/turtlebot3-manipulation-teleop_2.2.1-1 \
                           turtlebot3-msgs/turtlebot3-msgs_2.4.0-1 \
-                               turtlebot3/turtlebot3-navigation2_2.3.7-1 \
-                               turtlebot3/turtlebot3-node_2.3.7-1 \
+                               turtlebot3/turtlebot3-navigation2_2.4.1-1 \
+                               turtlebot3/turtlebot3-node_2.4.1-1 \
                   turtlebot3-applications/turtlebot3-panorama_1.3.3-1 \
                    turtlebot3-simulations/turtlebot3-simulations_2.3.7-1 \
-                               turtlebot3/turtlebot3-teleop_2.3.7-1 \
+                               turtlebot3/turtlebot3-teleop_2.4.1-1 \
                   turtlebot3-applications/turtlebot3-yolo-object-detection_1.3.3-1 \
                          turtlebot4-robot/turtlebot4-base_2.0.1-2 \
                          turtlebot4-robot/turtlebot4-bringup_2.0.1-2 \
@@ -4916,15 +5119,16 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                                     unbag/unbag_1.3.2-1 \
                         uncrustify-vendor/uncrustify-vendor_3.0.1-1 \
                    unique-identifier-msgs/unique-identifier-msgs_2.5.1-1 \
-                          ur-robot-driver/ur_3.10.0-1 \
-                          ur-robot-driver/ur-calibration_3.10.0-1 \
-                        ur-client-library/ur-client-library_2.17.0-1 \
-                          ur-robot-driver/ur-controllers_3.10.0-1 \
-                          ur-robot-driver/ur-dashboard-msgs_3.10.0-1 \
+                             unitree-sdk2/unitree-sdk2_2.0.0-2 \
+                          ur-robot-driver/ur_3.11.0-1 \
+                          ur-robot-driver/ur-calibration_3.11.0-1 \
+                        ur-client-library/ur-client-library_2.19.1-1 \
+                          ur-robot-driver/ur-controllers_3.11.0-1 \
+                          ur-robot-driver/ur-dashboard-msgs_3.11.0-1 \
                            ur-description/ur-description_3.6.1-1 \
-                          ur-robot-driver/ur-moveit-config_3.10.0-1 \
+                          ur-robot-driver/ur-moveit-config_3.11.0-1 \
                                   ur-msgs/ur-msgs_2.7.0-1 \
-                          ur-robot-driver/ur-robot-driver_3.10.0-1 \
+                          ur-robot-driver/ur-robot-driver_3.11.0-1 \
                          ur-simulation-gz/ur-simulation-gz_2.6.0-1 \
                   inverse-dynamics-solver/ur10-inverse-dynamics-solver_2.0.3-1 \
                                      urdf/urdf_2.10.1-2 \
@@ -4981,24 +5185,26 @@ ROS_SUPERFLORE_GENERATED_RECIPE_BASENAMES_WITH_COMPONENT = "\
                          joystick-drivers/wiimote-msgs_3.3.0-3 \
                                  wireless/wireless-msgs_1.1.6-1 \
                                  wireless/wireless-watcher_1.1.6-1 \
-                                wirestead/wirestead_0.10.1-1 \
-                                    xacro/xacro_2.1.1-1 \
+                                wirestead/wirestead_0.10.2-1 \
+                                    xacro/xacro_2.2.0-1 \
                                     yaets/yaets_1.2.0-1 \
                           yaml-cpp-vendor/yaml-cpp-vendor_9.0.1-1 \
-                                   yasmin/yasmin_6.1.2-1 \
-                                   yasmin/yasmin-cli_6.1.2-1 \
-                                   yasmin/yasmin-demos_6.1.2-1 \
-                                   yasmin/yasmin-editor_6.1.2-1 \
-                                   yasmin/yasmin-factory_6.1.2-1 \
-                                   yasmin/yasmin-msgs_6.1.2-1 \
-                                   yasmin/yasmin-pcl_6.1.2-1 \
-                                   yasmin/yasmin-plugins-manager_6.1.2-1 \
-                                   yasmin/yasmin-ros_6.1.2-1 \
-                                   yasmin/yasmin-viewer_6.1.2-1 \
+                                   yasmin/yasmin_6.1.4-1 \
+                                   yasmin/yasmin-cli_6.1.4-1 \
+                                   yasmin/yasmin-demos_6.1.4-1 \
+                                   yasmin/yasmin-editor_6.1.4-1 \
+                                   yasmin/yasmin-factory_6.1.4-1 \
+                                   yasmin/yasmin-msgs_6.1.4-1 \
+                                   yasmin/yasmin-pcl_6.1.4-1 \
+                                   yasmin/yasmin-plugins-manager_6.1.4-1 \
+                                   yasmin/yasmin-ros_6.1.4-1 \
+                                   yasmin/yasmin-viewer_6.1.4-1 \
                                  zbar-ros/zbar-ros_0.6.0-1 \
                                  zbar-ros/zbar-ros-interfaces_0.6.0-1 \
-                     zed-ros2-description/zed-description_0.2.0-1 \
-                      zed-ros2-interfaces/zed-msgs_5.6.0-1 \
+                             jsk-3rdparty/zdepth_3.0.2-2 \
+                             jsk-3rdparty/zdepth-image-transport_3.0.2-2 \
+                     zed-ros2-description/zed-description_0.3.1-1 \
+                      zed-ros2-interfaces/zed-msgs_5.7.0-1 \
                          zenoh-bridge-dds/zenoh-bridge-dds_0.5.0-5 \
                                 rmw-zenoh/zenoh-cpp-vendor_0.2.13-1 \
                                 rmw-zenoh/zenoh-security-tools_0.2.13-1 \
@@ -5161,6 +5367,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     autoware-gnss-poser \
     autoware-ground-filter \
     autoware-gyro-odometer \
+    autoware-internal-control-msgs \
     autoware-internal-debug-msgs \
     autoware-internal-localization-msgs \
     autoware-internal-metric-msgs \
@@ -5174,12 +5381,15 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     autoware-lanelet2-map-visualizer \
     autoware-lanelet2-utils \
     autoware-localization-msgs \
+    autoware-localization-rviz-plugin \
     autoware-localization-util \
     autoware-map-height-fitter \
     autoware-map-loader \
     autoware-map-msgs \
     autoware-map-projection-loader \
     autoware-marker-utils \
+    autoware-minimap-overlay-rviz-plugin \
+    autoware-mission-details-overlay-rviz-plugin \
     autoware-mission-planner \
     autoware-motion-utils \
     autoware-motion-velocity-obstacle-stop-module \
@@ -5191,14 +5401,18 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     autoware-object-recognition-utils \
     autoware-objects-of-interest-marker-interface \
     autoware-osqp-interface \
+    autoware-overlay-rviz-plugin \
     autoware-path-generator \
     autoware-perception-msgs \
     autoware-perception-objects-converter \
+    autoware-perception-rviz-plugin \
     autoware-planning-factor-interface \
     autoware-planning-msgs \
+    autoware-planning-rviz-plugin \
     autoware-planning-test-manager \
     autoware-planning-topic-converter \
     autoware-point-types \
+    autoware-polar-grid \
     autoware-pose-initializer \
     autoware-qos-utils \
     autoware-qp-interface \
@@ -5210,15 +5424,18 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     autoware-simple-pure-pursuit \
     autoware-simulation-msgs \
     autoware-stop-filter \
+    autoware-string-stamped-rviz-plugin \
     autoware-system-msgs \
     autoware-test-node \
     autoware-test-utils \
+    autoware-topic-text-overlay-rviz-plugin \
     autoware-trajectory \
     autoware-twist2accel \
     autoware-utils \
     autoware-utils-debug \
     autoware-utils-diagnostics \
     autoware-utils-geometry \
+    autoware-utils-launch \
     autoware-utils-logging \
     autoware-utils-math \
     autoware-utils-pcl \
@@ -5291,6 +5508,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     canopen-ros2-controllers \
     canopen-tests \
     canopen-utils \
+    cartesian-limit-adapter \
     cartographer \
     cartographer-ros \
     cartographer-ros-msgs \
@@ -5298,6 +5516,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     cascade-lifecycle-msgs \
     catch-ros2 \
     chained-filter-controller \
+    chaplus-ros \
     cheese \
     cheese-interfaces \
     chomp-motion-planner \
@@ -5375,6 +5594,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     cras-bag-tools \
     cras-cpp-common \
     cras-msgs \
+    cras-py-common \
     cras-topic-tools \
     crazyflie \
     crazyflie-description \
@@ -5487,6 +5707,8 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     dynamixel-workbench \
     dynamixel-workbench-msgs \
     dynamixel-workbench-toolbox \
+    dynmsg \
+    dynmsg-demo \
     easynav \
     easynav-bonxai-maps-manager \
     easynav-common \
@@ -5563,12 +5785,24 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     ecl-type-traits \
     ecl-utilities \
     effort-controllers \
+    eidos \
+    eidos-msgs \
+    eidos-tools \
+    eidos-transform \
     eigen-stl-containers \
     eigen3-cmake-module \
     eigenpy \
     eiquadprog \
     elite-cs-series-sdk \
+    elite-robots \
+    elite-robots-calibration \
+    elite-robots-controllers \
+    elite-robots-dashboard-msgs \
     elite-robots-description \
+    elite-robots-driver \
+    elite-robots-moveit-config \
+    elite-robots-msgs \
+    emotion-analyzer \
     ess-imu-driver2 \
     etsi-its-cam-coding \
     etsi-its-cam-conversion \
@@ -5601,6 +5835,9 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     etsi-its-msgs \
     etsi-its-msgs-utils \
     etsi-its-primitives-conversion \
+    etsi-its-rtcmem-ts-coding \
+    etsi-its-rtcmem-ts-conversion \
+    etsi-its-rtcmem-ts-msgs \
     etsi-its-rviz-plugins \
     etsi-its-spatem-ts-coding \
     etsi-its-spatem-ts-conversion \
@@ -5624,6 +5861,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     ewellix-sim \
     ewellix-viz \
     example-interfaces \
+    example-robot-descriptions \
     examples-rclcpp-async-client \
     examples-rclcpp-cbg-executor \
     examples-rclcpp-minimal-action-client \
@@ -5712,12 +5950,14 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     fusioncore-gazebo \
     fusioncore-ros \
     fusioncore-ublox \
+    g1-description \
     game-controller-spl \
     game-controller-spl-interfaces \
     gazebo-msgs \
     gc-spl \
     gc-spl-2022 \
     gc-spl-interfaces \
+    gdrive-ros \
     generate-parameter-library \
     generate-parameter-library-py \
     geodesy \
@@ -5728,6 +5968,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     geometry-tutorials \
     geometry2 \
     google-benchmark-vendor \
+    google-chat-ros \
     gpio-controllers \
     gps-msgs \
     gps-sensor-broadcaster \
@@ -5739,7 +5980,6 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     grasping-msgs \
     grbl-msgs \
     grbl-ros \
-    greenwave-monitor \
     greenwave-monitor-interfaces \
     grid-map \
     grid-map-cmake-helpers \
@@ -5766,6 +6006,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     gz-cmake-vendor \
     gz-common-vendor \
     gz-dartsim-vendor \
+    gz-ecm-battery-plugin \
     gz-fuel-tools-vendor \
     gz-gui-vendor \
     gz-launch-vendor \
@@ -5806,6 +6047,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     iceoryx-introspection \
     iceoryx-posh \
     ifm3d-core \
+    igo-nav2-controller \
     image-common \
     image-geometry \
     image-pipeline \
@@ -5824,6 +6066,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     imu-sensor-broadcaster \
     imu-tools \
     imu-transformer \
+    influxdb-store \
     insight-gui \
     int2dds-ffi-vendor \
     interactive-marker-twist-server \
@@ -5864,12 +6107,20 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     jsk-footstep-msgs \
     jsk-gui-msgs \
     jsk-hark-msgs \
+    jsk-interactive-marker \
+    jsk-power-switching-tools \
+    jsk-recognition-msgs \
+    jsk-recognition-utils \
     jsk-ros1-ros2-compat \
     jsk-rosbag-tools \
+    jsk-rqt-plugins \
+    jsk-rviz-plugins \
     jsk-tools \
     jsk-topic-tools \
+    jsk-visualization \
     kairos \
     kartech-linear-actuator-msgs \
+    kddockwidgets-qt6-vendor \
     kdl-inverse-dynamics-solver \
     kdl-parser \
     key-teleop \
@@ -5974,6 +6225,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     libg2o \
     liblz4-vendor \
     libmavconn \
+    libmiti \
     libnabo \
     libphidget22 \
     libpointmatcher \
@@ -6029,6 +6281,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     mavros-examples \
     mavros-extras \
     mavros-msgs \
+    mavros-px4-events \
     mbf-abstract-core \
     mbf-abstract-nav \
     mbf-msgs \
@@ -6036,6 +6289,8 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     mbf-simple-nav \
     mbf-utility \
     mcap-vendor \
+    mcp-cpp-sdk \
+    mcp-ros2 \
     mecanum-drive-controller \
     menge-vendor \
     message-filters \
@@ -6049,10 +6304,23 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     microstrain-inertial-examples \
     microstrain-inertial-msgs \
     microstrain-inertial-rqt \
+    miti-bridge \
     mobile-robot-simulator \
     mobileye-560-660-msgs \
     mocap-optitrack \
+    mocap4r2-control \
+    mocap4r2-gt-tools \
+    mocap4r2-gz-demos \
+    mocap4r2-gz-plugin \
+    mocap4r2-interfaces \
+    mocap4r2-marker-viz \
+    mocap4r2-motion-tools \
     mocap4r2-msgs \
+    mocap4r2-optitrack-driver \
+    mocap4r2-qualisys-driver \
+    mocap4r2-robot-gt \
+    mocap4r2-tools \
+    mocap4r2-vicon-driver \
     mola \
     mola-academic-datasets \
     mola-bridge-ros2 \
@@ -6076,6 +6344,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     mola-kernel \
     mola-launcher \
     mola-lidar-odometry \
+    mola-mapper \
     mola-metric-maps \
     mola-msgs \
     mola-pose-list \
@@ -6280,6 +6549,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     nav2-theta-star-planner \
     nav2-util \
     nav2-velocity-smoother \
+    nav2-virtual-layer \
     nav2-voxel-grid \
     nav2-waypoint-follower \
     navigation2 \
@@ -6304,6 +6574,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     nebula-hesai-decoders \
     nebula-hesai-hw-interfaces \
     nebula-msgs \
+    nebula-py \
     nebula-robosense \
     nebula-robosense-common \
     nebula-robosense-decoders \
@@ -6319,6 +6590,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     neo-nav2-bringup \
     neobotix-usboard-msgs \
     network-bridge \
+    nfc-ros \
     nicla-vision-ros2 \
     nlohmann-json-schema-validator-vendor \
     nmea-msgs \
@@ -6384,6 +6656,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     open-sound-control \
     open-sound-control-bridge \
     open-sound-control-msgs \
+    opencv-apps \
     openeb-vendor \
     opennav-docking \
     opennav-docking-bt \
@@ -6508,6 +6781,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     python-mrpt \
     python-orocos-kdl-vendor \
     python-qt-binding \
+    qerra-core \
     qml-ros2-plugin \
     qml6-ros2-plugin \
     qpoases-vendor \
@@ -6528,11 +6802,13 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     raph \
     raph-bringup \
     raph-description \
+    raph-desktop \
     raph-fw \
     raph-interfaces \
     raph-oak \
     raph-robot \
     raph-teleop \
+    raph-viz \
     raspimouse \
     raspimouse-description \
     raspimouse-fake \
@@ -6543,6 +6819,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     raspimouse-sim \
     raspimouse-slam \
     raspimouse-slam-navigation \
+    rawlog2rosbag \
     rc-common-msgs \
     rc-dynamics-api \
     rc-genicam-api \
@@ -6550,6 +6827,14 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     rc-reason-clients \
     rc-reason-msgs \
     rcdiscover \
+    rcf \
+    rcf-common \
+    rcf-fake-driver \
+    rcf-hardware-interface \
+    rcf-joint-limits-interface \
+    rcf-standard-driver-interface \
+    rcf-standard-hardware \
+    rcf-transmission-interface \
     rcgcd-spl-14 \
     rcgcd-spl-14-conversion \
     rcgcrd-spl-4 \
@@ -6594,6 +6879,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     reductstore-agent \
     replay-testing \
     resource-retriever \
+    respeaker-ros \
     rig-reconfigure \
     rko-lio \
     rko-slam \
@@ -6657,6 +6943,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     rmw-implementation \
     rmw-implementation-cmake \
     rmw-int2dds-cpp \
+    rmw-unix-socket-cpp \
     rmw-zenoh-cpp \
     roboplan \
     roboplan-cartesian-planning \
@@ -6681,6 +6968,11 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     robot-upstart \
     robotiq-controllers \
     robotiq-description \
+    robotiq-driver \
+    robotiq-grippers-sdk-vendor \
+    robotiq-msgs \
+    robotiq-tactile-sdk-vendor \
+    robotiq-tsf \
     robotis-interfaces \
     robotraconteur \
     robotraconteur-companion \
@@ -6702,6 +6994,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     ros-image-to-qimage \
     ros-industrial-cmake-boilerplate \
     ros-snapd-interfaces \
+    ros-speech-recognition \
     ros-workspace \
     ros2-control \
     ros2-control-cmake \
@@ -6714,6 +7007,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     ros2-medkit-beacon-common \
     ros2-medkit-cmake \
     ros2-medkit-diagnostic-bridge \
+    ros2-medkit-fault-detection \
     ros2-medkit-fault-manager \
     ros2-medkit-fault-reporter \
     ros2-medkit-gateway \
@@ -6834,6 +7128,8 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     rosidlcpp-typesupport-fastrtps-cpp \
     rosidlcpp-typesupport-introspection-c \
     rosidlcpp-typesupport-introspection-cpp \
+    rospatlite \
+    rosping \
     rosx-introspection \
     rot-conv \
     rplidar-driver \
@@ -6851,7 +7147,9 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     rqt-console \
     rqt-controller-manager \
     rqt-dotgraph \
+    rqt-execution-flow \
     rqt-gauges \
+    rqt-gnss-skyview \
     rqt-graph \
     rqt-gui \
     rqt-gui-cpp \
@@ -6944,6 +7242,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     septentrio-gnss-driver \
     serial-driver \
     service-msgs \
+    sesame-ros \
     shape-msgs \
     shared-queues-vendor \
     sick-safetyscanners-base \
@@ -7004,6 +7303,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     stereo-image-proc \
     stereo-msgs \
     stomp \
+    switchbot-ros \
     swri-cli-tools \
     swri-console \
     swri-console-util \
@@ -7033,6 +7333,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     tensorrt-cmake-module \
     test-apex-test-tools \
     test-interface-files \
+    test-mavros \
     test-msgs \
     tf-namespace-bridge \
     tf-transformations \
@@ -7053,6 +7354,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     tf2-web-republisher \
     tf2-web-republisher-interfaces \
     theora-image-transport \
+    tier4-datetime-rviz-plugin \
     tile-map \
     tinyspline-vendor \
     tinyxml-vendor \
@@ -7350,6 +7652,7 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     unbag \
     uncrustify-vendor \
     unique-identifier-msgs \
+    unitree-sdk2 \
     ur \
     ur-calibration \
     ur-client-library \
@@ -7429,6 +7732,8 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
     yasmin-viewer \
     zbar-ros \
     zbar-ros-interfaces \
+    zdepth \
+    zdepth-image-transport \
     zed-description \
     zed-msgs \
     zenoh-bridge-dds \
@@ -7445,7 +7750,6 @@ ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES = "\
 # include those found in the ROS_EXEC_DEPENDS values in the recipes of build tools.
 ROS_SUPERFLORE_GENERATED_BUILDTOOLS_JAZZY = "\
     ${ROS_UNRESOLVED_DEP-ament-python-native} \
-    ${ROS_UNRESOLVED_DEP-meson-native} \
     action-msgs-native \
     ament-black-native \
     ament-clang-format-native \
@@ -7473,6 +7777,7 @@ ROS_SUPERFLORE_GENERATED_BUILDTOOLS_JAZZY = "\
     ament-cmake-pep257-native \
     ament-cmake-pytest-native \
     ament-cmake-python-native \
+    ament-cmake-ros-core-native \
     ament-cmake-ros-native \
     ament-cmake-target-dependencies-native \
     ament-cmake-test-native \
@@ -7517,6 +7822,7 @@ ROS_SUPERFLORE_GENERATED_BUILDTOOLS_JAZZY = "\
     launch-testing-ament-cmake-native \
     launch-testing-native \
     lcov-native \
+    meson-native \
     mrt-cmake-modules-native \
     patchelf-native \
     pkgconfig-native \
@@ -7582,6 +7888,7 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     ${ROS_UNRESOLVED_DEP-coinor-libipopt-dev} \
     ${ROS_UNRESOLVED_DEP-cwiid-dev} \
     ${ROS_UNRESOLVED_DEP-cwiid} \
+    ${ROS_UNRESOLVED_DEP-cython3} \
     ${ROS_UNRESOLVED_DEP-embree} \
     ${ROS_UNRESOLVED_DEP-gazebo-ros-pkgs} \
     ${ROS_UNRESOLVED_DEP-gfortran} \
@@ -7607,6 +7914,7 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     ${ROS_UNRESOLVED_DEP-libgtest-dev} \
     ${ROS_UNRESOLVED_DEP-libicu-dev} \
     ${ROS_UNRESOLVED_DEP-libiio-dev} \
+    ${ROS_UNRESOLVED_DEP-liblzma-dev} \
     ${ROS_UNRESOLVED_DEP-libnanoflann-dev} \
     ${ROS_UNRESOLVED_DEP-libnlopt-cxx-dev} \
     ${ROS_UNRESOLVED_DEP-libnlopt-dev} \
@@ -7617,7 +7925,6 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     ${ROS_UNRESOLVED_DEP-libopencv-imgproc} \
     ${ROS_UNRESOLVED_DEP-libopencv-videoio} \
     ${ROS_UNRESOLVED_DEP-libopenvdb-dev} \
-    ${ROS_UNRESOLVED_DEP-libpng++-dev} \
     ${ROS_UNRESOLVED_DEP-libqglviewer2-qt5} \
     ${ROS_UNRESOLVED_DEP-libqt5-multimedia} \
     ${ROS_UNRESOLVED_DEP-libqt6-multimedia} \
@@ -7631,7 +7938,6 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     ${ROS_UNRESOLVED_DEP-libxcb-randr0-dev} \
     ${ROS_UNRESOLVED_DEP-libyuv-dev} \
     ${ROS_UNRESOLVED_DEP-matio} \
-    ${ROS_UNRESOLVED_DEP-meson-native} \
     ${ROS_UNRESOLVED_DEP-nanoflann} \
     ${ROS_UNRESOLVED_DEP-network-manager} \
     ${ROS_UNRESOLVED_DEP-nodl-python} \
@@ -7648,6 +7954,7 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     ${ROS_UNRESOLVED_DEP-python3-gi-cairo} \
     ${ROS_UNRESOLVED_DEP-python3-github} \
     ${ROS_UNRESOLVED_DEP-python3-inflection} \
+    ${ROS_UNRESOLVED_DEP-python3-influxdb} \
     ${ROS_UNRESOLVED_DEP-python3-libgpiod} \
     ${ROS_UNRESOLVED_DEP-python3-marisa} \
     ${ROS_UNRESOLVED_DEP-python3-multipledispatch} \
@@ -7655,11 +7962,17 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     ${ROS_UNRESOLVED_DEP-python3-openai-pip} \
     ${ROS_UNRESOLVED_DEP-python3-pexpect} \
     ${ROS_UNRESOLVED_DEP-python3-progressbar} \
+    ${ROS_UNRESOLVED_DEP-python3-pyaudio} \
+    ${ROS_UNRESOLVED_DEP-python3-pydub} \
     ${ROS_UNRESOLVED_DEP-python3-pyqt6} \
     ${ROS_UNRESOLVED_DEP-python3-rosdep} \
     ${ROS_UNRESOLVED_DEP-python3-scp} \
     ${ROS_UNRESOLVED_DEP-python3-sh} \
+    ${ROS_UNRESOLVED_DEP-python3-skimage} \
+    ${ROS_UNRESOLVED_DEP-python3-sklearn} \
+    ${ROS_UNRESOLVED_DEP-python3-soundfile} \
     ${ROS_UNRESOLVED_DEP-python3-transforms3d} \
+    ${ROS_UNRESOLVED_DEP-python3-tz} \
     ${ROS_UNRESOLVED_DEP-python3-zeroconf} \
     ${ROS_UNRESOLVED_DEP-python3-zmq} \
     ${ROS_UNRESOLVED_DEP-qml-module-qt-labs-folderlistmodel} \
@@ -7699,6 +8012,7 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     ${ROS_UNRESOLVED_DEP-spacenavd} \
     ${ROS_UNRESOLVED_DEP-stm32flash} \
     ${ROS_UNRESOLVED_DEP-stress} \
+    ${ROS_UNRESOLVED_DEP-uhubctl} \
     ${ROS_UNRESOLVED_DEP-wireless-tools} \
     ${ROS_UNRESOLVED_DEP-xclip} \
     ${ROS_UNRESOLVED_DEP-xvfb} \
@@ -7744,6 +8058,7 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     festival \
     ffmpeg \
     file \
+    flac \
     flex \
     fmt \
     freeglut \
@@ -7824,6 +8139,7 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     lua \
     lz4 \
     mesa \
+    meson-native \
     muparser \
     nanopb \
     ncurses \
@@ -7842,6 +8158,7 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     orocos-kdl \
     paho-mqtt-c \
     paho-mqtt-cpp \
+    patchelf \
     patchelf-native \
     pcl \
     pkgconfig \
@@ -7968,6 +8285,7 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     python3-tqdm \
     python3-twisted \
     python3-typeguard \
+    python3-types-pyyaml \
     python3-typing-extensions \
     python3-ujson \
     python3-unidiff \
@@ -7996,6 +8314,7 @@ ROS_SUPERFLORE_GENERATED_PLATFORM_PACKAGE_DEPENDENCIES = "\
     shaderc \
     simde \
     socat \
+    sound-theme-freedesktop \
     spdlog \
     spirv-headers \
     spirv-tools \
@@ -8041,7 +8360,6 @@ ROS_SUPERFLORE_GENERATED_TESTS = "\
     ${ROS_UNRESOLVED_DEP-libgtest-dev} \
     ${ROS_UNRESOLVED_DEP-matio} \
     ${ROS_UNRESOLVED_DEP-python3-freezegun} \
-    ${ROS_UNRESOLVED_DEP-python3-pexpect} \
     ${ROS_UNRESOLVED_DEP-python3-zmq} \
     ${ROS_UNRESOLVED_DEP-qml6-module-qtquick} \
     ${ROS_UNRESOLVED_DEP-xvfb} \
@@ -8067,13 +8385,16 @@ ROS_SUPERFLORE_GENERATED_TESTS = "\
     autoware-testing \
     catch2 \
     cras-lint \
+    dynmsg-msgs \
     gmock-vendor \
+    greenwave-monitor \
     hardware-interface-testing \
     include-what-you-use \
     kinematics-interface-kdl \
     launch-pytest \
     mbf-test-utility \
     mimick-vendor \
+    mocap4r2-sim-driver \
     mola-test-datasets \
     moveit-resources \
     moveit-resources-prbt-pg70-support \
@@ -8095,10 +8416,12 @@ ROS_SUPERFLORE_GENERATED_TESTS = "\
     python3-pytest-mock \
     python3-pytest-timeout \
     python3-twisted \
+    python3-types-pyyaml \
     python3-websocket-client \
     rclpy-message-converter \
     rclpy-message-converter-msgs \
     rmw-stats-shim \
+    robotiq-test-support \
     ros-babel-fish-test-msgs \
     ros-testing \
     ros2-medkit-graph-provider \
@@ -8167,6 +8490,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     autoware-internal-msgs \
     autoware-lanelet2-extension \
     autoware-msgs \
+    autoware-rviz-plugins \
     autoware-utils \
     avt-vimba-camera \
     aws-sdk-cpp-vendor \
@@ -8191,6 +8515,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     camera-ros \
     canboat-vendor \
     canopen-inventus \
+    cartesian-limit-adapter \
     cartographer \
     cartographer-ros \
     cascade-lifecycle \
@@ -8248,6 +8573,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     dolly \
     domain-bridge \
     dual-laser-merger \
+    dynamic-message-introspection \
     dynamixel-hardware \
     dynamixel-hardware-interface \
     dynamixel-interfaces \
@@ -8266,6 +8592,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     eigenpy \
     eiquadprog \
     elite-cs-series-sdk \
+    elite-robots \
     elite-robots-description \
     ess-imu-driver2 \
     etsi-its-messages \
@@ -8277,6 +8604,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     event-image-reconstruction-fibar \
     ewellix-lift-common \
     example-interfaces \
+    example-robot-descriptions \
     examples \
     fadecandy-ros \
     fastcdr \
@@ -8332,6 +8660,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     gz-cmake-vendor \
     gz-common-vendor \
     gz-dartsim-vendor \
+    gz-ecm-battery-plugin \
     gz-fuel-tools-vendor \
     gz-gui-vendor \
     gz-launch-vendor \
@@ -8365,6 +8694,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     husarion-ugv-ros \
     iceoryx \
     ifm3d-core \
+    igo-nav2-controller \
     image-common \
     image-pipeline \
     image-transport-plugins \
@@ -8381,9 +8711,13 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     joy-tester \
     joystick-drivers \
     jrl-cmakemodules \
+    jsk-3rdparty \
     jsk-common \
     jsk-common-msgs \
+    jsk-recognition \
+    jsk-visualization \
     kairos \
+    kddockwidgets-qt6-vendor \
     kdl-parser \
     keyboard-handler \
     kinematic-pose-msgs \
@@ -8442,6 +8776,8 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     marti-messages \
     mavlink \
     mavros \
+    mcp-cpp-sdk \
+    mcp-ros2 \
     menge-vendor \
     message-filters \
     message-tf-frame-transformer \
@@ -8450,9 +8786,16 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     micro-ros-msgs \
     microstrain-inertial \
     mimick-vendor \
+    miti-sdk \
     mobile-robot-simulator \
     mocap-optitrack \
+    mocap4r2 \
+    mocap4r2-interfaces \
     mocap4r2-msgs \
+    mocap4ros2-gazebo \
+    mocap4ros2-optitrack \
+    mocap4ros2-qualisys \
+    mocap4ros2-vicon \
     mola \
     mola-academic-datasets \
     mola-common \
@@ -8461,6 +8804,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     mola-input-ouster \
     mola-input-rosbag1 \
     mola-lidar-odometry \
+    mola-mapper \
     mola-sm-loop-closure \
     mola-state-estimation \
     mola-test-datasets \
@@ -8496,6 +8840,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     naoqi-libqi \
     naoqi-libqicore \
     nav2-minimal-turtlebot-simulation \
+    nav2-virtual-layer \
     navigation-msgs \
     navigation2 \
     navmap \
@@ -8530,6 +8875,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     onnxruntime-vendor \
     open-manipulator \
     open-sound-control-ros \
+    opencv-apps \
     openeb-vendor \
     openni2-camera \
     orbbec-camera-v2 \
@@ -8589,6 +8935,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     python-cmake-module \
     python-mrpt-ros \
     python-qt-binding \
+    qerra-core \
     qml-ros2-plugin \
     qml6-ros2-plugin \
     qpoases-vendor \
@@ -8599,6 +8946,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     rai-interfaces \
     random-numbers \
     raph-common \
+    raph-desktop \
     raph-robot \
     raspimouse-description \
     raspimouse-ros2-examples \
@@ -8611,6 +8959,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     rc-genicam-driver \
     rc-reason-clients \
     rcdiscover \
+    rcf-ros2 \
     rcl \
     rcl-interfaces \
     rcl-logging \
@@ -8656,6 +9005,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     rmw-gurumdds \
     rmw-implementation \
     rmw-int2dds \
+    rmw-unix-socket-cpp \
     rmw-zenoh \
     roboplan \
     roboplan-ros \
@@ -8663,6 +9013,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     robot-localization \
     robot-state-publisher \
     robot-upstart \
+    robotiq-ros \
     robotis-interfaces \
     robotraconteur \
     robotraconteur-companion \
@@ -8690,7 +9041,6 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     ros2-medkit \
     ros2-planning-system \
     ros2-pulse \
-    ros2-robotiq-gripper \
     ros2-shadow \
     ros2-snapshot \
     ros2-socketcan \
@@ -8732,6 +9082,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     rqt-common-plugins \
     rqt-console \
     rqt-dotgraph \
+    rqt-execution-flow \
     rqt-gauges \
     rqt-graph \
     rqt-image-overlay \
@@ -8865,6 +9216,8 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     unbag \
     uncrustify-vendor \
     unique-identifier-msgs \
+    unitree-ros \
+    unitree-sdk2 \
     ur-client-library \
     ur-description \
     ur-msgs \
@@ -8897,6 +9250,7 @@ ROS_SUPERFLORE_GENERATED_RECIPES_FOR_COMPONENTS = "\
     vrpn-mocap \
     warehouse-ros \
     warehouse-ros-sqlite \
+    wato-monorepo \
     web-tf-editor \
     web-video-server \
     webots-ros2 \
@@ -8924,6 +9278,7 @@ ROS_UNRESOLVED_DEP-coinor-libcoinutils-dev = "ROS_UNRESOLVED_DEP-coinor-libcoinu
 ROS_UNRESOLVED_DEP-coinor-libipopt-dev = "ROS_UNRESOLVED_DEP-coinor-libipopt-dev"
 ROS_UNRESOLVED_DEP-cwiid = "ROS_UNRESOLVED_DEP-cwiid"
 ROS_UNRESOLVED_DEP-cwiid-dev = "ROS_UNRESOLVED_DEP-cwiid-dev"
+ROS_UNRESOLVED_DEP-cython3 = "ROS_UNRESOLVED_DEP-cython3"
 ROS_UNRESOLVED_DEP-embree = "ROS_UNRESOLVED_DEP-embree"
 ROS_UNRESOLVED_DEP-gazebo-ros-pkgs = "ROS_UNRESOLVED_DEP-gazebo-ros-pkgs"
 ROS_UNRESOLVED_DEP-gfortran = "ROS_UNRESOLVED_DEP-gfortran"
@@ -8949,6 +9304,7 @@ ROS_UNRESOLVED_DEP-libgles-dev = "ROS_UNRESOLVED_DEP-libgles-dev"
 ROS_UNRESOLVED_DEP-libgtest-dev = "ROS_UNRESOLVED_DEP-libgtest-dev"
 ROS_UNRESOLVED_DEP-libicu-dev = "ROS_UNRESOLVED_DEP-libicu-dev"
 ROS_UNRESOLVED_DEP-libiio-dev = "ROS_UNRESOLVED_DEP-libiio-dev"
+ROS_UNRESOLVED_DEP-liblzma-dev = "ROS_UNRESOLVED_DEP-liblzma-dev"
 ROS_UNRESOLVED_DEP-libnanoflann-dev = "ROS_UNRESOLVED_DEP-libnanoflann-dev"
 ROS_UNRESOLVED_DEP-libnlopt-cxx-dev = "ROS_UNRESOLVED_DEP-libnlopt-cxx-dev"
 ROS_UNRESOLVED_DEP-libnlopt-dev = "ROS_UNRESOLVED_DEP-libnlopt-dev"
@@ -8959,7 +9315,6 @@ ROS_UNRESOLVED_DEP-libopencv-imgcodecs = "ROS_UNRESOLVED_DEP-libopencv-imgcodecs
 ROS_UNRESOLVED_DEP-libopencv-imgproc = "ROS_UNRESOLVED_DEP-libopencv-imgproc"
 ROS_UNRESOLVED_DEP-libopencv-videoio = "ROS_UNRESOLVED_DEP-libopencv-videoio"
 ROS_UNRESOLVED_DEP-libopenvdb-dev = "ROS_UNRESOLVED_DEP-libopenvdb-dev"
-ROS_UNRESOLVED_DEP-libpng++-dev = "ROS_UNRESOLVED_DEP-libpng++-dev"
 ROS_UNRESOLVED_DEP-libqglviewer2-qt5 = "ROS_UNRESOLVED_DEP-libqglviewer2-qt5"
 ROS_UNRESOLVED_DEP-libqt5-multimedia = "ROS_UNRESOLVED_DEP-libqt5-multimedia"
 ROS_UNRESOLVED_DEP-libqt6-multimedia = "ROS_UNRESOLVED_DEP-libqt6-multimedia"
@@ -8973,7 +9328,6 @@ ROS_UNRESOLVED_DEP-libx11-xcb-dev = "ROS_UNRESOLVED_DEP-libx11-xcb-dev"
 ROS_UNRESOLVED_DEP-libxcb-randr0-dev = "ROS_UNRESOLVED_DEP-libxcb-randr0-dev"
 ROS_UNRESOLVED_DEP-libyuv-dev = "ROS_UNRESOLVED_DEP-libyuv-dev"
 ROS_UNRESOLVED_DEP-matio = "ROS_UNRESOLVED_DEP-matio"
-ROS_UNRESOLVED_DEP-meson-native = "ROS_UNRESOLVED_DEP-meson-native"
 ROS_UNRESOLVED_DEP-nanoflann = "ROS_UNRESOLVED_DEP-nanoflann"
 ROS_UNRESOLVED_DEP-network-manager = "ROS_UNRESOLVED_DEP-network-manager"
 ROS_UNRESOLVED_DEP-nodl-python = "ROS_UNRESOLVED_DEP-nodl-python"
@@ -8990,6 +9344,7 @@ ROS_UNRESOLVED_DEP-python3-gdown-pip = "ROS_UNRESOLVED_DEP-python3-gdown-pip"
 ROS_UNRESOLVED_DEP-python3-gi-cairo = "ROS_UNRESOLVED_DEP-python3-gi-cairo"
 ROS_UNRESOLVED_DEP-python3-github = "ROS_UNRESOLVED_DEP-python3-github"
 ROS_UNRESOLVED_DEP-python3-inflection = "ROS_UNRESOLVED_DEP-python3-inflection"
+ROS_UNRESOLVED_DEP-python3-influxdb = "ROS_UNRESOLVED_DEP-python3-influxdb"
 ROS_UNRESOLVED_DEP-python3-libgpiod = "ROS_UNRESOLVED_DEP-python3-libgpiod"
 ROS_UNRESOLVED_DEP-python3-marisa = "ROS_UNRESOLVED_DEP-python3-marisa"
 ROS_UNRESOLVED_DEP-python3-multipledispatch = "ROS_UNRESOLVED_DEP-python3-multipledispatch"
@@ -8997,11 +9352,17 @@ ROS_UNRESOLVED_DEP-python3-networkx = "ROS_UNRESOLVED_DEP-python3-networkx"
 ROS_UNRESOLVED_DEP-python3-openai-pip = "ROS_UNRESOLVED_DEP-python3-openai-pip"
 ROS_UNRESOLVED_DEP-python3-pexpect = "ROS_UNRESOLVED_DEP-python3-pexpect"
 ROS_UNRESOLVED_DEP-python3-progressbar = "ROS_UNRESOLVED_DEP-python3-progressbar"
+ROS_UNRESOLVED_DEP-python3-pyaudio = "ROS_UNRESOLVED_DEP-python3-pyaudio"
+ROS_UNRESOLVED_DEP-python3-pydub = "ROS_UNRESOLVED_DEP-python3-pydub"
 ROS_UNRESOLVED_DEP-python3-pyqt6 = "ROS_UNRESOLVED_DEP-python3-pyqt6"
 ROS_UNRESOLVED_DEP-python3-rosdep = "ROS_UNRESOLVED_DEP-python3-rosdep"
 ROS_UNRESOLVED_DEP-python3-scp = "ROS_UNRESOLVED_DEP-python3-scp"
 ROS_UNRESOLVED_DEP-python3-sh = "ROS_UNRESOLVED_DEP-python3-sh"
+ROS_UNRESOLVED_DEP-python3-skimage = "ROS_UNRESOLVED_DEP-python3-skimage"
+ROS_UNRESOLVED_DEP-python3-sklearn = "ROS_UNRESOLVED_DEP-python3-sklearn"
+ROS_UNRESOLVED_DEP-python3-soundfile = "ROS_UNRESOLVED_DEP-python3-soundfile"
 ROS_UNRESOLVED_DEP-python3-transforms3d = "ROS_UNRESOLVED_DEP-python3-transforms3d"
+ROS_UNRESOLVED_DEP-python3-tz = "ROS_UNRESOLVED_DEP-python3-tz"
 ROS_UNRESOLVED_DEP-python3-zeroconf = "ROS_UNRESOLVED_DEP-python3-zeroconf"
 ROS_UNRESOLVED_DEP-python3-zmq = "ROS_UNRESOLVED_DEP-python3-zmq"
 ROS_UNRESOLVED_DEP-qml-module-qt-labs-folderlistmodel = "ROS_UNRESOLVED_DEP-qml-module-qt-labs-folderlistmodel"
@@ -9041,16 +9402,17 @@ ROS_UNRESOLVED_DEP-rustc = "ROS_UNRESOLVED_DEP-rustc"
 ROS_UNRESOLVED_DEP-spacenavd = "ROS_UNRESOLVED_DEP-spacenavd"
 ROS_UNRESOLVED_DEP-stm32flash = "ROS_UNRESOLVED_DEP-stm32flash"
 ROS_UNRESOLVED_DEP-stress = "ROS_UNRESOLVED_DEP-stress"
+ROS_UNRESOLVED_DEP-uhubctl = "ROS_UNRESOLVED_DEP-uhubctl"
 ROS_UNRESOLVED_DEP-wireless-tools = "ROS_UNRESOLVED_DEP-wireless-tools"
 ROS_UNRESOLVED_DEP-xclip = "ROS_UNRESOLVED_DEP-xclip"
 ROS_UNRESOLVED_DEP-xvfb = "ROS_UNRESOLVED_DEP-xvfb"
 
 # From the release announcement or the last field of the "<ROS_DISTRO>/YYYY-MM-DD" tag for the release in
 # https://github.com/ros/rosdistro/tags. Prior to the first release of a ROS_DISTRO, it is set to "".
-ROS_DISTRO_RELEASE_DATE = "2026-11-16"
+ROS_DISTRO_RELEASE_DATE = "2026-12-22"
 
 # The commit of ros/rosdistro/jazzy/distribution.yaml from which the recipes were generated.
-ROS_SUPERFLORE_GENERATION_COMMIT = "386bdf62a5c50ffb593ba019483d029bf1305f87"
+ROS_SUPERFLORE_GENERATION_COMMIT = "24ca66d02f019247a5943936fec18254b96c66b0"
 
 # Version of scripts/ros-generate-cache.sh which was used to generate cache from which the recipes and this configuration
 # file were last generated
