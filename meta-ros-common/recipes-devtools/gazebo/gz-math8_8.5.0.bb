@@ -6,6 +6,7 @@ SRC_URI = "git://github.com/gazebosim/gz-math.git;protocol=https;branch=gz-math8
 
 SRCREV = "6a325c8ff0496380a2a8a0a3d6c300add0046441"
 
+S = "${WORKDIR}/git"
 
 DEPENDS = " \
     gz-cmake4 \
