@@ -1,0 +1,120 @@
+# Triage of the mutants scripts/mutate-metadata.py makes of meta-ros2-lyrical.
+#
+#   <mutant id> <status>   # why
+#   kind:<kind> <status>   # why, for every mutant of a kind (see --list)
+#
+# status: "gap" for a mutant the metadata tests can't catch, which survives
+# by design; "equivalent" for one that changes nothing here but is kept on
+# purpose. A mutant's own line overrides its kind's. A survivor that has no
+# line here is reported as MISSED: write a test, or add a line with a reason.
+# See docs/mutation-testing.md.
+
+# --- Only a build shows these ---------------------------------------------
+# What a compile, link, configure or install needs isn't in the metadata:
+# it's in the sources. Parsing can't tell a needed one from a stale one.
+kind:CXXFLAGS gap                # -Wno-error=... for do_compile
+kind:CFLAGS gap                  # as CXXFLAGS
+kind:LDFLAGS gap                 # do_compile/link; most are per-architecture
+kind:EXTRA_OECMAKE gap           # CMake options for do_configure
+kind:OECMAKE_GENERATOR gap       # do_configure
+kind:OECMAKE_C_FLAGS gap         # do_compile
+kind:OECMAKE_CXX_FLAGS gap       # do_compile
+kind:OECMAKE_CXX_LINK_FLAGS gap  # do_compile/link
+kind:ROS_BUILDTOOL_DEPENDS gap   # native tools do_configure/do_compile run; no rule predicts them (see docs)
+kind:ROS_BUILDTOOL_EXPORT_DEPENDS gap  # as ROS_BUILDTOOL_DEPENDS, for the recipes that depend on this one
+kind:ROS_EXPORT_DEPENDS gap      # headers and CMake configs dependent recipes find in do_configure
+kind:RDEPENDS gap                # survives for a runtime dependency added (ament-xmllint needs xmllint): only running the package shows it; deleting a :remove of one nothing provides is killed by world
+kind:ROS_EXEC_DEPENDS gap        # as RDEPENDS; a :remove of a package that ends up empty (sophus: headers only) shows only in do_package/do_rootfs, since the parse lists it
+kind:BBCLASSEXTEND gap           # survives only when nothing here needs the variant (an SDK or another layer might); when something does, world or test_buildtools_resolve kill it
+kind:ROS_BUILD_DEPENDS gap       # headers and CMake configs do_configure finds
+kind:DEPENDS gap                 # as ROS_BUILD_DEPENDS
+kind:inherit gap                 # pkgconfig, python3native, ros_insane_dev_so, ...: configure, compile or package QA
+kind:function gap                # do_install:append and similar: what they change only exists after the task runs
+kind:FILES gap                   # packaging: do_package and its QA
+kind:INSANE_SKIP gap             # package QA
+kind:ALLOW_EMPTY gap             # do_package
+kind:PACKAGES gap                # do_package
+kind:SRCREV gap                  # which commit: only do_fetch and the build show the difference
+kind:LIC_FILES_CHKSUM gap        # do_populate_lic checks it against the fetched sources
+kind:export gap                  # environment for the build tasks
+kind:PACKAGECONFIG gap           # build options
+kind:ROS_TEST_DEPENDS equivalent # informational only (REP-149): no task reads it
+kind:NOT_INCLUDED equivalent     # no task reads it; fields2cover's names three patches that no longer exist
+kind:DESCRIPTION equivalent      # documentation in the package metadata; no task depends on it
+kind:SUMMARY equivalent          # as DESCRIPTION
+kind:HOMEPAGE equivalent         # as DESCRIPTION
+kind:PTEST_PYTEST_DIR gap        # do_install_ptest
+kind:ROS_BUILD_TYPE gap          # which build class (cmake, ament_cmake): only do_configure shows the difference
+kind:lcl_maybe_fortify gap       # _FORTIFY_SOURCE flags: do_compile
+kind:VIRTUAL-RUNTIME_bash gap    # only used under the webos override, which this configuration never has
+# microstrain-inertial-driver: the lines for this machine (x86-64) are killed
+# by test_remote_files_have_checksums; those for aarch64 and armv7 apply only
+# on those machines
+kind:MSCL_ARCH gap
+kind:MSCL_CHECKSUM gap
+kind:RC_GENICAM_API_ARCHITECTURE gap  # as MSCL_ARCH: this machine's line is killed (test_task_variables_expand)
+kind:COMPATIBLE_MACHINE gap      # which machines a recipe builds for: only a build for another machine shows it
+kind:OECMAKE_TARGET_COMPILE gap  # which targets do_compile builds
+kind:BBMASK gap                  # survives when the mask leaves a recipe to another layer's (libcamera: meta-multimedia's) or masks nothing (octomap: no generated recipe in lyrical); the fuse masks are killed
+kind:ROS_WORLD_SKIP_GROUPS gap   # survives when what the group skips is skipped anyway (libqglviewer: octovis, also qt6), unused (gripper), or skipped as a policy (aws); a group whose recipes would then fail is killed
+kind:ROS_SUPERFLORE_GENERATED_WORLD_PACKAGES_DEPENDING_ON gap  # generated skip-groups lists (generate-skip-groups.py): ros_world_skip already drops what they list when its recipe is skipped
+kind:skip-group-remove gap       # the RDEPENDS:${PN}:remove line of each of those lists: the same
+kind:ROS_SUPERFLORE_GENERATED_ARCH_SPECIFIC gap  # packages world leaves out on some machines (libpointmatcher on x86-64): why only a build for that machine shows
+
+# --- Individual mutants -----------------------------------------------------
+# The priority decides between recipes of the same name in several layers,
+# and the order bbappends apply. Only magic-enum and pid-controller exist in
+# both lyrical and another layer, and lyrical's versions are higher anyway,
+# so nothing changes without it, here.
+meta-ros2-lyrical/conf/layer.conf@5d9ea74d gap
+# Each pins a version older than the newest available (pcl 1.14.1+git,
+# graphviz 14.1.5): carried over from rolling for what the ROS sources build
+# against, which only a build shows.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-preferred-versions.inc@e412c937 gap
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-preferred-versions.inc@c474d8c6 gap
+# The gripper group only drops five packages from packagegroup-ros-world in
+# its generated :remove block. No recipe needs gripper-controllers (nothing
+# provides it), and this configuration skips the other four anyway (they
+# need meta-qt6 or ffmpeg), so the parsed world is the same without it.
+# Probably stale; a configuration with meta-qt6 would show whether it is.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@18078e33 gap
+# Used only by gz-sim-vendor and gz-launch-vendor, which this configuration
+# skips (they need gz-gui, meta-qt6): the world test would catch the
+# placeholder dependency in a configuration that builds them. Whether an
+# unmapped key matters can't be told from the files (many are test-only
+# dependencies, which never reach DEPENDS).
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@7770d221 gap
+# aws skips aws-sdk-cpp-vendor as untested with meta-aws: a policy, not a
+# missing dependency (its dependencies resolve here), so only a build of it
+# shows what the skip avoids.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro.inc@ac8ca39c gap
+# Nothing in these layers needs backward-ros-native or nativesdk-backward-ros
+# (only an SDK or a recipe outside meta-ros could). Deleting a BBCLASSEXTEND
+# that something here needs is killed: world and test_buildtools_resolve.
+meta-ros2-lyrical/recipes-bbappends/backward-ros/backward-ros_1.0.8-5.bbappend@435cb271 gap
+# libg2o is skipped here (nothing provides suitesparse), and opengl is a
+# DISTRO_FEATURE, so mesa and libglu stay anyway: only a configuration
+# without opengl that builds libg2o shows the difference.
+meta-ros2-lyrical/recipes-bbappends/libg2o/libg2o_2020.5.29-7.bbappend@7c8d2e97 gap
+meta-ros2-lyrical/recipes-bbappends/libg2o/libg2o_2020.5.29-7.bbappend@ed19ef4e gap
+meta-ros2-lyrical/recipes-bbappends/libg2o/libg2o_2020.5.29-7.bbappend@51a619f5 gap
+# Stale: yasmin-viewer no longer depends on python3-expiringdict, which
+# meta-ros-common provides anyway, so world builds it without this line.
+# Deleting it is safe (and puts yasmin-viewer back in world).
+meta-ros2-lyrical/recipes-core/packagegroups/packagegroup-ros-world-lyrical.bb@186804c4 gap
+# The world packagegroup's RDEPENDS depend on the MACHINE (the arch-specific
+# lists), so it must be MACHINE_ARCH; only comparing two machines' signatures
+# (yocto-check-layer's test_signatures) shows it isn't.
+meta-ros2-lyrical/recipes-core/packagegroups/packagegroup-ros-world-lyrical.bb@784c44b2 gap
+# Dead: python3-rosdoc2 fetches from git and doesn't inherit pypi, the
+# class that reads PYPI_PACKAGE. Deleting it is safe.
+meta-ros2-lyrical/recipes-devtools/python/python3-rosdoc2_0.2.1.bb@f111a1ba equivalent
+# Probably stale: nav2-system-tests needs nav2-bringup (skipped here) only
+# in ROS_TEST_DEPENDS, so without the skip it resolves. Whether it builds
+# without nav2-bringup only a build shows.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-recipe-blacklist.inc@7bfdce79 gap
+# A choice, not a dependency: aws-sdk-cpp-vendor resolves without meta-aws,
+# but is skipped as untested with it. Nothing in the metadata says so.
+meta-ros2-lyrical/conf/ros-distro/include/lyrical/ros-distro-recipe-blacklist.inc@a7b08822 gap
+# Dead: the generated ompl no longer depends on ROS_UNRESOLVED_DEP-opende.
+meta-ros2-lyrical/recipes-bbappends/ompl/ompl_%.bbappend@fc18dc0c equivalent
